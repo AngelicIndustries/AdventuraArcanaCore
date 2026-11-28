@@ -390,8 +390,13 @@ public enum Mixins implements IMixins {
         "Keep Better Foliage's block filter cache safe across Angelica's chunk threads, without garbage")
             .setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.BETTER_FOLIAGE)
-            .setApplyIf(() -> PatchSwitches.enabled("betterFoliageFilterCache"))
+            .setApplyIf(() -> PatchSwitches.enabled("betterFoliageFilterCache") && !BetterFoliageBuild.filtersMoved())
             .addClientMixins("betterfoliage.MixinBlockFilterCache", "betterfoliage.AccessorBlockFilterRule")),
+    BETTER_FOLIAGE_2_FILTER_CACHE(
+        new MixinBuilder("The same for Better Foliage 2.0's rewritten block filters").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.BETTER_FOLIAGE)
+            .setApplyIf(() -> PatchSwitches.enabled("betterFoliageFilterCache") && BetterFoliageBuild.filtersMoved())
+            .addClientMixins("betterfoliage.v2.MixinBlockFilterCache", "betterfoliage.v2.AccessorBlockFilterRule")),
     AETHER_TORCH_CLOCK(
         new MixinBuilder("Burn the Aether's torches on AAC's clock, drawn as vanilla's torch").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.REALISTIC_TORCHES)
