@@ -210,28 +210,28 @@ public enum Mixins implements IMixins {
     AETHER_SKYROOT_DOOR_BLOCK_ICON(
         new MixinBuilder("Show the Aether's Skyroot Door with its item icon in WAILA").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.AETHER)
-            .setApplyIf(() -> PatchSwitches.enabled("aetherSkyrootDoorIcon"))
+            .setApplyIf(() -> PatchSwitches.enabled("aetherSkyrootDoorIcon") && !AetherBuild.fixesItself())
             .addClientMixins("aether.MixinSkyrootDoorBlockIcon")),
     AETHER_PARACHUTE_RIDER(
         new MixinBuilder("Drop the Aether's parachutes when their rider changes worlds").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.AETHER)
-            .setApplyIf(() -> PatchSwitches.enabled("aetherParachuteRider"))
+            .setApplyIf(() -> PatchSwitches.enabled("aetherParachuteRider") && !AetherBuild.fixesItself())
             .addCommonMixins("aether.MixinParachuteRider")),
     AETHER_GLOVE_ACCESSORIES(
         new MixinBuilder("Register the Aether's copper and netherite gloves under their own options")
             .setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.AETHER)
-            .setApplyIf(() -> PatchSwitches.enabled("aetherGloveAccessories"))
+            .setApplyIf(() -> PatchSwitches.enabled("aetherGloveAccessories") && !AetherBuild.fixesItself())
             .addCommonMixins("aether.MixinGloveAccessories")),
     AETHER_WING_FLAP(new MixinBuilder("Flap each player's Aether wings with their own beat").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.AETHER)
-        .setApplyIf(() -> PatchSwitches.enabled("aetherWingFlap"))
+        .setApplyIf(() -> PatchSwitches.enabled("aetherWingFlap") && !AetherBuild.fixesItself())
         .addCommonMixins("aether.MixinWingBeat")
         .addClientMixins("aether.AccessorPlayerAether", "aether.MixinWingFlap")),
     AETHER_JUMPING_FIELD(
         new MixinBuilder("Read whether players are jumping without an exception every tick").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.AETHER)
-            .setApplyIf(() -> PatchSwitches.enabled("aetherJumpingField"))
+            .setApplyIf(() -> PatchSwitches.enabled("aetherJumpingField") && !AetherBuild.fixesItself())
             .addCommonMixins("aether.MixinJumpingField")),
     BOP_NO_WORLD_TYPE_SCREEN(new MixinBuilder("Skip Biomes O' Plenty's world type screen").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.BIOMES_O_PLENTY)

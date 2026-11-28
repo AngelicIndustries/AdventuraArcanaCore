@@ -29,6 +29,7 @@ import industries.angelic.adventuraarcanacore.compat.jars.PixieJarRenderer;
 import industries.angelic.adventuraarcanacore.compat.jars.PixieJars;
 import industries.angelic.adventuraarcanacore.compat.jars.TilePixieJar;
 import industries.angelic.adventuraarcanacore.compat.supernova.LightColorCommand;
+import industries.angelic.adventuraarcanacore.core.AetherBuild;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.sounds.CaveMoodFilter;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
@@ -69,8 +70,8 @@ public class ClientProxy extends CommonProxy {
         super.postInit(event);
         if (Loader.isModLoaded("angelica") && Loader.isModLoaded("dsurround")
             && PatchSwitches.enabled("angelicaDsWeather")) AngelicaDSWeather.verify();
-        if (Loader.isModLoaded("aether_legacy") && PatchSwitches.enabled("aetherSkyrootDoorIcon"))
-            AetherSkyrootDoor.fixIcon();
+        if (Loader.isModLoaded("aether_legacy") && PatchSwitches.enabled("aetherSkyrootDoorIcon")
+            && !AetherBuild.fixesItself()) AetherSkyrootDoor.fixIcon();
         if (Loader.isModLoaded("angelica") && PatchSwitches.enabled("angelicaDimensionShaderOptions"))
             ShaderTuning.register();
         if (Loader.isModLoaded("angelica") && PatchSwitches.enabled("coloredLightDebug")) ColoredLightDebug.register();
