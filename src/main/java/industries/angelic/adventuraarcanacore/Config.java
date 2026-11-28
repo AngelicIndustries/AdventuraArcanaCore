@@ -316,6 +316,9 @@ public final class Config {
             "betterSleepingDashboard",
             "With Dashboard, Better Sleeping's sleep bar and Ring Watch time can be moved, resized and hidden in Dashboard's HUD editor. Moving them there overrides guiOffsetLeft and guiOffsetTop. The game stops at startup if Better Sleeping changed in a way the patch doesn't fit.");
         patch(
+            "wailaChromaticGlState",
+            "When Chromatic Tooltips Compat draws WAILA's box, the box puts back the drawing state it changes, as WAILA's own box does. HUD elements drawn after it, like Better Sleeping's sleep bar, no longer get black boxes around them while you look at plants, doors and other blocks with a flat icon. The game stops at startup if WAILA changed in a way the patch doesn't fit.");
+        patch(
             "hangGliderNerf",
             "OpenBlocks' hang glider glides about 2.5 blocks per block of height instead of 6, dives at a third of the speed, wears out after 4 minutes in the air and is repaired with leather.");
         patch(

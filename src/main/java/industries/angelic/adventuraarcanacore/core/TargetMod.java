@@ -30,6 +30,7 @@ public enum TargetMod implements ITargetMod {
     BIBLIOCRAFT(new TargetModBuilder().setModId("BiblioCraft")
         .setTargetClass("jds.bibliocraft.BiblioCraft")),
     BIOMES_O_PLENTY(new TargetModBuilder().setModId("BiomesOPlenty")),
+    CHROMATIC_TOOLTIPS_COMPAT(new TargetModBuilder().setModId("chromatictooltipscompat")),
     COOKING_FOR_BLOCKHEADS(new TargetModBuilder().setModId("cookingforblockheads")
         .setTargetClass("net.blay09.mods.cookingforblockheads.registry.CookingRegistry")),
     HARVESTCRAFT(new TargetModBuilder().setModId("harvestcraft")),
@@ -66,6 +67,7 @@ public enum TargetMod implements ITargetMod {
         .setTargetClass("twilightforest.TwilightForestMod")),
     VILLAGE_NAMES(new TargetModBuilder().setModId("VillageNames")
         .setTargetClass("astrotibs.villagenames.village.StructureVillageVN")),
+    WAILA(new TargetModBuilder().setModId("Waila")),
     WILD_MOBS(new TargetModBuilder().setModId("wildmobsmod")
         .setTargetClass("com.wildmobsmod.main.WildMobsMod")),
     MOWZIES_MOBS(new TargetModBuilder().setModId("mowziesmobs")

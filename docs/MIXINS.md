@@ -233,6 +233,16 @@ pass after water without depth and with full block light and no sky light, so sh
 (`MixinFireflyRendererGlow`); the fireflies render in the translucent pass only
 (`MixinTinyFireflyPass`), without depth (`MixinTinyFireflyDepth`). Switch: `twilightForestFireflyGlow`.
 
+## WAILA with Chromatic Tooltips
+
+Chromatic Tooltips Compat overwrites WAILA's `OverlayRenderer.doRenderOverlay` to draw the box in its own style, without
+the `glPushAttrib`/`glPopAttrib` WAILA wraps it in. The block's icon goes through `RenderItem`, which leaves blend and
+alpha test off after a flat icon (plants, doors) and blend off after a block one (fences). `RenderGameOverlayEvent.Post`
+handlers that run after WAILA's and count on vanilla's HUD state then draw their transparent pixels black: Better
+Sleeping's sleep bar and bed, whose handler is registered for the event's base class and so runs after every NORMAL
+`Post` handler. `waila.MixinOverlayRendererGlState` saves and restores WAILA's mask around the method again. Client only;
+loads with both mods. Switch: `wailaChromaticGlState`.
+
 ## Wild food
 
 `minecraft.MixinBlockBushWildCrops` (early) lets HarvestCraft's and Harvest the Nether's crops stay where they grow
