@@ -6,7 +6,7 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.9.23-GTNH:dev")
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.23-GTNH:dev")
     // Optional Biomic integration (compat/biomic).
-    compileOnly("industries.angelic.biomic:Biomic:8784052-snapahot:dev")
+    compileOnly("industries.angelic.biomic:Biomic:8206dd9-snapshot:dev")
     // Angelica's WeatherRenderer for the ANGELICA_DS_WEATHER mixin, which can't be @Pseudo.
     compileOnly("com.github.GTNewHorizons:Angelica:2.2.49:dev") { transitive = false }
     // Distant Horizons' internal-server generator for the DISTANT_HORIZONS_CHUNK_TASKS mixin (a GitHub release).
