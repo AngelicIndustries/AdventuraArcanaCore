@@ -3,12 +3,12 @@ dependencies {
     // usesMixins supplies UniMixins, including the GTNHMixins builders and annotation processor.
     // Add optional mixin targets with compileOnly; guard them in core.TargetMod and core.Mixins.
     // Optional worktable recipe transfer; NEI is only installed automatically in the dev runtime.
-    compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.9.23-GTNH:dev")
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.23-GTNH:dev")
+    compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.9.28-GTNH:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.28-GTNH:dev")
     // Optional Biomic integration (compat/biomic).
     compileOnly("industries.angelic.biomic:Biomic:8206dd9-snapshot:dev")
     // Angelica's WeatherRenderer for the ANGELICA_DS_WEATHER mixin, which can't be @Pseudo.
-    compileOnly("com.github.GTNewHorizons:Angelica:2.2.49:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Angelica:2.2.51:dev") { transitive = false }
     // Distant Horizons' internal-server generator for the DISTANT_HORIZONS_CHUNK_TASKS mixin (a GitHub release).
     compileOnly("GTNewHorizons:DistantHorizons:${distantHorizonsVersion}:dev") { transitive = false }
     // Et Futurum's bee nests in Biomic's worlds (compat/biomic/BeeNests) and its AssetDirector (compat/etfuturum).
@@ -16,7 +16,7 @@ dependencies {
     // Better Sleeping 1.2.27 for the BETTER_SLEEPING_FIXES mixins.
     compileOnly(deobfCurse("better-sleeping-227114:2266519"))
     // Dashboard's HUD API for BETTER_SLEEPING_DASHBOARD (compat/bettersleeping); 1.0.2 is its usual minimum.
-    compileOnly("com.github.GTNewHorizons:Dashboard:1.0.28:api") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Dashboard:1.0.31:api") { transitive = false }
     // Baubles Expanded's slot API (compat/baubles).
     compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.3.2-GTNH:dev") { transitive = false }
     // OpenBlocks for the HANG_GLIDER_NERF mixins.
@@ -24,6 +24,6 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:OpenModsLib:0.10.15:dev") { transitive = false }
     // Dimensional Doors 2.2.6 and Hodgepodge's chunk generation guard for the DIMDOORS_ENTITY_CHUNK_GEN mixin.
     compileOnly(deobfCurse("dimensional-doors-legacy-404239:4967772"))
-    compileOnly("com.github.GTNewHorizons:Hodgepodge:2.8.15:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Hodgepodge:2.8.21:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:twilightforest:2.8.3:dev") { transitive = false }
 }
