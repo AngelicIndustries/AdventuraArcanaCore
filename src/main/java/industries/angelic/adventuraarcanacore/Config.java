@@ -319,6 +319,9 @@ public final class Config {
             "wailaChromaticGlState",
             "When Chromatic Tooltips Compat draws WAILA's box, the box puts back the drawing state it changes, as WAILA's own box does. HUD elements drawn after it, like Better Sleeping's sleep bar, no longer get black boxes around them while you look at plants, doors and other blocks with a flat icon. The game stops at startup if WAILA changed in a way the patch doesn't fit.");
         patch(
+            "wailaHideLiving",
+            "With Vintage Damage Indicators, WAILA shows no box for mobs, animals and players, which Vintage Damage Indicators already shows, nor for the parts of large mobs like the Colossoteus, which it showed as unknown. Item frames, minecarts, boats and other entities keep theirs. The game stops at startup if WAILA changed in a way the patch doesn't fit.");
+        patch(
             "hangGliderNerf",
             "OpenBlocks' hang glider glides about 2.5 blocks per block of height instead of 6, dives at a third of the speed, wears out after 4 minutes in the air and is repaired with leather.");
         patch(

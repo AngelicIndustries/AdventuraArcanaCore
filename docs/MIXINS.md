@@ -243,6 +243,16 @@ Sleeping's sleep bar and bed, whose handler is registered for the event's base c
 `Post` handler. `waila.MixinOverlayRendererGlState` saves and restores WAILA's mask around the method again. Client only;
 loads with both mods. Switch: `wailaChromaticGlState`.
 
+## WAILA and Vintage Damage Indicators
+
+Vintage Damage Indicators shows the mob under the crosshair, so WAILA's box for it repeats it.
+`waila.MixinRayTracingHideLiving` clears WAILA's target in `RayTracing.fire` when the crosshair is on an
+`EntityLivingBase`, as if looking at nothing: no tooltip is built and no box drawn. It does the same for the parts of a
+living multipart mob, which WAILA showed as "unknown": an `EntityDragonPart` whose `entityDragonObj` is living
+(MobRewind's and the Colossoteus' parts), or an entity that a living entity's `getParts()` returns (Twilight Forest's
+Naga segments, the Aether's dragon parts). The second is a search of the loaded entities, done once per entity looked
+at. Other entities keep their box. Client only; loads with both mods. Switch: `wailaHideLiving`.
+
 ## Wild food
 
 `minecraft.MixinBlockBushWildCrops` (early) lets HarvestCraft's and Harvest the Nether's crops stay where they grow

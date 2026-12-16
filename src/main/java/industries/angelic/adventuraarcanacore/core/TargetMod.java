@@ -67,6 +67,7 @@ public enum TargetMod implements ITargetMod {
         .setTargetClass("twilightforest.TwilightForestMod")),
     VILLAGE_NAMES(new TargetModBuilder().setModId("VillageNames")
         .setTargetClass("astrotibs.villagenames.village.StructureVillageVN")),
+    VINTAGE_DAMAGE_INDICATORS(new TargetModBuilder().setModId("vintagedamageindicators")),
     WAILA(new TargetModBuilder().setModId("Waila")),
     WILD_MOBS(new TargetModBuilder().setModId("wildmobsmod")
         .setTargetClass("com.wildmobsmod.main.WildMobsMod")),

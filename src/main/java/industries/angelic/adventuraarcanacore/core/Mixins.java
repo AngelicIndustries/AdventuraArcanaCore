@@ -198,6 +198,12 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.CHROMATIC_TOOLTIPS_COMPAT)
             .setApplyIf(() -> PatchSwitches.enabled("wailaChromaticGlState"))
             .addClientMixins("waila.MixinOverlayRendererGlState")),
+    WAILA_HIDE_LIVING(
+        new MixinBuilder("Leave living entities to Vintage Damage Indicators in WAILA").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.WAILA)
+            .addRequiredMod(TargetMod.VINTAGE_DAMAGE_INDICATORS)
+            .setApplyIf(() -> PatchSwitches.enabled("wailaHideLiving"))
+            .addClientMixins("waila.MixinRayTracingHideLiving")),
     HANG_GLIDER_NERF(new MixinBuilder("Make OpenBlocks' hang glider glide worse and wear out").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.OPENBLOCKS)
         .setApplyIf(() -> PatchSwitches.enabled("hangGliderNerf"))
