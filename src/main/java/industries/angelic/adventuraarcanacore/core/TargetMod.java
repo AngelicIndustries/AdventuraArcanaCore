@@ -69,6 +69,7 @@ public enum TargetMod implements ITargetMod {
         .setTargetClass("astrotibs.villagenames.village.StructureVillageVN")),
     VINTAGE_DAMAGE_INDICATORS(new TargetModBuilder().setModId("vintagedamageindicators")),
     WAILA(new TargetModBuilder().setModId("Waila")),
+    WAWLA(new TargetModBuilder().setModId("wawla")),
     WILD_MOBS(new TargetModBuilder().setModId("wildmobsmod")
         .setTargetClass("com.wildmobsmod.main.WildMobsMod")),
     MOWZIES_MOBS(new TargetModBuilder().setModId("mowziesmobs")

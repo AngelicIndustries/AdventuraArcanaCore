@@ -253,6 +253,16 @@ living multipart mob, which WAILA showed as "unknown": an `EntityDragonPart` who
 Naga segments, the Aether's dragon parts). The second is a search of the loaded entities, done once per entity looked
 at. Other entities keep their box. Client only; loads with both mods. Switch: `wailaHideLiving`.
 
+## WAILA details while sneaking
+
+The mod name at the bottom of WAILA's box and Wawla's light level only show while the player sneaks, as Waila
+Harvestability's `sneakingonly` settings do for its lines. `waila.MixinHUDHandlerBlocksModName` and
+`waila.MixinHUDHandlerEntitiesModName` wrap the `List.add` calls in `getWailaTail` (one for blocks, two for entities:
+the name and its "Unknown" fallback) and skip them when not sneaking. Client only; loads with WAILA. Switch:
+`wailaModNameSneaking`. `wawla.MixinAddonGenericTilesLightLevel` wraps the `IWailaConfigHandler.getConfig` calls in
+`AddonGenericTiles.getWailaBody` and reads `wawla.light.lightLevel` as off when not sneaking; the setting itself is
+untouched. Client only; loads with WAILA and Wawla. Switch: `wawlaLightLevelSneaking`.
+
 ## Wild food
 
 `minecraft.MixinBlockBushWildCrops` (early) lets HarvestCraft's and Harvest the Nether's crops stay where they grow

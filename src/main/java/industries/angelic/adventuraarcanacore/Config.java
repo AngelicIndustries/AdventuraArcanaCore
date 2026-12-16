@@ -322,6 +322,12 @@ public final class Config {
             "wailaHideLiving",
             "With Vintage Damage Indicators, WAILA shows no box for mobs, animals and players, which Vintage Damage Indicators already shows, nor for the parts of large mobs like the Colossoteus, which it showed as unknown. Item frames, minecarts, boats and other entities keep theirs. The game stops at startup if WAILA changed in a way the patch doesn't fit.");
         patch(
+            "wailaModNameSneaking",
+            "WAILA names the mod of a block or entity at the bottom of its box only while you sneak. The game stops at startup if WAILA changed in a way the patch doesn't fit.");
+        patch(
+            "wawlaLightLevelSneaking",
+            "Wawla's light level shows in WAILA's box only while you sneak. The game stops at startup if Wawla changed in a way the patch doesn't fit.");
+        patch(
             "hangGliderNerf",
             "OpenBlocks' hang glider glides about 2.5 blocks per block of height instead of 6, dives at a third of the speed, wears out after 4 minutes in the air and is repaired with leather.");
         patch(

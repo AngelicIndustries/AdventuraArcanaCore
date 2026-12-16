@@ -204,6 +204,16 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.VINTAGE_DAMAGE_INDICATORS)
             .setApplyIf(() -> PatchSwitches.enabled("wailaHideLiving"))
             .addClientMixins("waila.MixinRayTracingHideLiving")),
+    WAILA_MOD_NAME_SNEAKING(new MixinBuilder("Show the mod name in WAILA only while sneaking").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.WAILA)
+        .setApplyIf(() -> PatchSwitches.enabled("wailaModNameSneaking"))
+        .addClientMixins("waila.MixinHUDHandlerBlocksModName", "waila.MixinHUDHandlerEntitiesModName")),
+    WAWLA_LIGHT_LEVEL_SNEAKING(
+        new MixinBuilder("Show Wawla's light level in WAILA only while sneaking").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.WAILA)
+            .addRequiredMod(TargetMod.WAWLA)
+            .setApplyIf(() -> PatchSwitches.enabled("wawlaLightLevelSneaking"))
+            .addClientMixins("wawla.MixinAddonGenericTilesLightLevel")),
     HANG_GLIDER_NERF(new MixinBuilder("Make OpenBlocks' hang glider glide worse and wear out").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.OPENBLOCKS)
         .setApplyIf(() -> PatchSwitches.enabled("hangGliderNerf"))
