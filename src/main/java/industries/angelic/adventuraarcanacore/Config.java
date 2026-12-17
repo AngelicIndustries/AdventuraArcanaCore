@@ -57,6 +57,7 @@ public final class Config {
     /** One of the COLOR_STRENGTH_ curves, from coloredLightStrength; read while chunks are built. */
     public static volatile int coloredLightStrengthCurve = COLOR_STRENGTH_STRONG;
     public static String[] itemLightColors = {};
+    public static String[] removedSpawns = { "EntityHorse" };
     public static String[] shaderBlockAliases = { "dimdoors:fadebloom=minecraft:red_flower" };
     public static String[] torchLighters = { "Natura:natura.flintandblaze" };
     public static int torchRainDelay = 100;
@@ -217,6 +218,14 @@ public final class Config {
             .setLanguageKey(AdventuraArcanaCore.MODID + ".config.hauntedArmorSets")
             .setRequiresMcRestart(true)
             .getStringList();
+        removedSpawns = configuration.get(
+            Categories.GENERAL,
+            "removedSpawns",
+            removedSpawns,
+            "Creatures, by entity name (EntityHorse, Wolf, ...), taken out of every biome's natural spawns, so another mod's take on them spawns instead. Spawn eggs, breeding and /summon still make them. Changes need a restart.")
+            .setLanguageKey(AdventuraArcanaCore.MODID + ".config.removedSpawns")
+            .setRequiresMcRestart(true)
+            .getStringList();
         String strength = configuration.get(
             Categories.GENERAL,
             "coloredLightStrength",
@@ -278,6 +287,9 @@ public final class Config {
         patch(
             "projectZuluGamerules",
             "Project Zulu no longer sets keepInventory and its dropInventory, dropHotbar, dropArmor and dropXP gamerules back to its config defaults whenever a world loads, which undid /gamerule changes. It only adds its own gamerules, with those defaults, to a world that lacks them.");
+        patch(
+            "arcticWolves",
+            "Wolves that spawn in snowy biomes have Wild Mobs' arctic coat for life, and pass it on to their pups, so the pack can leave wolves to vanilla. Without Wild Mobs they keep vanilla's looks. Use the same setting on client and server.");
         patch(
             "projectZuluBeetleGait",
             "Project Zulu's beetles walk in a tripod gait, as insects do: the front and rear leg of one side step with the middle leg of the other. Their legs barely moved before. Client only.");

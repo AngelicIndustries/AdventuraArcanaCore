@@ -141,6 +141,10 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.ANGELICA)
             .setApplyIf(() -> PatchSwitches.enabled("angelicaDimensionShaderOptions"))
             .addClientMixins("angelica.MixinShaderPackDimensionOptions")),
+    ARCTIC_WOLVES(new MixinBuilder("Give wolves born in snowy biomes Wild Mobs' arctic coat").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("arcticWolves"))
+        .addCommonMixins("minecraft.MixinWolfArcticCoat")
+        .addClientMixins("minecraft.MixinRenderWolfArcticCoat")),
     COLORED_DYNAMIC_LIGHTS(
         new MixinBuilder("Color Angelica's dynamic lights as their items' light").setPhase(Phase.EARLY)
             .addRequiredMod(TargetMod.ANGELICA)

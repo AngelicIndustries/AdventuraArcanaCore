@@ -28,6 +28,7 @@ import industries.angelic.adventuraarcanacore.food.PamFood;
 import industries.angelic.adventuraarcanacore.gui.GuiHandler;
 import industries.angelic.adventuraarcanacore.sounds.WolfHowls;
 import industries.angelic.adventuraarcanacore.util.BrokenRecipes;
+import industries.angelic.adventuraarcanacore.util.RemovedSpawns;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
 import industries.angelic.adventuraarcanacore.worktable.Worktables;
 
@@ -52,6 +53,8 @@ public class CommonProxy {
 
     public void init(FMLInitializationEvent event) {
         PixieJars.init();
+        // Before spawn managers such as JustAnotherSpawner copy the biome spawn lists in postInit
+        RemovedSpawns.apply(Config.removedSpawns);
         if (Loader.isModLoaded("netherlicious") && Loader.isModLoaded("Baubles|Expanded")
             && PatchSwitches.enabled("netherliciousLanternBaubles")) NetherliciousLanterns.registerWithMoBends();
     }

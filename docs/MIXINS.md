@@ -142,6 +142,20 @@ three are reached by reflection until an Uralte Zauber with them is released. Sw
 do, instead of the iron golem's walk, so Past Footsteps' `aac_projectzulu_lizard` profile (a small paw quadruped)
 takes them over. Switch: `projectZuluLizardSounds`.
 
+## Arctic wolves
+
+The pack leaves wolves to vanilla and turns Wild Mobs' own wolf off, so `minecraft.MixinWolfArcticCoat` carries over
+its arctic coat. A plain `EntityWolf` that spawns in a biome with snow (natural spawn, world generation or spawn egg)
+gets a coat flag in DataWatcher slot 23, saved as `AdventuraArcanaArctic`; a pup takes one parent's flag at random.
+Slot 21 is taken by Wild Mobs', Twilight Forest's and Uralte Zauber's wolves. `MixinRenderWolfArcticCoat` draws a
+flagged wolf with `wildmobsmod:textures/entity/wolf/wolf_arctic.png`, tame or not, only when Wild Mobs is loaded.
+Wild Mobs' mice need nothing: its own handler already sets every vanilla ocelot and cat hunting them. Switch:
+`arcticWolves`.
+
+The pack also takes vanilla horses out of natural spawning for Mo' Creatures' horses with the general option
+`removedSpawns` (default `EntityHorse`), applied in init, before JustAnotherSpawner copies the biome spawn lists in
+its postInit.
+
 ## OpenBlocks graves in tall worlds
 
 `openblocks.MixinGraveHeight` raises the top of OpenBlocks' grave search by however much the world reaches above
