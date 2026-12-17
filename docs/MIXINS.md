@@ -172,6 +172,10 @@ ethereal torches, which burn forever, on the clock and lets lighters relight the
 (client) draws them as vanilla's torch with their flame. With the Aether, `torchClock` also registers AAC's bone torches
 of its flames. See [TORCHES.md](TORCHES.md).
 
+`harvestcraft.MixinCandleClock` starts the clock when a HarvestCraft candle is placed and lets lighters change
+its flame. Requires HarvestCraft, Realistic Torches, `torchClock` and `harvestCraftCandles`. AAC registers the
+other flames, smoldering and unlit candles, and permanent creative candles for structures under the same switches.
+
 ## Chests
 
 AdjaChest pairs a chest with one neighbor of its kind facing the same way, so any number of chests can stand side by

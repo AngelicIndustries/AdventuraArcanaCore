@@ -411,6 +411,11 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.REALISTIC_TORCHES)
         .setApplyIf(() -> PatchSwitches.enabled("torchClock"))
         .addCommonMixins("realistictorches.MixinTorchClock", "realistictorches.MixinTorchTileIdle")),
+    HARVESTCRAFT_CANDLES(new MixinBuilder("Burn HarvestCraft's candles on AAC's torch clock").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.REALISTIC_TORCHES)
+        .addRequiredMod(TargetMod.HARVESTCRAFT)
+        .setApplyIf(() -> PatchSwitches.enabled("torchClock") && PatchSwitches.enabled("harvestCraftCandles"))
+        .addCommonMixins("harvestcraft.MixinCandleClock")),
     NETHERLICIOUS_TORCH_CLOCK(new MixinBuilder("Burn Netherlicious' torches on AAC's clock").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.REALISTIC_TORCHES)
         .addRequiredMod(TargetMod.NETHERLICIOUS)

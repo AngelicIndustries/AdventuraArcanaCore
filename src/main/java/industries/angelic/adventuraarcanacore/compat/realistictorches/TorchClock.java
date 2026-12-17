@@ -67,16 +67,16 @@ public final class TorchClock {
     /** From a lit or smoldering torch's onBlockAdded: its time starts. */
     public static void placed(World world, int x, int y, int z, Block block) {
         if (world.isRemote) return;
-        Torches.Kind lit = Torches.litKind(block);
+        BurningLight lit = Torches.litKind(block);
         if (lit != null) set(world, x, y, z, lit, lit.litTicks());
         else {
-            Torches.Kind smoldering = Torches.smolderingKind(block);
+            BurningLight smoldering = Torches.smolderingKind(block);
             if (smoldering != null) set(world, x, y, z, smoldering, smoldering.smolderTicks());
         }
     }
 
     /** After a lighter lit the torch, which may have been lit already, and so not added again. */
-    public static void lit(World world, int x, int y, int z, Torches.Kind kind) {
+    public static void lit(World world, int x, int y, int z, BurningLight kind) {
         if (!world.isRemote) set(world, x, y, z, kind, kind.litTicks());
     }
 
@@ -91,7 +91,7 @@ public final class TorchClock {
             2.6F + (world.rand.nextFloat() - world.rand.nextFloat()) * 0.8F);
     }
 
-    private static void set(World world, int x, int y, int z, Torches.Kind kind, long ticks) {
+    private static void set(World world, int x, int y, int z, BurningLight kind, long ticks) {
         Map<Long, ChunkTorches> chunks = WORLDS.computeIfAbsent(world, w -> new HashMap<>());
         long key = ChunkCoordIntPair.chunkXZ2Int(x >> 4, z >> 4);
         if (!kind.goesOut()) {
@@ -133,7 +133,7 @@ public final class TorchClock {
             Torch torch = torches.byPosition.get(position);
             int x = chunkX << 4 | position & 15, z = chunkZ << 4 | position >> 4 & 15, y = position >>> 8;
             Block block = world.getBlock(x, y, z);
-            Torches.Kind kind = Torches.litKind(block);
+            BurningLight kind = Torches.litKind(block);
             boolean lit = kind != null;
             if (!lit) kind = Torches.smolderingKind(block);
             if (torch == null || kind == null) {
@@ -167,7 +167,7 @@ public final class TorchClock {
         torches.next = next;
     }
 
-    private static void goOut(World world, int x, int y, int z, Torches.Kind kind) {
+    private static void goOut(World world, int x, int y, int z, BurningLight kind) {
         fizz(world, x, y, z);
         Block unlit = kind.unlit();
         if (unlit != null) world.setBlock(x, y, z, unlit, world.getBlockMetadata(x, y, z), 3);
@@ -192,24 +192,25 @@ public final class TorchClock {
                 torches.byPosition.put(positions[i], torch);
                 torches.next = Math.min(torches.next, torch.deadline);
             }
-        } else search(chunk, torches, now);
+            // Older saves have deadlines for torches only. Start existing candles without resetting those timers.
+            if (Candle.enabled() && !tag.getBoolean("candles")) search(chunk, torches, now, true);
+        } else search(chunk, torches, now, false);
         WORLDS.computeIfAbsent(world, w -> new HashMap<>())
             .put(ChunkCoordIntPair.chunkXZ2Int(chunk.xPosition, chunk.zPosition), torches);
     }
 
     /** The burning torches of a chunk saved before AAC kept them, each from the start of its time. */
-    private static void search(Chunk chunk, ChunkTorches torches, long now) {
+    private static void search(Chunk chunk, ChunkTorches torches, long now, boolean candlesOnly) {
         for (ExtendedBlockStorage storage : chunk.getBlockStorageArray()) {
             if (storage == null || storage.isEmpty()) continue;
             for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) {
                 Block block = storage.getBlockByExtId(x, y, z);
-                Torches.Kind kind = Torches.litKind(block);
-                long ticks = kind == null ? 0 : kind.litTicks();
-                if (kind == null) {
-                    kind = Torches.smolderingKind(block);
-                    if (kind != null) ticks = kind.smolderTicks();
-                }
+                BurningLight kind = Torches.litKind(block);
+                boolean lit = kind != null;
+                if (!lit) kind = Torches.smolderingKind(block);
                 if (kind == null || !kind.goesOut()) continue;
+                if (candlesOnly && !(kind instanceof Candle)) continue;
+                long ticks = lit ? kind.litTicks() : kind.smolderTicks();
                 Torch torch = new Torch();
                 torch.deadline = kind.burnout() > 0 ? now + ticks : NEVER;
                 torches.byPosition.put(position(x, storage.getYLocation() + y, z), torch);
@@ -260,6 +261,7 @@ public final class TorchClock {
         // Saved even when empty: the chunk needn't be searched again.
         NBTTagCompound tag = new NBTTagCompound();
         tag.setLong("saved", now);
+        if (Candle.enabled()) tag.setBoolean("candles", true);
         tag.setIntArray("p", positions);
         tag.setIntArray("r", left);
         event.getData()
@@ -272,7 +274,7 @@ public final class TorchClock {
         WORLDS.remove(event.world);
     }
 
-    /** A Netherlicious lit torch that goes out drops its unlit torch, as Realistic Torches' lit torch does. */
+    /** Burning torches and candles drop their own unlit block. */
     @SubscribeEvent
     public void onHarvest(BlockEvent.HarvestDropsEvent event) {
         Item unlit = Torches.unlitDrop(event.block);

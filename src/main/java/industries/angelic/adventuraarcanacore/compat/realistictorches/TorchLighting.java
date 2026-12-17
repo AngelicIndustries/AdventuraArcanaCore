@@ -17,7 +17,7 @@ import industries.angelic.adventuraarcanacore.Config;
  * Lighting a torch that burns out, lit, smoldering or unlit, with a lighter: the vanilla flint and steel and the
  * torchLighters give it a normal flame, Netherlicious' soul, foxfire and shadow flint and steels theirs, the Aether's
  * Zanite and Cinerarium hellfire, its Zanite and Cyro cold fire and AAC's Zanite and Ambrosium ambrosium flame. The
- * torch keeps its material (wood or bone) and facing. Each use wears the lighter; rain that would put the torch out
+ * torch keeps its material, candle colour and facing. Each use wears the lighter; rain that would put the torch out
  * keeps it from being lit.
  */
 public final class TorchLighting {
@@ -31,7 +31,7 @@ public final class TorchLighting {
         ItemStack stack = player.getCurrentEquippedItem();
         if (stack == null) return false;
         Torches.Flame flame = lighters().get(stack.getItem());
-        Torches.Kind kind = flame == null ? null : Torches.toLight(world.getBlock(x, y, z), flame);
+        BurningLight kind = flame == null ? null : Torches.toLight(world.getBlock(x, y, z), flame);
         if (kind == null) return false;
         stack.damageItem(1, player);
         world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, "fire.ignite", 1.0F, world.rand.nextFloat() * 0.4F + 0.8F);

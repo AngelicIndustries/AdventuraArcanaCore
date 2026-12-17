@@ -71,6 +71,11 @@ public class BlockSmolderingTorch extends BlockTorch {
     @Override
     @SideOnly(Side.CLIENT)
     public void randomDisplayTick(World world, int x, int y, int z, Random random) {
+        smoke(world, x, y, z, random, kind.lit());
+    }
+
+    @SideOnly(Side.CLIENT)
+    static void smoke(World world, int x, int y, int z, Random random, Block lit) {
         // Where the vanilla torch puts its flame, by which way it faces.
         int meta = world.getBlockMetadata(x, y, z);
         double px = x + 0.5, py = y + 0.7, pz = z + 0.5;
@@ -82,7 +87,6 @@ public class BlockSmolderingTorch extends BlockTorch {
             else pz += 0.27;
         }
         world.spawnParticle("smoke", px, py, pz, 0, 0, 0);
-        if (random.nextInt(4) == 0 && kind.lit() != null) kind.lit()
-            .randomDisplayTick(world, x, y, z, random);
+        if (random.nextInt(4) == 0 && lit != null) lit.randomDisplayTick(world, x, y, z, random);
     }
 }

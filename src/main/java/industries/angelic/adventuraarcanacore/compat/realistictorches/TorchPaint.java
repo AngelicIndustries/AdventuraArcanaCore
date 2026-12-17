@@ -39,15 +39,46 @@ public final class TorchPaint {
     static int[] smolder(SpritePixels.Source source, Torches.Kind kind) {
         int[] lit = lit(source, kind);
         if (lit == null) return null;
+        return fade(lit, flame(lit), kind.flame);
+    }
+
+    private static int[] fade(int[] lit, int[] cells, Torches.Flame flame) {
         int[] out = lit.clone();
         int top = topRow(lit);
-        for (int pixel : flame(lit)) {
+        for (int pixel : cells) {
             float[] hsb = SpritePixels.hsb(lit[pixel]);
-            float hue = kind.flame == Torches.Flame.FIRE ? hsb[0] * 0.35F : hsb[0];
+            float hue = flame == Torches.Flame.FIRE ? hsb[0] * 0.35F : hsb[0];
             float brightness = pixel / SIZE == top ? hsb[2] * 0.82F : Math.min(1, hsb[2] * 1.02F);
             out[pixel] = lit[pixel] & 0xFF000000 | Color.HSBtoRGB(hue, hsb[1] * 0.4F, brightness) & 0xFFFFFF;
         }
         return out;
+    }
+
+    /** Pam's flame occupies three rows above the wick. Keep the wick and wax intact in every state. */
+    static int[] candle(SpritePixels.Source source, String texture, Torches.Kind torch, boolean smoldering) {
+        int[] base = block(source, texture);
+        if (base == null) return null;
+        int[] out = base.clone();
+        List<Integer> cells = new ArrayList<>();
+        int end = Math.min(out.length, (topRow(base) + 3) * SIZE);
+        for (int i = 0; i < end; i++) {
+            if (base[i] >>> 24 == 0) continue;
+            if (torch == null) out[i] = 0;
+            else cells.add(i);
+        }
+        if (torch == null) return out;
+        int[] flame = cells.stream()
+            .mapToInt(Integer::intValue)
+            .toArray();
+        if (torch.flame != Torches.Flame.FIRE) {
+            int[] other = block(source, torch.flameFrom == null ? torch.look : torch.flameFrom);
+            if (other != null) {
+                List<Integer> palette = new ArrayList<>();
+                for (int pixel : flame(other)) palette.add(other[pixel]);
+                recolor(out, flame, palette);
+            }
+        }
+        return smoldering ? fade(out, flame, torch.flame) : out;
     }
 
     /** Netherlicious' bone torch with the charred tip of Realistic Torches' unlit torch in place of its flame. */

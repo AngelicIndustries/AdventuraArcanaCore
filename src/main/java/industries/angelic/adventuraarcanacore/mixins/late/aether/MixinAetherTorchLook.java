@@ -25,8 +25,7 @@ public abstract class MixinAetherTorchLook extends BlockTorch {
 
     @Override
     public void registerBlockIcons(IIconRegister register) {
-        Torches.Kind kind = Torches.litKind(this);
-        if (kind == null) super.registerBlockIcons(register);
+        if (!(Torches.litKind(this) instanceof Torches.Kind kind)) super.registerBlockIcons(register);
         else blockIcon = PaintedSprite
             .register(register, AdventuraArcanaCore.MODID + ":" + kind.id(), source -> TorchPaint.lit(source, kind));
     }

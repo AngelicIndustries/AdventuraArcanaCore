@@ -74,7 +74,11 @@ public final class Config {
         { "ethereal_torch", "The Aether's ethereal torch, of cold fire" },
         { "ambrosium_bone_torch", "AAC's ambrosium bone torch" },
         { "hellfire_bone_torch", "AAC's hellfire bone torch" },
-        { "ethereal_bone_torch", "AAC's ethereal bone torch, of cold fire" } };
+        { "ethereal_bone_torch", "AAC's ethereal bone torch, of cold fire" },
+        { "candle", "HarvestCraft candles with a normal flame" }, { "soul_candle", "Soul candles" },
+        { "foxfire_candle", "Foxfire candles" }, { "shadow_candle", "Shadow candles" },
+        { "ambrosium_candle", "Ambrosium candles" }, { "hellfire_candle", "Hellfire candles" },
+        { "ethereal_candle", "Ethereal candles, of cold fire" } };
     public static final Map<String, Integer> torchBurnout = new HashMap<>();
     public static final Map<String, Boolean> torchRain = new HashMap<>();
 
@@ -296,6 +300,9 @@ public final class Config {
         patch(
             "realisticTorchesLighters",
             "More items light Realistic Torches' torches, which otherwise only take the vanilla flint and steel: the torchLighters (Natura's flint and blaze) with a normal flame, Netherlicious' soul, foxfire and shadow flint and steels with theirs, the Aether's Zanite and Cinerarium with hellfire, its Zanite and Cyro with cold fire and AAC's Zanite and Ambrosium with ambrosium flame.");
+        patch(
+            "harvestCraftCandles",
+            "HarvestCraft candles smolder and go out like torches. Lighters change the flame and keep the wax colour. Creative candles stay lit and drop unlit candles. Needs Realistic Torches and torchClock. Use the same setting on client and server.");
         patch(
             "torchClock",
             "Torches burn out on AAC's clock (torches category): Realistic Torches' torch, Netherlicious' torches and bone torches, which otherwise burn forever or vanish, and the Aether's torches, which burn forever and are drawn as vanilla's torch with their flame. Each smolders, then becomes an unlit torch that any lighter relights. AAC adds bone torches of the Aether's flames. Burning torches are kept per chunk, so only loaded chunks are looked at, once a second; Realistic Torches no longer ticks every lit torch. Needs Realistic Torches.");
@@ -528,7 +535,7 @@ public final class Config {
         configuration.setCategoryLanguageKey(Categories.TORCHES, AdventuraArcanaCore.MODID + ".config.torches");
         configuration.setCategoryComment(
             Categories.TORCHES,
-            "Torches that burn out, after Realistic Torches: Realistic Torches' torch, Netherlicious' soul, foxfire and shadow torches and bone torches, and the Aether's ambrosium, hellfire and ethereal (cold fire) torches with AAC's bone torches of those flames. A lit torch smolders for the last tenth of its time, then becomes an unlit torch (the wooden ones Realistic Torches', the bone ones AAC's), which it also drops. Any lighter relights it, into its own flame. Each torch has its own settings below; Realistic Torches' torch.burnoutTime no longer applies. Needs Realistic Torches (Netherlicious for its torches and every bone torch, the Aether for its flames) and the torchClock patch. Changes need a restart.");
+            "Torches that burn out, after Realistic Torches: Realistic Torches' torch, Netherlicious' soul, foxfire and shadow torches and bone torches, and the Aether's ambrosium, hellfire and ethereal (cold fire) torches with AAC's bone torches of those flames. A lit torch smolders for the last tenth of its time, then becomes an unlit torch (the wooden ones Realistic Torches', the bone ones AAC's), which it also drops. Any lighter relights it, into its own flame. HarvestCraft candles keep their wax colour and share settings by flame. Each torch has its own settings below; Realistic Torches' torch.burnoutTime no longer applies. Needs Realistic Torches (Netherlicious for its torches and every bone torch, the Aether for its flames) and the torchClock patch. Changes need a restart.");
         configuration.setCategoryRequiresMcRestart(Categories.TORCHES, true);
         torchLighters = configuration.get(
             Categories.TORCHES,
