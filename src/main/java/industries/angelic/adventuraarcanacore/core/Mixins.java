@@ -87,6 +87,11 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.PROJECT_ZULU)
             .setApplyIf(() -> PatchSwitches.enabled("projectZuluHauntedArmorSets"))
             .addCommonMixins("projectzulu.MixinHauntedArmorSets")),
+    PROJECT_ZULU_PHARAOH_WIZARD(
+        new MixinBuilder("Make Project Zulu's mummy pharaoh an Uralte Zauber wizard").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.PROJECT_ZULU)
+            .setApplyIf(() -> PatchSwitches.enabled("projectZuluPharaohWizard"))
+            .addCommonMixins("projectzulu.MixinMummyPharaohWizard")),
     NATURA_NO_CLOUDS(new MixinBuilder("Generate no Natura clouds").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NATURA)
         .setApplyIf(() -> PatchSwitches.enabled("noNaturaClouds"))

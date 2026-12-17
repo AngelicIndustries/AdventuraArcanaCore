@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "id": "adventuraarcanacore:summon_mummy",
+  "behavior": "adventuraarcanacore:summon_mummy",
+  "action": "summon",
+  "requires": [
+    "ProjectZulu|Core"
+  ],
+  "enabled": {
+    "book": false,
+    "scroll": false,
+    "wands": false,
+    "npcs": true,
+    "dispensers": false,
+    "commands": true,
+    "treasure": false,
+    "trades": false,
+    "looting": false
+  },
+  "tier": "advanced",
+  "element": "necromancy",
+  "type": "minion",
+  "cost": 40,
+  "chargeup": 0,
+  "cooldown": 80,
+  "base_properties": {
+    "minion_count": 2,
+    "summon_radius": 5
+  }
+}

@@ -113,6 +113,27 @@ Netherlicious' Efrine; in the Twilight Forest ironwood, steeleaf and knightmetal
 suit with an unregistered item is skipped, and in a dimension without a suit Project Zulu's own choice stands. Switch:
 `projectZuluHauntedArmorSets`.
 
+## Project Zulu pharaoh
+
+`projectzulu.MixinMummyPharaohWizard` makes the mummy pharaoh an evil Uralte Zauber wizard when Uralte Zauber is
+loaded; without it nothing changes. `getHeldItem` returns a pyromancer's wand (Eldorn crystal, amethyst rod, gold
+pommel) with Firebolt, Summon Mummy, Life Drain and Wither bound, instead of the ankh, which it still drops. Its
+spells go through `UralteZauberAPI.castNpcSpell` (`compat/uraltezauber/PharaohSpells`):
+
+* Firebolt (potency x1.5) at a target 3 to 14 blocks away, every 2 seconds, in every stage.
+* Summon Mummy replaces `spawnMummy` in stages 3 and 4: two Project Zulu mummies around the pharaoh, set on its
+  target, counted against its limit as before.
+* Wither replaces `shootFireballAtTarget`, the ghast fireballs from the sky, in stages 2 and 4, at a target within 10
+  blocks.
+* Life Drain (potency x3) below 60% health: a 3 second channel at most every 15 seconds, through
+  `castNpcSpellTick`.
+
+Its stages and teleports are Project Zulu's. Summon Mummy is AAC's spell (`assets/adventuraarcanacore/spells`), for
+NPCs and commands only, since its mummies serve no one. It needs Uralte Zauber's `registerSpellDomain`; without it
+the pharaoh raises mummies Project Zulu's way. The wand needs `createModularWand`, without which it holds the plain
+apprentice pyromancer's wand, and Life Drain needs `castNpcSpellTick`, without which it drains in single hits. All
+three are reached by reflection until an Uralte Zauber with them is released. Switch: `projectZuluPharaohWizard`.
+
 ## Project Zulu lizard sounds
 
 `projectzulu.MixinLizardSounds` gives the lizard AAC's `mob.lizard.hurt`, `mob.lizard.death` and `mob.lizard.idle`

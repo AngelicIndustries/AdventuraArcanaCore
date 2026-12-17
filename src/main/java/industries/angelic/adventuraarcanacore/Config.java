@@ -284,6 +284,9 @@ public final class Config {
             "projectZuluHauntedArmorSets",
             "Project Zulu's haunted armor wears one of the hauntedArmorSets for its dimension, other mods' armor included, instead of always iron or gold.");
         patch(
+            "projectZuluPharaohWizard",
+            "With Uralte Zauber, Project Zulu's mummy pharaoh holds a pyromancer's wand instead of the ankh and casts from it like an evil wizard: Firebolt at range, Summon Mummy in place of raising mummies, Wither in place of calling ghast fireballs down from the sky, and Life Drain once it is hurt. It still teleports as before. Summon Mummy needs an Uralte Zauber that loads other mods' spells.");
+        patch(
             "projectZuluPlaySound",
             "Project Zulu's /playsound, which replaced vanilla's with the player before the sound and a range instead of volume and pitch, is /zuluplaysound, and /playsound is vanilla's again.");
         patch(

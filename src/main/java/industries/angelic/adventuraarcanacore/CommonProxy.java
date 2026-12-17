@@ -19,6 +19,7 @@ import industries.angelic.adventuraarcanacore.compat.netherlicious.Netherlicious
 import industries.angelic.adventuraarcanacore.compat.netherlicious.NetherliciousLanterns;
 import industries.angelic.adventuraarcanacore.compat.realistictorches.TorchClock;
 import industries.angelic.adventuraarcanacore.compat.realistictorches.Torches;
+import industries.angelic.adventuraarcanacore.compat.uraltezauber.UralteZauberCompat;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.food.BambooShoots;
 import industries.angelic.adventuraarcanacore.food.FoodBlocks;
@@ -41,6 +42,8 @@ public class CommonProxy {
         if (Config.enableBambooShoots) BambooShoots.register();
         if (Loader.isModLoaded("biomic")) BiomicIntegration.preInit();
         if (Loader.isModLoaded("RealisticTorches")) Torches.preInit();
+        if (Loader.isModLoaded("uraltezauber") && Loader.isModLoaded("ProjectZulu|Core")
+            && PatchSwitches.enabled("projectZuluPharaohWizard")) UralteZauberCompat.preInit();
         PixieJars.preInit();
         if (Config.extraBaubleSlots && Loader.isModLoaded("Baubles|Expanded")) BaubleSlots.requestShared();
         NetworkRegistry.INSTANCE.registerGuiHandler(AdventuraArcanaCore.instance, new GuiHandler());
