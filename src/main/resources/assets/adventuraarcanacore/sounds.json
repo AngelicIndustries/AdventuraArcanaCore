@@ -31,5 +31,23 @@
     "sounds": [
       "biomesoplenty:mob/pixie/say"
     ]
+  },
+  "mob.lizard.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "mob/lizard/hurt"
+    ]
+  },
+  "mob.lizard.death": {
+    "category": "hostile",
+    "sounds": [
+      "mob/lizard/death"
+    ]
+  },
+  "mob.lizard.idle": {
+    "category": "hostile",
+    "sounds": [
+      "mob/lizard/idle"
+    ]
   }
 }

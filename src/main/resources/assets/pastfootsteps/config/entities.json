@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "entities": {
+    "aac_projectzulu_beetle_as": {
+      "selector": { "class": "com.stek101.projectzulu.common.mobs.entity.EntityBeetleAS" },
+      "gait": "aac_insect",
+      "strideMultiplier": 0.4,
+      "childScale": 0.5,
+      "runSpeed": 0.2,
+      "volume": 0.08,
+      "referenceWidth": 1.4
+    },
+    "aac_projectzulu_beetle_bs": {
+      "parent": "aac_projectzulu_beetle_as",
+      "selector": { "class": "com.stek101.projectzulu.common.mobs.entity.EntityBeetleBS" }
+    },
+    "aac_projectzulu_lizard": {
+      "selector": { "class": "com.stek101.projectzulu.common.mobs.entity.EntityLizard" },
+      "gait": "paw_quadruped",
+      "strideMultiplier": 0.5,
+      "childScale": 0.5,
+      "runSpeed": 0.25,
+      "volume": 0.4,
+      "referenceWidth": 0.9
+    }
+  }
+}

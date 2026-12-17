@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "gaits": {
+    "aac_insect": {
+      "walk": [
+        { "footId": "rear_left", "phase": 0.16, "lateral": 0.6, "forward": -0.45 },
+        { "footId": "middle_right", "phase": 0.33, "lateral": -0.65, "forward": 0.0 },
+        { "footId": "front_left", "phase": 0.5, "lateral": 0.6, "forward": 0.5 },
+        { "footId": "rear_right", "phase": 0.66, "lateral": -0.6, "forward": -0.45 },
+        { "footId": "middle_left", "phase": 0.83, "lateral": 0.65, "forward": 0.0 },
+        { "footId": "front_right", "phase": 1.0, "lateral": -0.6, "forward": 0.5 }
+      ],
+      "run": [
+        { "footId": "rear_left", "phase": 0.5, "lateral": 0.6, "forward": -0.45 },
+        { "footId": "middle_right", "phase": 0.5, "lateral": -0.65, "forward": 0.0 },
+        { "footId": "front_left", "phase": 0.5, "lateral": 0.6, "forward": 0.5 },
+        { "footId": "rear_right", "phase": 1.0, "lateral": -0.6, "forward": -0.45 },
+        { "footId": "middle_left", "phase": 1.0, "lateral": 0.65, "forward": 0.0 },
+        { "footId": "front_right", "phase": 1.0, "lateral": -0.6, "forward": 0.5 }
+      ]
+    }
+  }
+}

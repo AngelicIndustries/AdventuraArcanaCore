@@ -93,6 +93,34 @@ by hand still works. Client only, early. Switch: `keepForgeSplash`.
 `/gamerule` change lasted only until the next one. It now adds its own gamerules, with those defaults, only to a world
 that lacks them, and leaves `keepInventory` alone. Switch: `projectZuluGamerules`.
 
+## Project Zulu beetles
+
+`projectzulu.MixinBeetleLegGait` replaces the leg angles of Project Zulu's two beetle models after their own pass. They
+swung their legs a few degrees at a large mob's pace, so a walking beetle slid along. Its legs now step in a tripod
+gait (rear and front leg of one side with the middle leg of the other), lifting while they swing forward, four times
+as fast as a vanilla limb swing and at full stride from a slow walk. Client only. Switch: `projectZuluBeetleGait`.
+
+AAC also ships Past Footsteps profiles for them (`assets/pastfootsteps/config/entities.json`): a six-legged
+`aac_insect` gait in `gaits.json`, very quiet (volume 0.08) and pitched up for their size. They match the beetles by
+class, so they need no setting.
+
+## Project Zulu haunted armor
+
+`projectzulu.MixinHauntedArmorSets` takes over `EntityHauntedArmor.setRandomArmor`, which always chose iron or gold.
+It picks one of the `hauntedArmorSets` (general category) listed for the mob's dimension: in the overworld iron, gold,
+chainmail and Battlegear 2's knight armor with its maces, war axes and spears; in the Nether gold, Fether's quartz and
+Netherlicious' Efrine; in the Twilight Forest ironwood, steeleaf and knightmetal; in the Aether zanite and gravitite. A
+suit with an unregistered item is skipped, and in a dimension without a suit Project Zulu's own choice stands. Switch:
+`projectZuluHauntedArmorSets`.
+
+## Project Zulu lizard sounds
+
+`projectzulu.MixinLizardSounds` gives the lizard AAC's `mob.lizard.hurt`, `mob.lizard.death` and `mob.lizard.idle`
+(CC0 hisses and a gecko chirp, every 240 ticks or so). It had Project Zulu's own hurt sound, vanilla's
+`game.neutral.die` (the player's) on death and no idle sound. Its steps play the block's step sound as vanilla mobs'
+do, instead of the iron golem's walk, so Past Footsteps' `aac_projectzulu_lizard` profile (a small paw quadruped)
+takes them over. Switch: `projectZuluLizardSounds`.
+
 ## OpenBlocks graves in tall worlds
 
 `openblocks.MixinGraveHeight` raises the top of OpenBlocks' grave search by however much the world reaches above

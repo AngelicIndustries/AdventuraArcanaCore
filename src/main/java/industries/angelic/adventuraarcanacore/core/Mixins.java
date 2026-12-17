@@ -74,6 +74,19 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.PROJECT_ZULU)
             .setApplyIf(() -> PatchSwitches.enabled("projectZuluBossBarConfig"))
             .addClientMixins("projectzulu.MixinBossHealthConfigOnce")),
+    PROJECT_ZULU_BEETLE_GAIT(new MixinBuilder("Walk Project Zulu's beetles in a tripod gait").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PROJECT_ZULU)
+        .setApplyIf(() -> PatchSwitches.enabled("projectZuluBeetleGait"))
+        .addClientMixins("projectzulu.MixinBeetleLegGait")),
+    PROJECT_ZULU_LIZARD_SOUNDS(new MixinBuilder("Give Project Zulu's lizard a lizard's sounds").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PROJECT_ZULU)
+        .setApplyIf(() -> PatchSwitches.enabled("projectZuluLizardSounds"))
+        .addCommonMixins("projectzulu.MixinLizardSounds")),
+    PROJECT_ZULU_HAUNTED_ARMOR_SETS(
+        new MixinBuilder("Dress Project Zulu's haunted armor in the hauntedArmorSets").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.PROJECT_ZULU)
+            .setApplyIf(() -> PatchSwitches.enabled("projectZuluHauntedArmorSets"))
+            .addCommonMixins("projectzulu.MixinHauntedArmorSets")),
     NATURA_NO_CLOUDS(new MixinBuilder("Generate no Natura clouds").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NATURA)
         .setApplyIf(() -> PatchSwitches.enabled("noNaturaClouds"))

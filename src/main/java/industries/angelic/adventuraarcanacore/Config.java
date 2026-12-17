@@ -36,6 +36,21 @@ public final class Config {
     public static boolean dropBrokenRecipes = true;
     public static double battleTowerChance = 1;
     public static double beeHoneyDrips = 1.0 / 12;
+    /** Project Zulu's own two suits and Battlegear's knight in the overworld, the dimensions' own metals elsewhere. */
+    private static final String[] HAUNTED_ARMOR_SETS = {
+        "0;minecraft:iron_sword;minecraft:iron_helmet,minecraft:iron_chestplate,minecraft:iron_leggings,minecraft:iron_boots",
+        "0;minecraft:golden_sword;minecraft:golden_helmet,minecraft:golden_chestplate,minecraft:golden_leggings,minecraft:golden_boots",
+        "0;minecraft:iron_sword;minecraft:chainmail_helmet,minecraft:chainmail_chestplate,minecraft:chainmail_leggings,minecraft:chainmail_boots",
+        "0;battlegear2:mace.iron,battlegear2:waraxe.iron,battlegear2:spear.iron,minecraft:iron_sword;battlegear2:knights_armour.helmet,battlegear2:knights_armour.plate,battlegear2:knights_armour.legs,battlegear2:knights_armour.boots",
+        "-1;minecraft:golden_sword;minecraft:golden_helmet,minecraft:golden_chestplate,minecraft:golden_leggings,minecraft:golden_boots",
+        "-1;fether:quartz_sword;fether:quartz_helmet,fether:quartz_chestplate,fether:quartz_leggings,fether:quartz_boots",
+        "-1;netherlicious:EfrineSword;netherlicious:EfrineHelmet,netherlicious:EfrineChestPlate,netherlicious:EfrineLeggings,netherlicious:EfrineBoots",
+        "7;TwilightForest:item.ironwoodSword;TwilightForest:item.ironwoodHelm,TwilightForest:item.ironwoodPlate,TwilightForest:item.ironwoodLegs,TwilightForest:item.ironwoodBoots",
+        "7;TwilightForest:item.steeleafSword;TwilightForest:item.steeleafHelm,TwilightForest:item.steeleafPlate,TwilightForest:item.steeleafLegs,TwilightForest:item.steeleafBoots",
+        "7;TwilightForest:item.knightlySword;TwilightForest:item.knightlyHelm,TwilightForest:item.knightlyPlate,TwilightForest:item.knightlyLegs,TwilightForest:item.knightlyBoots",
+        "4;aether_legacy:zanite_sword;aether_legacy:zanite_helmet,aether_legacy:zanite_chestplate,aether_legacy:zanite_leggings,aether_legacy:zanite_boots",
+        "4;aether_legacy:gravitite_sword;aether_legacy:gravitite_helmet,aether_legacy:gravitite_chestplate,aether_legacy:gravitite_leggings,aether_legacy:gravitite_boots" };
+    public static String[] hauntedArmorSets = HAUNTED_ARMOR_SETS;
     public static final int COLOR_STRENGTH_SUPERNOVA = 0, COLOR_STRENGTH_LINEAR = 1, COLOR_STRENGTH_STRONG = 2,
         COLOR_STRENGTH_FULL = 3;
     private static final String[] COLOR_STRENGTHS = { "supernova", "linear", "strong", "full" };
@@ -190,6 +205,14 @@ public final class Config {
             1.0)
             .setLanguageKey(AdventuraArcanaCore.MODID + ".config.beeHoneyDrips")
             .getDouble();
+        hauntedArmorSets = configuration.get(
+            Categories.GENERAL,
+            "hauntedArmorSets",
+            HAUNTED_ARMOR_SETS,
+            "The suits Project Zulu's haunted armor wears, one picked at random among those for the dimension it appears in, as DIMENSIONS;WEAPONS;HELMET,CHESTPLATE,LEGGINGS,BOOTS: dimension IDs, then the weapons it holds one of, then the armor, all as registry names. A suit with an item no mod registered is skipped. In a dimension without a suit it keeps Project Zulu's iron or gold. Needs the projectZuluHauntedArmorSets patch; changes need a restart.")
+            .setLanguageKey(AdventuraArcanaCore.MODID + ".config.hauntedArmorSets")
+            .setRequiresMcRestart(true)
+            .getStringList();
         String strength = configuration.get(
             Categories.GENERAL,
             "coloredLightStrength",
@@ -251,6 +274,15 @@ public final class Config {
         patch(
             "projectZuluGamerules",
             "Project Zulu no longer sets keepInventory and its dropInventory, dropHotbar, dropArmor and dropXP gamerules back to its config defaults whenever a world loads, which undid /gamerule changes. It only adds its own gamerules, with those defaults, to a world that lacks them.");
+        patch(
+            "projectZuluBeetleGait",
+            "Project Zulu's beetles walk in a tripod gait, as insects do: the front and rear leg of one side step with the middle leg of the other. Their legs barely moved before. Client only.");
+        patch(
+            "projectZuluLizardSounds",
+            "Project Zulu's lizard hisses when hurt and dying and chirps now and then, instead of its harsh hurt sound and the player's hurt sound on death, and steps with the sound of the block it walks on, as other mobs do, instead of the iron golem's clanking steps. Past Footsteps then takes its steps over.");
+        patch(
+            "projectZuluHauntedArmorSets",
+            "Project Zulu's haunted armor wears one of the hauntedArmorSets for its dimension, other mods' armor included, instead of always iron or gold.");
         patch(
             "projectZuluPlaySound",
             "Project Zulu's /playsound, which replaced vanilla's with the player before the sound and a range instead of volume and pitch, is /zuluplaysound, and /playsound is vanilla's again.");

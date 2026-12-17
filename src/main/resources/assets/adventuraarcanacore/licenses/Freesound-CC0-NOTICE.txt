@@ -16,3 +16,15 @@ sounds/block/jar/uncork.ogg
   An excerpt from "uncorking a wine" by Luisa_Sanchez
   https://freesound.org/people/Luisa_Sanchez/sounds/816976/
   As An Extra Touch made it for Wild Mobs' mired bottle: trimmed and raised into a limiter.
+
+sounds/mob/lizard/hurt.ogg, sounds/mob/lizard/death.ogg
+  Two excerpts from "hiss3.wav" by Reitanna (0.66-0.85 s and 0.24-0.84 s)
+  https://freesound.org/people/Reitanna/sounds/343928/
+
+sounds/mob/lizard/idle.ogg
+  An excerpt from "Lagartija 3.wav" by Gamba_04 (0.26-0.45 s)
+  https://freesound.org/people/Gamba_04/sounds/447289/
+
+The lizard sounds were cut from the sound pages' HQ Ogg previews, mixed
+down to mono, high-passed at 120 Hz, faded at both ends and normalized
+to a -6 dB peak. Changes made for Adventura Arcana Core, 2026.
