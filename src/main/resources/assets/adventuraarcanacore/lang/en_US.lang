@@ -53,6 +53,7 @@ adventuraarcanacore.config.projectZuluLizardSounds=Project Zulu lizard sounds
 adventuraarcanacore.config.realisticTorchesLighters=More lighters for Realistic Torches
 adventuraarcanacore.config.harvestCraftCandles=HarvestCraft candles burn out
 adventuraarcanacore.config.torchClock=Torches burn out on AAC's clock
+adventuraarcanacore.config.adjaChestTwilightForest=Pair Twilight Forest chests with AdjaChest
 adventuraarcanacore.config.chestSneakPlacing=Sneak-placed chests pair on purpose
 adventuraarcanacore.config.aetherChestPairs=Aether chests pair like AdjaChest's
 adventuraarcanacore.config.betterFoliageFilterCache=Better Foliage filters across threads

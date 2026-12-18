@@ -319,6 +319,9 @@ public final class Config {
             "torchClock",
             "Torches burn out on AAC's clock (torches category): Realistic Torches' torch, Netherlicious' torches and bone torches, which otherwise burn forever or vanish, and the Aether's torches, which burn forever and are drawn as vanilla's torch with their flame. Each smolders, then becomes an unlit torch that any lighter relights. AAC adds bone torches of the Aether's flames. Burning torches are kept per chunk, so only loaded chunks are looked at, once a second; Realistic Torches no longer ticks every lit torch. Needs Realistic Torches.");
         patch(
+            "adjaChestTwilightForest",
+            "Let AdjaChest pair Twilight Forest chests after the neighbor check changed in Twilight Forest 2.8.9. Use the same setting on client and server.");
+        patch(
             "chestSneakPlacing",
             "A chest placed while sneaking pairs only on purpose: placed against the side of a single chest of its kind, it pairs with that one and takes its facing; placed anywhere else, it stays single. Such a chest never pairs on its own later, and no neighbor takes it. For the chests AdjaChest pairs (vanilla, Netherlicious, Twilight Forest) and, with aetherChestPairs, the Aether's. Needs AdjaChest; use the same setting on client and server.");
         patch(

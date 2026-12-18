@@ -204,6 +204,11 @@ other flames, smoldering and unlit candles, and permanent creative candles for s
 
 ## Chests
 
+Twilight Forest 2.8.9 replaced `TileEntityTFChest.func_145977_a` with `getAdjacentChest`. AdjaChest beta10
+still shadows the old method. With both mods installed, `core.TwilightChestTransformer` supplies that method
+before Mixin resolves the shadow. It asks Twilight Forest for the adjacent chest and returns true if it found
+one. Older versions keep their own check. Use `adjaChestTwilightForest` on both client and server.
+
 AdjaChest pairs a chest with one neighbor of its kind facing the same way, so any number of chests can stand side by
 side. `minecraft.MixinBlockChestSneakPlace` and `MixinTileEntityChestPairs` (early, with AdjaChest) make a chest placed
 while sneaking pair only on purpose: placed against the side of a single chest of its kind, it pairs with that one and
