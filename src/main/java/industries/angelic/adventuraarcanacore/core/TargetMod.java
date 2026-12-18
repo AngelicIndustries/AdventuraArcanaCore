@@ -62,6 +62,8 @@ public enum TargetMod implements ITargetMod {
     RUINS(new TargetModBuilder().setModId("AS_Ruins")
         .setTargetClass("atomicstryker.ruins.common.RuinsMod")),
     /** Found by its coremod, as its mixins change vanilla's worlds before mods load. */
+    SPECIAL_MOBS(new TargetModBuilder().setModId("SpecialMobs")
+        .setTargetClass("toast.specialMobs.ReplacementEntry")),
     SUPERNOVA(new TargetModBuilder().setModId("supernova")
         .setCoreModClass("com.mitchej123.supernova.core.SupernovaCore")),
     TWILIGHT_FOREST(new TargetModBuilder().setModId("TwilightForest")

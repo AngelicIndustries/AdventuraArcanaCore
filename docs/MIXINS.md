@@ -142,6 +142,12 @@ three are reached by reflection until an Uralte Zauber with them is released. Sw
 do, instead of the iron golem's walk, so Past Footsteps' `aac_projectzulu_lizard` profile (a small paw quadruped)
 takes them over. Switch: `projectZuluLizardSounds`.
 
+## Special Mobs in the Alpha Grove
+
+`specialmobs.MixinReplacementKeepBiomes` returns early from Special Mobs' `ReplacementEntry.replace()` for a mob
+standing in a biome named in `specialMobsVanillaBiomes` (default: Alpha Grove), and marks it with Special Mobs' `smi`
+flag as already handled, so it stays vanilla where it walks later. Switch: `specialMobsVanillaBiomes`.
+
 ## Golem Tweaks and Et Futurum
 
 The `golemTweaksHealing` patch lets players right-click Et Futurum snow golems with a snowball or throw one at

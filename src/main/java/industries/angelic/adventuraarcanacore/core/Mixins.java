@@ -78,6 +78,11 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.PROJECT_ZULU)
         .setApplyIf(() -> PatchSwitches.enabled("projectZuluBeetleGait"))
         .addClientMixins("projectzulu.MixinBeetleLegGait")),
+    SPECIAL_MOBS_VANILLA_BIOMES(
+        new MixinBuilder("Leave vanilla mobs to themselves in the specialMobsVanillaBiomes").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.SPECIAL_MOBS)
+            .setApplyIf(() -> PatchSwitches.enabled("specialMobsVanillaBiomes"))
+            .addCommonMixins("specialmobs.MixinReplacementKeepBiomes")),
     PROJECT_ZULU_LIZARD_SOUNDS(new MixinBuilder("Give Project Zulu's lizard a lizard's sounds").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.PROJECT_ZULU)
         .setApplyIf(() -> PatchSwitches.enabled("projectZuluLizardSounds"))

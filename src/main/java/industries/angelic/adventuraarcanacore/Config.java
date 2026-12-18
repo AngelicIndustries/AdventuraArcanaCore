@@ -58,6 +58,7 @@ public final class Config {
     public static volatile int coloredLightStrengthCurve = COLOR_STRENGTH_STRONG;
     public static String[] itemLightColors = {};
     public static String[] removedSpawns = { "EntityHorse" };
+    public static String[] specialMobsVanillaBiomes = { "Alpha Grove" };
     public static String[] shaderBlockAliases = { "dimdoors:fadebloom=minecraft:red_flower" };
     public static String[] torchLighters = { "Natura:natura.flintandblaze" };
     public static int torchRainDelay = 100;
@@ -226,6 +227,13 @@ public final class Config {
             .setLanguageKey(AdventuraArcanaCore.MODID + ".config.removedSpawns")
             .setRequiresMcRestart(true)
             .getStringList();
+        specialMobsVanillaBiomes = configuration.get(
+            Categories.GENERAL,
+            "specialMobsVanillaBiomes",
+            specialMobsVanillaBiomes,
+            "Biomes, by name, where Special Mobs doesn't swap vanilla zombies, skeletons, spiders, creepers and the rest for its own kinds, so they stay as vanilla made them. Needs the specialMobsVanillaBiomes patch.")
+            .setLanguageKey(AdventuraArcanaCore.MODID + ".config.specialMobsVanillaBiomes")
+            .getStringList();
         String strength = configuration.get(
             Categories.GENERAL,
             "coloredLightStrength",
@@ -293,6 +301,9 @@ public final class Config {
         patch(
             "projectZuluBeetleGait",
             "Project Zulu's beetles walk in a tripod gait, as insects do: the front and rear leg of one side step with the middle leg of the other. Their legs barely moved before. Client only.");
+        patch(
+            "specialMobsVanillaBiomes",
+            "Special Mobs leaves vanilla mobs as they are in the biomes of specialMobsVanillaBiomes, such as the Alpha Grove, where only what Minecraft's Alpha versions had should spawn.");
         patch(
             "projectZuluLizardSounds",
             "Project Zulu's lizard hisses when hurt and dying and chirps now and then, instead of its harsh hurt sound and the player's hurt sound on death, and steps with the sound of the block it walks on, as other mobs do, instead of the iron golem's clanking steps. Past Footsteps then takes its steps over.");
