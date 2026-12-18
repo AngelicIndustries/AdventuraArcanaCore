@@ -439,6 +439,9 @@ public final class Config {
             "etFuturumHoneyDrips",
             "Full Et Futurum bee nests and beehives let fall only the share of their honey drips set by beeHoneyDrips. Client only.");
         patch(
+            "golemTweaksHealing",
+            "Heal Et Futurum snow golems with held or thrown snowballs using Golem Tweaks' snowGolemHealAmount. Use the same setting on client and server.");
+        patch(
             "golemTweaksShearing",
             "Disable shearing on Golem Tweaks snow golems while Et Futurum's shearable snow golems are enabled. Use the same setting on client and server.");
         patch(

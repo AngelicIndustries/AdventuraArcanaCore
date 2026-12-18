@@ -144,6 +144,10 @@ takes them over. Switch: `projectZuluLizardSounds`.
 
 ## Golem Tweaks and Et Futurum
 
+The `golemTweaksHealing` patch lets players right-click Et Futurum snow golems with a snowball or throw one at
+them. Healing uses Golem Tweaks' `snowGolemHealAmount` (zero disables it) and extinguishes the golem. A right-click
+only consumes a snowball when the golem gains health and the player is outside creative mode.
+
 With both mods loaded, the `golemTweaksShearing` patch disables `isShearable` and `onSheared` on Golem Tweaks'
 `EntitySnowGolemExtension` while Et Futurum's `enableShearableSnowGolems` is on. Match the settings on both sides.
 Golem Tweaks 1.3.4 has no shearing switch. Et Futurum replaces vanilla snowmen on world join, before Golem Tweaks

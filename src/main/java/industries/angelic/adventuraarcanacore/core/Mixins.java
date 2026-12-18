@@ -295,6 +295,11 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.ET_FUTURUM)
         .setApplyIf(() -> PatchSwitches.enabled("etFuturumHoneyDrips"))
         .addClientMixins("etfuturum.MixinBeeHiveHoneyDrips")),
+    GOLEM_TWEAKS_HEALING(new MixinBuilder("Heal Et Futurum snow golems with snowballs").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.GOLEM_TWEAKS)
+        .addRequiredMod(TargetMod.ET_FUTURUM)
+        .setApplyIf(() -> PatchSwitches.enabled("golemTweaksHealing"))
+        .addCommonMixins("golemtweaks.MixinSnowGolemHealing")),
     GOLEM_TWEAKS_SHEARING(new MixinBuilder("Leave snow golem shearing to Et Futurum").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.GOLEM_TWEAKS)
         .addRequiredMod(TargetMod.ET_FUTURUM)
