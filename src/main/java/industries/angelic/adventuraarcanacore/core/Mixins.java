@@ -47,6 +47,9 @@ public enum Mixins implements IMixins {
         new MixinBuilder("Resume only paused sounds, without replaying menu clicks").setPhase(Phase.EARLY)
             .setApplyIf(() -> PatchSwitches.enabled("resumePausedSounds"))
             .addClientMixins("minecraft.MixinSoundManagerPause")),
+    CREATIVE_SWORD(new MixinBuilder("Give creative sword kills player credit").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("creativeSword"))
+        .addCommonMixins("minecraft.AccessorCreativeSwordKill")),
     CREATIVE_CLEAR_INVENTORY(
         new MixinBuilder("Label the creative Destroy Item slot Clear Inventory with shift held").setPhase(Phase.EARLY)
             .setApplyIf(() -> PatchSwitches.enabled("creativeClearInventory"))

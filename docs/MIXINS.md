@@ -142,6 +142,14 @@ three are reached by reflection until an Uralte Zauber with them is released. Sw
 do, instead of the iron golem's walk, so Past Footsteps' `aac_projectzulu_lizard` profile (a small paw quadruped)
 takes them over. Switch: `projectZuluLizardSounds`.
 
+## Creative Sword
+
+The `creativeSword` switch registers `adventuraarcanacore:creative_sword` in the Combat tab and enables
+`minecraft.AccessorCreativeSwordKill` on both sides. There is no recipe. Only creative players get the
+one-hit effect. Mob hits go straight to the owner's death handling, including hits on dragon parts, Hydra
+heads and Naga segments. The accessor gives the wielder credit for drops and XP. Hits on players go through
+normal player damage checks so server PvP and team rules still apply.
+
 ## Special Mobs in the Alpha Grove
 
 `specialmobs.MixinReplacementKeepBiomes` returns early from Special Mobs' `ReplacementEntry.replace()` for a mob

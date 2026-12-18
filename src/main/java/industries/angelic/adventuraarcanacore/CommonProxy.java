@@ -9,6 +9,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
+import cpw.mods.fml.common.registry.GameRegistry;
 import industries.angelic.adventuraarcanacore.compartment.Compartments;
 import industries.angelic.adventuraarcanacore.compartment.TileCompartment;
 import industries.angelic.adventuraarcanacore.compat.baubles.BaubleSlots;
@@ -26,6 +27,7 @@ import industries.angelic.adventuraarcanacore.food.FoodBlocks;
 import industries.angelic.adventuraarcanacore.food.FoodLinks;
 import industries.angelic.adventuraarcanacore.food.PamFood;
 import industries.angelic.adventuraarcanacore.gui.GuiHandler;
+import industries.angelic.adventuraarcanacore.item.ItemCreativeSword;
 import industries.angelic.adventuraarcanacore.sounds.WolfHowls;
 import industries.angelic.adventuraarcanacore.util.BrokenRecipes;
 import industries.angelic.adventuraarcanacore.util.RemovedSpawns;
@@ -37,6 +39,8 @@ public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         Config.loadConfig(event.getSuggestedConfigurationFile());
         Toasts.register();
+        if (PatchSwitches.enabled("creativeSword"))
+            GameRegistry.registerItem(new ItemCreativeSword(), "creative_sword");
         if (Config.enableCompartments) Compartments.preInit();
         if (Config.enableWorktable) Worktables.preInit();
         if (Config.enableWildFood) FoodBlocks.register();

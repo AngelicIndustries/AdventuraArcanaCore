@@ -256,6 +256,9 @@ public final class Config {
             "resumePausedSounds",
             "Resume only paused sounds, preventing menu clicks from replaying on Return to Game.");
         patch(
+            "creativeSword",
+            "Add a sword to the Combat tab that kills in one hit in creative mode. Use the same setting on client and server.");
+        patch(
             "creativeClearInventory",
             "The creative inventory's Destroy Item slot reads Clear Inventory while shift is held, as shift-clicking it clears the whole inventory. Client only.");
         patch(
