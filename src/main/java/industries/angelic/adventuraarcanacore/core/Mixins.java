@@ -114,6 +114,12 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.ET_FUTURUM)
             .setApplyIf(() -> PatchSwitches.enabled("saltyModEtFuturumSounds"))
             .addCommonMixins("saltymod.MixinSaltyEtFuturumSounds")),
+    TWILIGHT_FOREST_FIREFLY_COLORS(
+        new MixinBuilder("Give Twilight Forest fireflies and jars green light in Supernova").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.TWILIGHT_FOREST)
+            .addRequiredMod(TargetMod.SUPERNOVA)
+            .setApplyIf(() -> PatchSwitches.enabled("twilightForestFireflyColors"))
+            .addCommonMixins("supernova.MixinTwilightFireflyColors")),
     TWILIGHT_FOREST_FIREFLY_GLOW(
         new MixinBuilder("Draw Twilight Forest's firefly glows after water, without cutting holes in it")
             .setPhase(Phase.LATE)

@@ -298,7 +298,19 @@ glow showed over the bare background: a dark halo cut into the water, with and w
 in both passes (`twilightforest.MixinFireflyRenderPasses`), the body in the solid pass and the glow in the translucent
 pass after water without depth and with full block light and no sky light, so shaders don't tint it the sky's blue
 (`MixinFireflyRendererGlow`); the fireflies render in the translucent pass only
-(`MixinTinyFireflyPass`), without depth (`MixinTinyFireflyDepth`). Switch: `twilightForestFireflyGlow`.
+(`MixinTinyFireflyPass`), with depth writes off (`MixinTinyFireflyDepth`). The switch is `twilightForestFireflyGlow`.
+
+With that patch and `twilightForestFireflyShader` enabled, an active Angelica shader pack replaces the flat glow
+on each firefly and the flashes around fireflies and placed jars. The same mixins send the positions, sizes and
+pulse levels to `compat.twilightforest.FireflyGlow`. It follows the tail as a mounted firefly turns, skips shadow
+passes and draws all visible lights in one batch at the end of world rendering. A small yellow-green core fades
+into a soft green halo. Solid blocks still hide the lights. Switching shaders off or a shader compilation failure
+restores Twilight Forest's glow.
+
+The separate `twilightForestFireflyColors` switch works with or without a shader pack. With Supernova installed,
+`supernova.MixinTwilightFireflyColors` gives both `TwilightForest:tile.TFFirefly` and `TwilightForest:tile.TFFireflyJar`
+green block light (10, 15, 7) at the end of `TwilightForestColors.register`. Entries in `supernova-colors.cfg` still
+take precedence. Use the same switch on client and server.
 
 ## WAILA with Chromatic Tooltips
 

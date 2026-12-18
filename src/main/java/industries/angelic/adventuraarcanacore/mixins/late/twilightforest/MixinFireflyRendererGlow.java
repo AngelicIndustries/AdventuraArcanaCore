@@ -10,14 +10,16 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+import industries.angelic.adventuraarcanacore.compat.twilightforest.FireflyGlow;
 import twilightforest.client.model.ModelTFFirefly;
 import twilightforest.client.renderer.TileEntityTFFireflyRenderer;
+import twilightforest.tileentity.TileEntityTFFirefly;
 
 /**
  * Splits a firefly's rendering between the world passes (MixinFireflyRenderPasses): the body in the solid pass, the
- * glow in the translucent pass after water, without writing depth so it blends over whatever lies behind. The glow is
- * lit as a light source, full block light and no sky light: shaders light the quad from its lightmap, and outdoors the
- * sky light tinted it the sky's blue. Outside the world passes (pass -1) both draw as before.
+ * glow in the translucent pass after water, without writing depth so it blends over whatever lies behind. With a shader
+ * pack, FireflyGlow draws the glow in a batch after the world. The original quad gets full block light and no sky
+ * light, so it stays out of the sky's blue tint. Outside the world passes (pass -1) both draw as before.
  */
 @Mixin(value = TileEntityTFFireflyRenderer.class, remap = false)
 public abstract class MixinFireflyRendererGlow {
@@ -38,13 +40,15 @@ public abstract class MixinFireflyRendererGlow {
         method = "renderTileEntityFireflyAt",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/ModelRenderer;render(F)V", remap = true),
         require = 1)
-    private void adventuraarcanacore$glow(ModelRenderer glow, float scale) {
+    private void adventuraarcanacore$glow(ModelRenderer glow, float scale, TileEntityTFFirefly tile, double x, double y,
+        double z, float partialTicks) {
         int pass = MinecraftForgeClient.getRenderPass();
         if (pass == 0) return;
         if (pass != 1) {
             glow.render(scale);
             return;
         }
+        if (FireflyGlow.placed(tile, x, y, z)) return;
         float block = OpenGlHelper.lastBrightnessX, sky = OpenGlHelper.lastBrightnessY;
         OpenGlHelper.setLightmapTextureCoords(
             OpenGlHelper.lightmapTexUnit,

@@ -29,6 +29,7 @@ import industries.angelic.adventuraarcanacore.compat.jars.PixieJarRenderer;
 import industries.angelic.adventuraarcanacore.compat.jars.PixieJars;
 import industries.angelic.adventuraarcanacore.compat.jars.TilePixieJar;
 import industries.angelic.adventuraarcanacore.compat.supernova.LightColorCommand;
+import industries.angelic.adventuraarcanacore.compat.twilightforest.FireflyGlow;
 import industries.angelic.adventuraarcanacore.core.AetherBuild;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.sounds.CaveMoodFilter;
@@ -76,6 +77,9 @@ public class ClientProxy extends CommonProxy {
             ShaderTuning.register();
         if (Loader.isModLoaded("angelica") && PatchSwitches.enabled("coloredLightDebug")) ColoredLightDebug.register();
         if (Loader.isModLoaded("supernova") || Loader.isModLoaded("angelica")) LightColorCommand.register();
+        if (Loader.isModLoaded("TwilightForest") && Loader.isModLoaded("angelica")
+            && PatchSwitches.enabled("twilightForestFireflyGlow")
+            && PatchSwitches.enabled("twilightForestFireflyShader")) FireflyGlow.register();
         // The critter jars' items, once their mods have made them
         if (PixieJars.pixieJar != null && PixieJars.bopJarFilled() != null)
             MinecraftForgeClient.registerItemRenderer(PixieJars.bopJarFilled(), pixieJars);

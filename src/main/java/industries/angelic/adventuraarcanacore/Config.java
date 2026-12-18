@@ -343,6 +343,12 @@ public final class Config {
             "twilightForestFireflyGlow",
             "Twilight Forest's fireflies glow over water: the glow of firefly blocks and of the tiny and ambient fireflies is drawn after water, without depth. Drawn before it, the glow cut a dark hole into the water behind it. Client only.");
         patch(
+            "twilightForestFireflyShader",
+            "With an Angelica shader pack active, replace Twilight Forest's flat firefly glows with pulsing green lights. Needs twilightForestFireflyGlow. Client only.");
+        patch(
+            "twilightForestFireflyColors",
+            "Supernova gives Twilight Forest's fireflies and firefly jars green light. Overrides in supernova-colors.cfg still win. Use the same setting on client and server.");
+        patch(
             "angelicaDsWeather",
             "Dynamic Surroundings' rain sounds, splashes and auroras work with Angelica's weather, which otherwise skips them. The game stops at startup if Angelica or Dynamic Surroundings changed in a way the patch doesn't fit.");
         patch(

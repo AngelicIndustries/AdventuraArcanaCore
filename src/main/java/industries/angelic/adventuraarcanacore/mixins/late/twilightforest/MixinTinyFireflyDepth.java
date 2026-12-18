@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import industries.angelic.adventuraarcanacore.compat.twilightforest.FireflyGlow;
 import twilightforest.client.renderer.entity.RenderTFTinyFirefly;
 import twilightforest.entity.passive.EntityTFTinyFirefly;
 
@@ -13,10 +14,11 @@ import twilightforest.entity.passive.EntityTFTinyFirefly;
 @Mixin(value = RenderTFTinyFirefly.class, remap = false)
 public abstract class MixinTinyFireflyDepth {
 
-    @Inject(method = "doRenderTinyFirefly", at = @At("HEAD"), require = 1)
+    @Inject(method = "doRenderTinyFirefly", at = @At("HEAD"), cancellable = true, require = 1)
     private void adventuraarcanacore$noDepth(EntityTFTinyFirefly firefly, double x, double y, double z,
         float brightness, float size, CallbackInfo ci) {
-        GL11.glDepthMask(false);
+        if (FireflyGlow.flying(x, y, z, brightness, size)) ci.cancel();
+        else GL11.glDepthMask(false);
     }
 
     @Inject(method = "doRenderTinyFirefly", at = @At("RETURN"), require = 1)
