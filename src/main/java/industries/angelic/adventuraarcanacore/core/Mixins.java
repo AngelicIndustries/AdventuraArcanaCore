@@ -295,6 +295,11 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.ET_FUTURUM)
         .setApplyIf(() -> PatchSwitches.enabled("etFuturumHoneyDrips"))
         .addClientMixins("etfuturum.MixinBeeHiveHoneyDrips")),
+    GOLEM_TWEAKS_SHEARING(new MixinBuilder("Leave snow golem shearing to Et Futurum").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.GOLEM_TWEAKS)
+        .addRequiredMod(TargetMod.ET_FUTURUM)
+        .setApplyIf(() -> PatchSwitches.enabled("golemTweaksShearing"))
+        .addCommonMixins("golemtweaks.MixinSnowGolemShearing")),
     DIMDOORS_ENTITY_CHUNK_GEN(
         new MixinBuilder("Let mobs going through Dimensional Doors generate the pocket they enter").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.DIMENSIONAL_DOORS)

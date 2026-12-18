@@ -439,6 +439,9 @@ public final class Config {
             "etFuturumHoneyDrips",
             "Full Et Futurum bee nests and beehives let fall only the share of their honey drips set by beeHoneyDrips. Client only.");
         patch(
+            "golemTweaksShearing",
+            "Disable shearing on Golem Tweaks snow golems while Et Futurum's shearable snow golems are enabled. Use the same setting on client and server.");
+        patch(
             "etFuturumConcreteTracking",
             "Falling concrete powder turns into concrete in the first water it reaches from the falling block itself, instead of from Et Futurum's per-tick tracking, which crashed the server (ConcurrentModificationException in doConcreteTracking), made two concrete from one powder falling fast into deep water, and kept powder whose chunk had unloaded.");
         patch(

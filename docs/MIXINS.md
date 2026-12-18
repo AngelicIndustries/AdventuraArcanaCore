@@ -142,6 +142,14 @@ three are reached by reflection until an Uralte Zauber with them is released. Sw
 do, instead of the iron golem's walk, so Past Footsteps' `aac_projectzulu_lizard` profile (a small paw quadruped)
 takes them over. Switch: `projectZuluLizardSounds`.
 
+## Golem Tweaks and Et Futurum
+
+With both mods loaded, the `golemTweaksShearing` patch disables `isShearable` and `onSheared` on Golem Tweaks'
+`EntitySnowGolemExtension` while Et Futurum's `enableShearableSnowGolems` is on. Match the settings on both sides.
+Golem Tweaks 1.3.4 has no shearing switch. Et Futurum replaces vanilla snowmen on world join, before Golem Tweaks
+checks for vanilla snowmen on their first tick. Ordinary snowmen therefore use Et Futurum's behavior. The patch
+covers Golem Tweaks snowmen spawned directly or loaded from a save. Iron golems are unaffected.
+
 ## Arctic wolves
 
 The pack leaves wolves to vanilla and turns Wild Mobs' own wolf off, so `minecraft.MixinWolfArcticCoat` carries over
