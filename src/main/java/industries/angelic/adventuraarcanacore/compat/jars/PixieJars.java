@@ -1,17 +1,30 @@
 package industries.angelic.adventuraarcanacore.compat.jars;
 
 import java.lang.reflect.Method;
+import java.util.List;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.event.FMLInterModComms;
 import cpw.mods.fml.common.registry.GameRegistry;
 import industries.angelic.adventuraarcanacore.AdventuraArcanaCore;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
+import industries.angelic.adventuraarcanacore.util.RemovedSpawns;
 
 /**
  * Critter jars that act alike. Biomes O' Plenty's pixie jar can be set down (pixieJarPlacing). Sneak-using it, or
@@ -31,22 +44,63 @@ public final class PixieJars {
 
     public static BlockPixieJar pixieJar;
     private static Item bopJarFilled;
+    private static final String REWIND = "mobrewindiceandfire";
+    private static final String EYES = "eyesintheshadows";
+    static Item sharedEmpty;
+    static Item eyeEmpty;
+    private static boolean fireflies;
+    static boolean preferRewind;
+    static Block rewindJar;
+    static int rewindRenderId = -1;
+
+    static EntityLivingBase rewindPixie(World world, int variant) {
+        if (!(EntityList.createEntityByName(REWIND + ".pixie", world) instanceof EntityLivingBase pixie)) return null;
+        NBTTagCompound tag = new NBTTagCompound();
+        pixie.writeEntityToNBT(tag);
+        tag.setInteger("Variant", variant);
+        pixie.readEntityFromNBT(tag);
+        return pixie;
+    }
 
     private PixieJars() {}
 
     public static void preInit() {
         boolean pixies = Loader.isModLoaded("BiomesOPlenty") && PatchSwitches.enabled("pixieJarPlacing");
-        boolean fireflies = Loader.isModLoaded("TwilightForest") && PatchSwitches.enabled("fireflyJarRelease");
+
         if (pixies) {
             pixieJar = new BlockPixieJar();
             GameRegistry.registerBlock(pixieJar, (Class<? extends ItemBlock>) null, "pixie_jar");
             GameRegistry.registerTileEntity(TilePixieJar.class, AdventuraArcanaCore.MODID + ":pixie_jar");
         }
-        if (pixies || fireflies) MinecraftForge.EVENT_BUS.register(new JarReleases(pixies, fireflies));
     }
 
-    /** Colors the pixie's light pink with Supernova. */
     public static void init() {
+        if (Loader.isModLoaded(REWIND) && GameRegistry.findBlock(REWIND, "pixie_jar") != null) {
+            if (PatchSwitches.enabled("iceAndFirePixieJars")) {
+                rewindJar = GameRegistry.findBlock(REWIND, "pixie_jar");
+                NBTTagCompound style = new NBTTagCompound();
+                style.setInteger("renderId", rewindRenderId);
+                FMLInterModComms.sendMessage(REWIND, "critterJar", style);
+            }
+            if (Loader.isModLoaded("BiomesOPlenty") && PatchSwitches.enabled("preferIceAndFirePixies")) {
+                preferRewind = true;
+                RemovedSpawns.apply(new String[] { "BiomesOPlenty.Pixie" });
+                MinecraftForge.EVENT_BUS.register(new DisableBopPixies());
+            }
+        }
+        if (Loader.isModLoaded("BiomesOPlenty") && PatchSwitches.enabled("sharedCritterJar")) {
+            sharedEmpty = GameRegistry.findItem("BiomesOPlenty", "jarEmpty");
+            if (sharedEmpty != null) {
+                eyeEmpty = GameRegistry.findItem(EYES, "empty_jar");
+                if (eyeEmpty != null)
+                    FMLInterModComms.sendMessage(EYES, "sharedCritterJar", new ItemStack(sharedEmpty));
+                if (rewindJar != null)
+                    FMLInterModComms.sendMessage(REWIND, "sharedCritterJar", new ItemStack(sharedEmpty));
+            }
+        }
+        fireflies = Loader.isModLoaded("TwilightForest") && PatchSwitches.enabled("fireflyJarRelease");
+        if (pixieJar != null || fireflies || rewindJar != null || preferRewind || eyeEmpty != null)
+            MinecraftForge.EVENT_BUS.register(new JarReleases(pixieJar != null, fireflies));
         if (pixieJar == null || !Loader.isModLoaded("supernova")) return;
         try {
             Method register = Class.forName("com.mitchej123.supernova.api.LightColorRegistry")
@@ -56,6 +110,39 @@ public final class PixieJars {
         } catch (ReflectiveOperationException | LinkageError e) {
             AdventuraArcanaCore.LOG.warn("Couldn't color the pixie jar's light with Supernova", e);
         }
+    }
+
+    /** Keep both crafting patterns and the old empty items. Never convert filled jars. */
+    public static void registerRecipes() {
+        if (sharedEmpty == null) return;
+        List<IRecipe> recipes = CraftingManager.getInstance()
+            .getRecipeList();
+        if (eyeEmpty != null) {
+            if (recipes.removeIf(recipe -> recipe instanceof ShapelessOreRecipe && emptyRecipe(recipe, eyeEmpty)))
+                GameRegistry.addRecipe(new ShapelessOreRecipe(sharedEmpty, Items.glass_bottle, "slabWood"));
+            GameRegistry.addShapelessRecipe(new ItemStack(sharedEmpty), new ItemStack(eyeEmpty));
+        }
+        if (rewindJar != null) {
+            Item empty = Item.getItemFromBlock(rewindJar);
+            if (recipes.removeIf(recipe -> recipe instanceof ShapedOreRecipe && emptyRecipe(recipe, empty)))
+                GameRegistry.addRecipe(
+                    new ShapedOreRecipe(
+                        new ItemStack(sharedEmpty),
+                        "GPG",
+                        "G G",
+                        "GGG",
+                        'G',
+                        Blocks.glass,
+                        'P',
+                        "plankWood"));
+            GameRegistry.addShapelessRecipe(new ItemStack(sharedEmpty), new ItemStack(empty, 1, 0));
+        }
+        if (fireflies) FireflyJars.replaceBottle(recipes, sharedEmpty);
+    }
+
+    private static boolean emptyRecipe(IRecipe recipe, Item empty) {
+        ItemStack out = recipe.getRecipeOutput();
+        return out != null && out.getItem() == empty && out.getItemDamage() == 0;
     }
 
     /** Muffles the pixie in a jar with Sound Physics, as heard through the glass. Client only. */

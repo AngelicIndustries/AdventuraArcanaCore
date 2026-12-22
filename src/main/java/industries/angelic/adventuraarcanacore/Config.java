@@ -287,11 +287,20 @@ public final class Config {
             "The mouse wheel scrolls Cooking for Blockheads' recipe list only over the list or its scrollbar, not anywhere on the screen.");
         patch("noNaturaClouds", "Natura generates no clouds in any dimension.");
         patch(
+            "sharedCritterJar",
+            "Use Biomes O' Plenty's Empty Jar for shadow eyes, Twilight Forest fireflies and Ice and Fire pixies. Old empty jars convert in the crafting grid. Catch eyes while invisible. Use the same setting on both sides.");
+        patch(
+            "iceAndFirePixieJars",
+            "Give Mob Rewind Ice and Fire jars the critter jar model, light and sneak-use release. Use the same setting on both sides.");
+        patch(
+            "preferIceAndFirePixies",
+            "When Mob Rewind Ice and Fire is present, suppress Biomes O' Plenty pixies and release Ice and Fire pixies from old jars.");
+        patch(
             "pixieJarPlacing",
             "Biomes O' Plenty's pixie jar is set down when used, as Twilight Forest's firefly jar with the pixie flying inside, and shows as that jar in slots and hands; sneak-using it still lets the pixie out, now uncorked. Use the same setting on client and server.");
         patch(
             "fireflyJarRelease",
-            "Sneak-using Twilight Forest's firefly jar uncorks it and lets the firefly out, giving back the glass bottle, instead of setting the jar down. As an item the jar shows its fireflies glowing, as a set-down jar does. Use the same setting on client and server.");
+            "Sneak-using Twilight Forest's firefly jar uncorks it and lets the firefly out, giving back the empty jar (glass bottle without shared jars). As an item the jar shows its fireflies glowing, as a set-down jar does. Use the same setting on client and server.");
         patch(
             "projectZuluBossBarConfig",
             "Project Zulu's boss health bar reads its setting from ProjectZuluConfig.cfg once, instead of loading the file and writing it back twice every frame. Changing that setting then needs a restart. Client only.");

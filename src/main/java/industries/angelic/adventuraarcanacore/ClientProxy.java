@@ -49,6 +49,7 @@ public class ClientProxy extends CommonProxy {
             ClientRegistry.bindTileEntitySpecialRenderer(TileCompartment.class, renderer);
             MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(Compartments.BLOCK), renderer);
         }
+        PixieJarRenderer.prepareRewind();
         if (PixieJars.pixieJar != null) {
             pixieJars = new PixieJarRenderer();
             BlockPixieJar.renderId = RenderingRegistry.getNextAvailableRenderId();
@@ -81,6 +82,7 @@ public class ClientProxy extends CommonProxy {
             && PatchSwitches.enabled("twilightForestFireflyGlow")
             && PatchSwitches.enabled("twilightForestFireflyShader")) FireflyGlow.register();
         // The critter jars' items, once their mods have made them
+        PixieJarRenderer.registerRewind();
         if (PixieJars.pixieJar != null && PixieJars.bopJarFilled() != null)
             MinecraftForgeClient.registerItemRenderer(PixieJars.bopJarFilled(), pixieJars);
         if (PixieJars.pixieJar != null && Loader.isModLoaded("soundphysics")) PixieJars.muffleSound();

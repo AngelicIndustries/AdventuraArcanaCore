@@ -9,29 +9,46 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.client.IItemRenderer;
+import net.minecraftforge.client.MinecraftForgeClient;
 
 import org.lwjgl.opengl.GL11;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
+import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.Loader;
 import industries.angelic.adventuraarcanacore.AdventuraArcanaCore;
+import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 
-/**
- * Draws pixie jars: the jar with its chunk (Twilight Forest's two boxes, glass and cork), the pixie inside as a tile
- * entity, and Biomes O' Plenty's pixie jar item the same way. The pixie is one of BOP's own, never spawned, drawn by
- * its own renderer as a mob spawner draws its mob, so its wings beat and it glows as a free pixie does.
- */
+/** Draws the glass and cork in chunks and items. The pixies used for rendering never join the world. */
 public class PixieJarRenderer extends TileEntitySpecialRenderer implements ISimpleBlockRenderingHandler, IItemRenderer {
 
     /** The pixie's size in a slot, against its size in a jar. */
     private static final float SCALE_GUI = 1.6F;
 
+    private final EntityLivingBase[] colors = new EntityLivingBase[5];
     private EntityLivingBase pixie;
+    private boolean rewind;
+
+    public static void prepareRewind() {
+        if (Loader.isModLoaded("mobrewindiceandfire") && PatchSwitches.enabled("iceAndFirePixieJars"))
+            PixieJars.rewindRenderId = RenderingRegistry.getNextAvailableRenderId();
+    }
+
+    public static void registerRewind() {
+        if (PixieJars.rewindJar == null) return;
+        PixieJarRenderer renderer = new PixieJarRenderer();
+        renderer.rewind = true;
+        RenderingRegistry.registerBlockHandler(PixieJars.rewindRenderId, renderer);
+        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(PixieJars.rewindJar), renderer);
+    }
+
     private boolean pixieFailed;
 
     /* The jar, set down */
@@ -39,7 +56,7 @@ public class PixieJarRenderer extends TileEntitySpecialRenderer implements ISimp
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
         RenderBlocks renderer) {
-        JarModel.renderInWorld(renderer, block, ((BlockPixieJar) block).cork, x, y, z);
+        JarModel.renderInWorld(renderer, block, rewind ? block.getIcon(6, 0) : ((BlockPixieJar) block).cork, x, y, z);
         return true;
     }
 
@@ -53,7 +70,7 @@ public class PixieJarRenderer extends TileEntitySpecialRenderer implements ISimp
 
     @Override
     public int getRenderId() {
-        return BlockPixieJar.renderId;
+        return rewind ? PixieJars.rewindRenderId : BlockPixieJar.renderId;
     }
 
     /* The pixie in a jar that's set down */
@@ -65,15 +82,15 @@ public class PixieJarRenderer extends TileEntitySpecialRenderer implements ISimp
         float[] at = PixieFlight.at(time, jar.seed());
         GL11.glPushMatrix();
         GL11.glTranslated(x + at[0], y + at[1], z + at[2]);
-        drawPixie(tile.getWorldObj(), time, at[3], 1.0F);
+        drawPixie(tile.getWorldObj(), time, at[3], 1.0F, 0);
         GL11.glPopMatrix();
     }
 
-    /* BOP's pixie jar as an item */
+    /* Both types of jar as items */
 
     @Override
     public boolean handleRenderType(ItemStack stack, ItemRenderType type) {
-        return stack.getItemDamage() == PixieJars.PIXIE_META && PixieJars.pixieJar != null
+        return (rewind || stack.getItemDamage() == PixieJars.PIXIE_META && PixieJars.pixieJar != null)
             && (type == ItemRenderType.INVENTORY || type == ItemRenderType.ENTITY
                 || type == ItemRenderType.EQUIPPED
                 || type == ItemRenderType.EQUIPPED_FIRST_PERSON);
@@ -88,22 +105,28 @@ public class PixieJarRenderer extends TileEntitySpecialRenderer implements ISimp
     @Override
     public void renderItem(ItemRenderType type, ItemStack stack, Object... data) {
         Minecraft mc = Minecraft.getMinecraft();
-        BlockPixieJar jar = PixieJars.pixieJar;
+        Block jar = rewind ? PixieJars.rewindJar : PixieJars.pixieJar;
+        int variant = rewind ? stack.getItemDamage() - 1 : 0;
         GL11.glPushMatrix();
         if (type == ItemRenderType.INVENTORY || type == ItemRenderType.ENTITY) GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
         mc.getTextureManager()
             .bindTexture(TextureMap.locationBlocksTexture);
-        JarModel.renderAlone((RenderBlocks) data[0], jar, jar.side, jar.top, jar.cork);
-        if (mc.theWorld != null) {
+        JarModel.renderAlone(
+            (RenderBlocks) data[0],
+            jar,
+            jar.getIcon(2, 0),
+            jar.getIcon(1, 0),
+            rewind ? jar.getIcon(6, 0) : PixieJars.pixieJar.cork);
+        if (mc.theWorld != null && variant >= 0 && variant < colors.length) {
             float time = itemTime();
             float[] at = PixieFlight.at(time, System.identityHashCode(stack));
             if (type == ItemRenderType.INVENTORY) {
                 // In a slot the jar is a few pixels across: a larger pixie hovering in the middle, or it's a speck
                 GL11.glTranslatef(0.5F, at[1] - 0.06F, 0.5F);
-                drawPixie(mc.theWorld, time, at[3], SCALE_GUI);
+                drawPixie(mc.theWorld, time, at[3], SCALE_GUI, variant);
             } else {
                 GL11.glTranslatef(at[0], at[1], at[2]);
-                drawPixie(mc.theWorld, time, at[3], 1.0F);
+                drawPixie(mc.theWorld, time, at[3], 1.0F, variant);
             }
             // As the inventory screen does after drawing the player: slots are drawn without the lightmap
             if (type == ItemRenderType.INVENTORY) {
@@ -123,11 +146,18 @@ public class PixieJarRenderer extends TileEntitySpecialRenderer implements ISimp
     /* The pixie */
 
     /**
-     * Draws the pixie with its feet at the origin, facing the yaw, by BOP's renderer: lit, then its glow. The scale is
+     * Draws the pixie with its feet at the origin, facing the yaw, using its entity renderer. The scale is
      * on top of its size in a jar.
      */
-    private void drawPixie(World world, float time, float yaw, float scale) {
-        EntityLivingBase pixie = pixie(world);
+    private void drawPixie(World world, float time, float yaw, float scale, int variant) {
+        EntityLivingBase pixie;
+        if (rewind || PixieJars.preferRewind) {
+            // A color may not be rendered again after a dimension change. Never pin its old world.
+            for (int i = 0; i < colors.length; i++)
+                if (colors[i] != null && colors[i].worldObj != world) colors[i] = null;
+            pixie = colors[variant];
+            if (pixie == null) colors[variant] = pixie = PixieJars.rewindPixie(world, variant);
+        } else pixie = pixie(world);
         if (pixie == null) return;
         Render render = RenderManager.instance.getEntityRenderObject(pixie);
         if (render == null || RenderManager.instance.renderEngine == null) return;
@@ -144,7 +174,7 @@ public class PixieJarRenderer extends TileEntitySpecialRenderer implements ISimp
                 | GL11.GL_LIGHTING_BIT
                 | GL11.GL_CURRENT_BIT);
         GL11.glPushMatrix();
-        float size = PixieFlight.SCALE * scale;
+        float size = (rewind || PixieJars.preferRewind ? .58F : PixieFlight.SCALE) * scale;
         GL11.glScalef(size, size, size);
         render.doRender(pixie, 0, 0, 0, yaw, time - ticks);
         GL11.glPopMatrix();

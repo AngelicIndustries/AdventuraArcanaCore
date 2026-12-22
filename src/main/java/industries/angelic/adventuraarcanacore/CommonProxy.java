@@ -65,6 +65,7 @@ public class CommonProxy {
 
     public void postInit(FMLPostInitializationEvent event) {
         Toasts.configure();
+        PixieJars.registerRecipes();
         if (Config.enableCompartments) Compartments.registerRecipes();
         if (Config.enableWorktable) Worktables.registerRecipes();
         if (Config.foodLinks && PamFood.installed()) FoodLinks.register();
