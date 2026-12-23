@@ -93,6 +93,7 @@ adventuraarcanacore.config.golemTweaksHealing=Heal Et Futurum snow golems with s
 adventuraarcanacore.config.golemTweaksShearing=Leave snow golem shearing to Et Futurum
 adventuraarcanacore.config.etFuturumHoneyDrips=Fewer Et Futurum honey drips
 adventuraarcanacore.config.dimDoorsEntityChunkGen=Mobs through Dimensional Doors
+adventuraarcanacore.config.structureMemoryUnbindMark=Unbind Structure Memory's mark key
 adventuraarcanacore.config.structureMemoryPerSave=Structure Memory per save
 adventuraarcanacore.config.structureMemoryTrackedBlocks=Faster Structure Memory scans
 adventuraarcanacore.config.battleTowersTallWorlds=Battle Towers in tall worlds

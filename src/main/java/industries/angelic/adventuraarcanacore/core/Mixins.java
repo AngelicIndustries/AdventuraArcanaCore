@@ -326,6 +326,10 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.HODGEPODGE)
             .setApplyIf(() -> PatchSwitches.enabled("dimDoorsEntityChunkGen"))
             .addCommonMixins("dimdoors.MixinDDTeleporterChunkGen")),
+    STRUCTURE_MEMORY_UNBIND_MARK(new MixinBuilder("Unbind Structure Memory's mark key").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.STRUCTURE_MEMORY)
+        .setApplyIf(() -> PatchSwitches.enabled("structureMemoryUnbindMark"))
+        .addClientMixins("structurememory.MixinStructureMemoryMarkKey")),
     STRUCTURE_MEMORY_PER_SAVE(
         new MixinBuilder("Give each save and server its own Structure Memory").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.STRUCTURE_MEMORY)

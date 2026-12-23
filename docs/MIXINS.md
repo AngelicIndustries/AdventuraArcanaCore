@@ -250,6 +250,10 @@ null, which crashed the game with a NullPointerException in `BlockFilterSet.matc
 
 ## Structure Memory scans
 
+`structurememory.MixinStructureMemoryMarkKey` (client) unbinds the hidden N shortcut for marking a spot.
+Structure Memory registers only the screen key in Controls. The screen still has its Mark here button.
+Switch: `structureMemoryUnbindMark`.
+
 `structurememory.MixinStructureKindTracked` (client) overwrites `StructureKind.isTracked`, which Structure Memory asks
 about every block of the two chunks it scans each tick. It walked every rule of every structure kind and copied the
 kinds' array (`values()`) on each call, a fifth of the client thread's time in the pack. The rules are fixed and name

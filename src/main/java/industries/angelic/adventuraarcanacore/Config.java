@@ -444,6 +444,9 @@ public final class Config {
             "dimDoorsEntityChunkGen",
             "A mob going through a Dimensional Doors door can generate the pocket behind it. Hodgepodge's preventEntityChunkLoading hands entity ticks empty chunks, so the dungeon was built into nothing and the game crashed.");
         patch(
+            "structureMemoryUnbindMark",
+            "Unbind Structure Memory's hidden N shortcut. You can still mark a spot from the Structure Memory screen. Client only.");
+        patch(
             "structureMemoryPerSave",
             "Structure Memory keeps one memory per save (or server), instead of sharing it between saves with the same seed (or servers with the same spawn). A world's memory from before is no longer read.");
         patch(
