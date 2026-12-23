@@ -38,7 +38,7 @@ public final class ItemBambooShoot extends Item {
 
     @Override
     public String getUnlocalizedName(ItemStack stack) {
-        return "item.biomic.bamboo_shoot." + species(stack.getItemDamage()).id;
+        return "item.adventuraarcanacore.bamboo_shoot." + species(stack.getItemDamage()).id;
     }
 
     @Override
