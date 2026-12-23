@@ -74,10 +74,24 @@ public final class PixieJars {
         }
     }
 
+    private static boolean rewindEnabled(Block jar, String method) {
+        try {
+            return (boolean) jar.getClass()
+                .getMethod(method)
+                .invoke(jar);
+        } catch (NoSuchMethodException olderVersion) {
+            return true;
+        } catch (ReflectiveOperationException | LinkageError e) {
+            AdventuraArcanaCore.LOG.warn("Could not check Ice and Fire's " + method, e);
+            return false;
+        }
+    }
+
     public static void init() {
-        if (Loader.isModLoaded(REWIND) && GameRegistry.findBlock(REWIND, "pixie_jar") != null) {
-            if (PatchSwitches.enabled("iceAndFirePixieJars")) {
-                rewindJar = GameRegistry.findBlock(REWIND, "pixie_jar");
+        Block jar = Loader.isModLoaded(REWIND) ? GameRegistry.findBlock(REWIND, "pixie_jar") : null;
+        if (jar != null && rewindEnabled(jar, "pixiesEnabled")) {
+            if (PatchSwitches.enabled("iceAndFirePixieJars") && rewindEnabled(jar, "critterJarsEnabled")) {
+                rewindJar = jar;
                 NBTTagCompound style = new NBTTagCompound();
                 style.setInteger("renderId", rewindRenderId);
                 FMLInterModComms.sendMessage(REWIND, "critterJar", style);
