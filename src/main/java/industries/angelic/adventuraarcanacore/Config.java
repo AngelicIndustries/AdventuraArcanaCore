@@ -351,6 +351,12 @@ public final class Config {
             "aetherChestPairs",
             "The Aether's Skyroot, Elysian and breakable treasure chests pair as AdjaChest pairs vanilla ones: each with one neighbor of its kind facing the same way, so any number can stand side by side, and placing one turns no other. Needs AdjaChest; use the same setting on client and server.");
         patch(
+            "betterFoliageShortGrass",
+            "With Angelica shaders, Better Foliage 2's short grass gets the lighting and wind of vanilla tall grass. The grass block underneath keeps its own shading. Client only.");
+        patch(
+            "betterFoliageSaltGrass",
+            "Better Foliage 2 uses SaltyMod's grass overlay color for the tufts on salt grass, with or without shaders. Client only.");
+        patch(
             "betterFoliageFilterCache",
             "Better Foliage's block filters keep their answers in a bit mask per block, safe across threads and read without making garbage. Angelica draws chunks on several threads, and the plain map Better Foliage used could find a block and then give back nothing, crashing the game (NullPointerException in BlockFilterSet.matches); its lookups also made half the garbage of drawing chunks. Client only.");
         patch(

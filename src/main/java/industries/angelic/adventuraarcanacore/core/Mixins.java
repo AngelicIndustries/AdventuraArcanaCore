@@ -482,6 +482,17 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.SUPERNOVA)
         .setApplyIf(() -> PatchSwitches.enabled("supernovaServerLight"))
         .addCommonMixins("minecraft.MixinWorldSupernovaReady")),
+    BETTER_FOLIAGE_SHORT_GRASS(
+        new MixinBuilder("Give Better Foliage's short grass the shader material of tall grass").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.BETTER_FOLIAGE)
+            .addRequiredMod(TargetMod.ANGELICA)
+            .setApplyIf(() -> PatchSwitches.enabled("betterFoliageShortGrass") && BetterFoliageBuild.filtersMoved())
+            .addClientMixins("betterfoliage.v2.MixinGrassRenderer")),
+    BETTER_FOLIAGE_SALT_GRASS(new MixinBuilder("Match short grass to SaltyMod's grass overlay").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.BETTER_FOLIAGE)
+        .addRequiredMod(TargetMod.SALTYMOD)
+        .setApplyIf(() -> PatchSwitches.enabled("betterFoliageSaltGrass") && BetterFoliageBuild.filtersMoved())
+        .addClientMixins("betterfoliage.v2.MixinSaltGrassTint")),
     BETTER_FOLIAGE_FILTER_CACHE(new MixinBuilder(
         "Keep Better Foliage's block filter cache safe across Angelica's chunk threads, without garbage")
             .setPhase(Phase.LATE)

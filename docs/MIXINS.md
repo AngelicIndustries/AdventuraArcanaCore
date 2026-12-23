@@ -257,6 +257,21 @@ mixins run after AdjaChest's (priority 1100) to reach the methods it adds to van
 chests, copies of the old vanilla chest that join every neighbor, as AdjaChest pairs vanilla's, sneaking included. The
 server picks each pair (`compat.chests.ChestPairs`) and sends it; mimics pair with nothing. Switch: `aetherChestPairs`.
 
+## Better Foliage short grass with shaders
+
+Better Foliage 2 draws its short grass while rendering the block underneath. Angelica gives both the ground
+block's shader material, so Complementary shades the upright blades like the sides of a solid block.
+With a shader pack active, `betterfoliage.v2.MixinGrassRenderer` gives the crossed squares the material of
+vanilla tall grass (metadata 1). It clears the override after each draw, including on failure. Both the
+single and mixed texture paths use this hook. The client switch is `betterFoliageShortGrass`.
+
+## Salt grass color
+
+SaltyMod renders a biome-tinted `grass_top` overlay on its untinted `salt_grass` block. Better Foliage 2
+sees a white multiplier and falls back to the average color of the underlying texture. With
+`betterFoliageSaltGrass` enabled, `betterfoliage.v2.MixinSaltGrassTint` uses the overlay's color at the same
+coordinates for salt grass tufts. This works independently of shaders and leaves snow-covered tufts alone.
+
 ## Better Foliage across threads
 
 `betterfoliage.MixinBlockFilterCache` (client) gives Better Foliage's `BlockFilterSet` a `ConcurrentHashMap` for the
