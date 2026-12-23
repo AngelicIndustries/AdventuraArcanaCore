@@ -72,6 +72,7 @@ public enum TargetMod implements ITargetMod {
         .setCoreModClass("com.mitchej123.supernova.core.SupernovaCore")),
     TWILIGHT_FOREST(new TargetModBuilder().setModId("TwilightForest")
         .setTargetClass("twilightforest.TwilightForestMod")),
+    URALTE_ZAUBER(new TargetModBuilder().setModId("uraltezauber")),
     VILLAGE_NAMES(new TargetModBuilder().setModId("VillageNames")
         .setTargetClass("astrotibs.villagenames.village.StructureVillageVN")),
     VINTAGE_DAMAGE_INDICATORS(new TargetModBuilder().setModId("vintagedamageindicators")),

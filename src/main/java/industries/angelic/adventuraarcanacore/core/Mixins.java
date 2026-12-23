@@ -446,6 +446,17 @@ public enum Mixins implements IMixins {
         new MixinBuilder("Hold Mowzie's Mobs' blowgun level from the mouth while it is blown").setPhase(Phase.EARLY)
             .setApplyIf(() -> PatchSwitches.enabled("mowziesMobsBlowgunAim"))
             .addClientMixins("minecraft.MixinBlowgunAim")),
+    ADVENTURE_BACKPACK_TOOLS(
+        new MixinBuilder("Recognize more tools in Adventure Backpack's tool slots").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.ADVENTURE_BACKPACK)
+            .setApplyIf(() -> PatchSwitches.enabled("adventureBackpackTools"))
+            .addCommonMixins("adventurebackpack.MixinBackpackTools")),
+    ADVENTURE_BACKPACK_CONJURED_ITEMS(
+        new MixinBuilder("Keep conjured items in the caster's inventory").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.ADVENTURE_BACKPACK)
+            .addRequiredMod(TargetMod.URALTE_ZAUBER)
+            .setApplyIf(() -> PatchSwitches.enabled("adventureBackpackConjuredItems"))
+            .addCommonMixins("adventurebackpack.MixinBackpackConjuredItems")),
     ADVENTURE_BACKPACK_WORN_TANK_LIGHT(
         new MixinBuilder("Light the fluid in Adventure Backpack's worn tanks where the wearer is").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.ADVENTURE_BACKPACK)

@@ -550,6 +550,12 @@ public final class Config {
             "mowziesMobsBlowgunAim",
             "In first person, Mowzie's Mobs' blowgun is held level from the mouth toward the crosshair while it is blown, instead of in the bow's drawing pose. Client only.");
         patch(
+            "adventureBackpackTools",
+            "Adventure Backpack accepts scythes, kamas, fire starters, the Cooper's Mallet, the Bug Net and Twilight Forest utility items in its tool slots. The Ring of Thalek goes in regular storage.");
+        patch(
+            "adventureBackpackConjuredItems",
+            "Keep Uralte Zauber's conjured items out of Adventure Backpacks so shift-clicking cannot lose them and tool cycling cannot store them.");
+        patch(
             "adventureBackpackWornTankLight",
             "Adventure Backpack lights the fluid in a worn backpack's, copter pack's or coal jetpack's tanks where the wearer is, as it does for a placed backpack; it used to take the light of whatever CodeChickenLib drew last, often dark or black.");
         patch(
