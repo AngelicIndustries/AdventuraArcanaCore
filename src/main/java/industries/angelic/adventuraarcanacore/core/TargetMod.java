@@ -40,6 +40,8 @@ public enum TargetMod implements ITargetMod {
     DYNAMIC_SURROUNDINGS(new TargetModBuilder().setModId("dsurround")),
     ENDLESSIDS(new TargetModBuilder().setModId("endlessids")),
     ET_FUTURUM(new TargetModBuilder().setModId("etfuturum")),
+    GAIA_TWEAKS(new TargetModBuilder().setModId("gaiablossom")
+        .setCoreModClass("henrykado.gaiablossom.asm.GaiaCore")),
     GOLEM_TWEAKS(new TargetModBuilder().setModId("GolemTweaks")),
     /** Hodgepodge builds with the chunk generation guard (preventEntityChunkLoading). */
     HODGEPODGE(new TargetModBuilder().setModId("hodgepodge")

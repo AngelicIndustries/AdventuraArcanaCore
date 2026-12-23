@@ -471,6 +471,16 @@ public final class Config {
             "etFuturumHoneyDrips",
             "Full Et Futurum bee nests and beehives let fall only the share of their honey drips set by beeHoneyDrips. Client only.");
         patch(
+            "gaiaSkipIntegrations",
+            "Skip GaiaTweaks' late mixins for other mods, including the Aether and Battle Towers. Use the same setting on client and server.");
+        patch("gaiaKeepWolfCoats", "Keep the normal wolf coat and collar when a wolf is named Alfredo. Client only.");
+        patch(
+            "gaiaUnbindAchievements",
+            "Leave GaiaTweaks' achievements key unbound so Dashboard can use L. Client only.");
+        patch(
+            "gaiaBiomicCaves",
+            "Generate GaiaTweaks cave biomes in new Biomic overworld chunks. Adjust cave heights in tall worlds and limit icy stone to exposed surfaces.");
+        patch(
             "golemTweaksHealing",
             "Heal Et Futurum snow golems with held or thrown snowballs using Golem Tweaks' snowGolemHealAmount. Use the same setting on client and server.");
         patch(

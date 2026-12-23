@@ -1,10 +1,13 @@
 package industries.angelic.adventuraarcanacore.compat.biomic;
 
+import cpw.mods.fml.common.Loader;
 import industries.angelic.adventuraarcanacore.Config;
+import industries.angelic.adventuraarcanacore.compat.gaiablossom.GaiaCaves;
+import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 
 /**
  * What the pack adds to Biomic's worlds through Biomic's API (industries.angelic.biomic.api). Only called when
- * Biomic is loaded; each feature has its switch in the "biomic" config category.
+ * Biomic is loaded.
  */
 public final class BiomicIntegration {
 
@@ -20,6 +23,7 @@ public final class BiomicIntegration {
 
     /** At postInit, once every mod's blocks exist. */
     public static void postInit() {
+        if (Loader.isModLoaded("gaiablossom") && PatchSwitches.enabled("gaiaBiomicCaves")) GaiaCaves.register();
         if (Config.pmpIvyForVines) PmpIvy.register();
         if (Config.wildFoodInBiomic) FoodPlants.postInit();
         if (Config.beeNestsInBiomic) FoodPlants.nests();

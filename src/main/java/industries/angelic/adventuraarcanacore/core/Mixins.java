@@ -310,6 +310,18 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.ET_FUTURUM)
         .setApplyIf(() -> PatchSwitches.enabled("etFuturumHoneyDrips"))
         .addClientMixins("etfuturum.MixinBeeHiveHoneyDrips")),
+    GAIA_INTEGRATIONS(new MixinBuilder("Skip GaiaTweaks changes to other mods").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.GAIA_TWEAKS)
+        .setApplyIf(() -> PatchSwitches.enabled("gaiaSkipIntegrations"))
+        .addCommonMixins("gaiablossom.MixinGaiaLateMixins")),
+    GAIA_WOLF_SKIN(new MixinBuilder("Keep wolf coats when a wolf is named Alfredo").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.GAIA_TWEAKS)
+        .setApplyIf(() -> PatchSwitches.enabled("gaiaKeepWolfCoats"))
+        .addClientMixins("gaiablossom.MixinGaiaWolfSkin")),
+    GAIA_ACHIEVEMENT_KEY(new MixinBuilder("Leave GaiaTweaks' achievements key unbound").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.GAIA_TWEAKS)
+        .setApplyIf(() -> PatchSwitches.enabled("gaiaUnbindAchievements"))
+        .addClientMixins("gaiablossom.MixinGaiaAchievementKey")),
     GOLEM_TWEAKS_HEALING(new MixinBuilder("Heal Et Futurum snow golems with snowballs").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.GOLEM_TWEAKS)
         .addRequiredMod(TargetMod.ET_FUTURUM)

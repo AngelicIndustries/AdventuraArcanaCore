@@ -156,6 +156,22 @@ normal player damage checks so server PvP and team rules still apply.
 standing in a biome named in `specialMobsVanillaBiomes` (default: Alpha Grove), and marks it with Special Mobs' `smi`
 flag as already handled, so it stays vanilla where it walks later. Switch: `specialMobsVanillaBiomes`.
 
+## GaiaTweaks and Biomic
+
+GaiaTweaks 1.0.6 uses the mod ID `gaiablossom`. The pack enables faster ladder climbing, eight item frame
+rotations and underground biomes in `config/gaiablossom.cfg`. Keep the autumn forest ID clear of Twilight Lake
+even with forest generation off. GaiaTweaks constructs the biome during preInit.
+
+* `gaiaSkipIntegrations` filters only GaiaTweaks' late loader from Forge's annotation lookup. Its late mixins
+  change other mods, including Aether ore placement and Battle Tower loot, even with their config options off.
+  The early item frame mixins still load. Keep the same setting on both sides.
+* `gaiaKeepWolfCoats` leaves the coat and collar of wolves named Alfredo alone.
+* `gaiaUnbindAchievements` clears the default L shortcut on the client. The player can bind it in Controls.
+* `gaiaBiomicCaves` runs the enabled cave decorators after ore generation in the Biomic overworld. Biomic skips
+  the dirt vein event that normally triggers them. Keep cave heights in GaiaTweaks' usual coordinates. AAC
+  adds 128 to both bounds in 512-block worlds. Icy stone coats exposed surfaces and leaves the stone behind
+  them alone. Test changes in newly generated chunks.
+
 ## Et Futurum sticky blocks
 
 `etFuturumStickyBlocks` gives EFR slime its full collision height and a slipperiness of 0.8. A full cube does not receive the overlap callback EFR uses for bouncing. The early entity mixin reflects the vertical speed on landing only when the block below carries the slime marker supplied by the late mixin. Sneaking suppresses the bounce. The honey box extends to the bottom of the block. Sliding checks the player's feet on both sides. Keep this setting the same on client and server.
