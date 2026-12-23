@@ -27,6 +27,8 @@ public enum TargetMod implements ITargetMod {
         .setTargetClass("com.gtnewhorizons.dashboard.Dashboard")),
     BETTER_FOLIAGE(new TargetModBuilder().setModId("BetterFoliage")
         .setTargetClass("mods.betterfoliage.BetterFoliageMod")),
+    BIOMIC(new TargetModBuilder().setModId("biomic")
+        .setTargetClass("industries.angelic.biomic.world.TallWorlds")),
     BIBLIOCRAFT(new TargetModBuilder().setModId("BiblioCraft")
         .setTargetClass("jds.bibliocraft.BiblioCraft")),
     BIOMES_O_PLENTY(new TargetModBuilder().setModId("BiomesOPlenty")),

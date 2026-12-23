@@ -66,6 +66,7 @@ adventuraarcanacore.config.ruinsEndlessIdsStats=Ruins with EndlessIDs biomes
 adventuraarcanacore.config.ruinsWorldHandles=Ruins records per world
 adventuraarcanacore.config.distantHorizonsChunkTasks=Distant Horizons chunk tasks
 adventuraarcanacore.config.distantHorizonsQuickShutdown=Quick Distant Horizons shutdown
+adventuraarcanacore.config.reccomplexBedrock=Recurrent Complex bedrock height in Biomic
 adventuraarcanacore.config.reccomplexNaturalFill=Recurrent Complex natural fill
 adventuraarcanacore.config.reccomplexVillages=Recurrent Complex outside villages
 adventuraarcanacore.config.betterSleepingFixes=Better Sleeping fixes

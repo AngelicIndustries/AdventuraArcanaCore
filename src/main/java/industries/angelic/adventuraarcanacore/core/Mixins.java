@@ -204,6 +204,12 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.DISTANT_HORIZONS)
             .setApplyIf(() -> PatchSwitches.enabled("distantHorizonsQuickShutdown"))
             .addCommonMixins("distanthorizons.MixinThreadPoolUtil")),
+    RECURRENT_COMPLEX_BEDROCK(
+        new MixinBuilder("Place Recurrent Complex structures above Biomic's bedrock").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.RECURRENT_COMPLEX)
+            .addRequiredMod(TargetMod.BIOMIC)
+            .setApplyIf(() -> PatchSwitches.enabled("reccomplexBedrock"))
+            .addCommonMixins("reccomplex.MixinGenericYSelector")),
     RECURRENT_COMPLEX_NATURAL_FILL(
         new MixinBuilder("Dedupe the columns of Recurrent Complex's natural fill").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.RECURRENT_COMPLEX)
