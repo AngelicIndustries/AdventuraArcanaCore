@@ -40,14 +40,18 @@ public abstract class MixinTileEntityChestPairs extends TileEntity implements Ch
     public TileEntityChest adjacentChestXNeg;
     @Shadow
     public TileEntityChest adjacentChestZPos;
+    // AdjaChest adds these members after the annotation processor checks vanilla.
+    @SuppressWarnings("target")
     @Shadow(remap = false)
     public ForgeDirection adjachest$doubleDirection;
+    @SuppressWarnings("target")
     @Shadow(remap = false)
     boolean adjachest$finishedLoading;
 
     @Unique
     private boolean adventuraarcanacore$manual;
 
+    @SuppressWarnings("target")
     @Shadow(remap = false)
     protected abstract boolean aValidDouble(int x, int y, int z);
 

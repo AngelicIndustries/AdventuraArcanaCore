@@ -18,6 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = World.class, priority = 1100)
 public abstract class MixinWorldSupernovaReady {
 
+    // Supernova adds this field after the annotation processor checks vanilla.
+    @SuppressWarnings("target")
     @Shadow(remap = false)
     private boolean supernova$ready;
 
