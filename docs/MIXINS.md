@@ -156,6 +156,12 @@ normal player damage checks so server PvP and team rules still apply.
 standing in a biome named in `specialMobsVanillaBiomes` (default: Alpha Grove), and marks it with Special Mobs' `smi`
 flag as already handled, so it stays vanilla where it walks later. Switch: `specialMobsVanillaBiomes`.
 
+## Et Futurum sticky blocks
+
+`etFuturumStickyBlocks` gives EFR slime its full collision height and a slipperiness of 0.8. A full cube does not receive the overlap callback EFR uses for bouncing. The early entity mixin reflects the vertical speed on landing only when the block below carries the slime marker supplied by the late mixin. Sneaking suppresses the bounce. The honey box extends to the bottom of the block. Sliding checks the player's feet on both sides. Keep this setting the same on client and server.
+
+The same switch protects the ascent after bouncing on an EFR bed. In singleplayer, the client can pick up the integrated server's cached bounce for the same entity ID. The client lets the bed consume that entry and keeps its upward speed if it was already rising. The first impact still uses EFR's bounce.
+
 ## Golem Tweaks and Et Futurum
 
 The `golemTweaksHealing` patch lets players right-click Et Futurum snow golems with a snowball or throw one at

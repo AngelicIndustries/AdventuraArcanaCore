@@ -462,6 +462,9 @@ public final class Config {
             "battleTowersUndergroundCollapse",
             "An underground Battle Tower stays standing when its golem dies, as at vanilla depths. Battle Towers only spared towers whose golem stood at y=50 or below; in tall worlds an underground tower's golem stands far above that, on the bottom floor, and the collapse's six explosions went off where the player stood and in the rock below.");
         patch(
+            "etFuturumStickyBlocks",
+            "Use modern collision shapes for Et Futurum slime and honey, bounce on full-height slime and keep a bed bounce from changing midair. Match this setting on both sides.");
+        patch(
             "etFuturumHoneyDrips",
             "Full Et Futurum bee nests and beehives let fall only the share of their honey drips set by beeHoneyDrips. Client only.");
         patch(

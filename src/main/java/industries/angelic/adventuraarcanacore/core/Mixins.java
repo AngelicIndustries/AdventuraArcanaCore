@@ -299,6 +299,13 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.ET_FUTURUM)
             .setApplyIf(() -> PatchSwitches.enabled("etFuturumNoExperimentalMessage"))
             .addClientMixins("etfuturum.MixinExperimentalWarning")),
+    ET_FUTURUM_STICKY_CONTACT(new MixinBuilder("Bounce on full-height slime").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("etFuturumStickyBlocks"))
+        .addCommonMixins("minecraft.MixinSlimeLanding")),
+    ET_FUTURUM_STICKY_SHAPES(new MixinBuilder("Use modern slime and honey collision boxes").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.ET_FUTURUM)
+        .setApplyIf(() -> PatchSwitches.enabled("etFuturumStickyBlocks"))
+        .addCommonMixins("etfuturum.MixinSlimeSurface", "etfuturum.MixinHoneySurface")),
     ET_FUTURUM_HONEY_DRIPS(new MixinBuilder("Let full Et Futurum bee nests drip honey less often").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.ET_FUTURUM)
         .setApplyIf(() -> PatchSwitches.enabled("etFuturumHoneyDrips"))
