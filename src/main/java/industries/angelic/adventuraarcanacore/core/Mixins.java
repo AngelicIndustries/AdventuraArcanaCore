@@ -164,6 +164,10 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.ANGELICA)
             .setApplyIf(() -> PatchSwitches.enabled("coloredDynamicLights"))
             .addClientMixins("minecraft.MixinEntityLightColor")),
+    SUPERNOVA_SKYLIGHT(new MixinBuilder("Keep all three skylight channels in empty sections").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.SUPERNOVA)
+        .setApplyIf(() -> PatchSwitches.enabled("supernovaSkylight"))
+        .addCommonMixins("supernova.MixinSupernovaSkylight")),
     SUPERNOVA_COLOR_STRENGTH(
         new MixinBuilder("Keep as much of Supernova's light colors as coloredLightStrength says").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.SUPERNOVA)

@@ -511,6 +511,9 @@ public final class Config {
             "angelicaShaderBlockAliases",
             "Shader packs treat the modded blocks in shaderBlockAliases like the vanilla blocks they name (Dimensional Doors' Fadebloom waves like a flower).");
         patch(
+            "supernovaSkylight",
+            "Prevent red bands on cliffs and pillars where Supernova loses green and blue skylight in empty chunk sections.");
+        patch(
             "supernovaColorStrength",
             "Supernova's colored light keeps as much color at each brightness as coloredLightStrength says, instead of fading dim light toward white. Client only.");
         patch(

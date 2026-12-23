@@ -113,6 +113,7 @@ adventuraarcanacore.config.villageNamesFlatLookup=One name per village
 adventuraarcanacore.config.angelicaDimensionShaderOptions=Shader options per dimension
 adventuraarcanacore.config.angelicaShaderBlockAliases=Shader IDs for modded blocks
 adventuraarcanacore.config.coloredLightDebug=Colored light debugging (/lightdebugblock, /lightdebughand)
+adventuraarcanacore.config.supernovaSkylight=Fix red skylight in empty sections
 adventuraarcanacore.config.supernovaColorStrength=Supernova color strength
 adventuraarcanacore.config.coloredDynamicLights=Colored dynamic lights
 adventuraarcanacore.config.aetherSkyrootDoorIcon=Aether Skyroot Door icon
