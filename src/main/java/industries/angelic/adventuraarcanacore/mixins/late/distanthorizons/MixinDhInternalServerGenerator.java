@@ -20,7 +20,6 @@ import com.seibel.distanthorizons.common.backports.ChunkPos;
 import com.seibel.distanthorizons.common.util.threading.ServerThreadTaskHandler;
 import com.seibel.distanthorizons.common.wrappers.McObjectConverter;
 import com.seibel.distanthorizons.common.wrappers.chunk.ChunkWrapper;
-import com.seibel.distanthorizons.common.wrappers.modAccessor.IHodgePodgeCommonAccessor;
 import com.seibel.distanthorizons.common.wrappers.worldGeneration.DhInternalServerGenerator;
 import com.seibel.distanthorizons.common.wrappers.worldGeneration.params.GlobalWorldGenParams;
 import com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkUpdateQueueManager;
@@ -38,8 +37,7 @@ import com.seibel.distanthorizons.core.pos.DhChunkPos;
 public abstract class MixinDhInternalServerGenerator {
 
     @Shadow
-    @Final
-    private static IHodgePodgeCommonAccessor HODGE_PODGE_ACCESSOR;
+    private volatile boolean closed;
 
     @Shadow
     @Final
@@ -62,6 +60,16 @@ public abstract class MixinDhInternalServerGenerator {
         throw new AssertionError();
     }
 
+    @Shadow
+    private boolean isLevelLoaded() {
+        throw new AssertionError();
+    }
+
+    @Shadow
+    private void scheduleRemovePosToIgnore(DhChunkPos pos) {
+        throw new AssertionError();
+    }
+
     @Inject(method = "requestChunkFromServerAsync", at = @At("HEAD"), cancellable = true, require = 1)
     private void adventuraarcanacore$chunkTasks(ChunkPos chunkPos,
         CallbackInfoReturnable<CompletableFuture<ChunkWrapper>> result) {
@@ -72,8 +80,9 @@ public abstract class MixinDhInternalServerGenerator {
             if (dx == 0 && dz == 0) continue;
             int x = chunkPos.x + dx, z = chunkPos.z + dz;
             neighbours.add(ServerThreadTaskHandler.INSTANCE.queueTask(() -> {
+                if (closed || !isLevelLoaded()) return null;
                 // Adjacent generation events share border chunks: only the first reference loads one.
-                if (adventuraarcanacore$acquire(level, x, z)) {
+                if (adventuraarcanacore$acquire(x, z)) {
                     ChunkProviderServer provider = (ChunkProviderServer) level.getChunkProvider();
                     if (!provider.chunkExists(x, z)) provider.loadChunk(x, z);
                 }
@@ -81,7 +90,11 @@ public abstract class MixinDhInternalServerGenerator {
             }));
         }
         CompletableFuture<ChunkWrapper> target = ServerThreadTaskHandler.INSTANCE.queueTask(() -> {
-            adventuraarcanacore$acquire(level, chunkPos.x, chunkPos.z);
+            if (closed || !isLevelLoaded()) {
+                scheduleRemovePosToIgnore(McObjectConverter.convert(chunkPos));
+                return null;
+            }
+            adventuraarcanacore$acquire(chunkPos.x, chunkPos.z);
             Chunk chunk = ((ChunkProviderServer) level.getChunkProvider()).loadChunk(chunkPos.x, chunkPos.z);
             return chunk == null ? null : new ChunkWrapper(chunk, dhServerLevel.getLevelWrapper());
         });
@@ -91,10 +104,11 @@ public abstract class MixinDhInternalServerGenerator {
     }
 
     /** The original's per-chunk bookkeeping; on the server thread. True if this was the first reference. */
-    private boolean adventuraarcanacore$acquire(WorldServer level, int x, int z) {
-        if (!acquireChunkRef(new DhChunkPos(x, z))) return false;
-        if (updateManager != null) updateManager.addPosToIgnore(new DhChunkPos(x, z));
-        if (HODGE_PODGE_ACCESSOR != null) HODGE_PODGE_ACCESSOR.preventChunkSimulation(level, x, z);
+    private boolean adventuraarcanacore$acquire(int x, int z) {
+        DhChunkPos pos = new DhChunkPos(x, z);
+        if (!acquireChunkRef(pos)) return false;
+        if (updateManager != null) updateManager.addPosToIgnore(pos);
+        // DH 3.4.1.1 excludes the whole ticket from simulation when the generator is created.
         ForgeChunkManager.forceChunk(dhServerGenTicket, new ChunkCoordIntPair(x, z));
         return true;
     }

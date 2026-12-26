@@ -10,8 +10,7 @@ dependencies {
     compileOnly("industries.angelic.uraltezauber:UralteZauber:a3d53f4-snapshot:dev") { transitive = false }
     // Angelica's WeatherRenderer for the ANGELICA_DS_WEATHER mixin, which can't be @Pseudo.
     compileOnly("com.github.GTNewHorizons:Angelica:2.2.54:dev") { transitive = false }
-    compileOnly("com.mitchej123:supernova:0.1.2:dev") { transitive = false }
-    // Distant Horizons' internal-server generator for the DISTANT_HORIZONS_CHUNK_TASKS mixin (a GitHub release).
+    // Distant Horizons' generator, block wrappers and chunk positions (a GitHub release).
     compileOnly("GTNewHorizons:DistantHorizons:${distantHorizonsVersion}:dev") { transitive = false }
     // Et Futurum's bee nests in Biomic's worlds (compat/biomic/BeeNests) and its AssetDirector (compat/etfuturum).
     compileOnly("ganymedes01.etfuturum:Et-Futurum-Requiem:2.7.9-GTNH:dev")

@@ -360,9 +360,6 @@ public final class Config {
             "betterFoliageFilterCache",
             "Better Foliage's block filters keep their answers in a bit mask per block, safe across threads and read without making garbage. Angelica draws chunks on several threads, and the plain map Better Foliage used could find a block and then give back nothing, crashing the game (NullPointerException in BlockFilterSet.matches); its lookups also made half the garbage of drawing chunks. Client only.");
         patch(
-            "supernovaServerLight",
-            "Supernova lights the server's worlds. Supernova 0.1.2 takes light updates only in worlds built with the client's constructor, so on the server lights are never lit, mobs spawn beside torches, and clients see only the light they work out themselves. Can go once a Supernova release fixes this.");
-        patch(
             "naturaBerriesStandDown",
             "Natura's wild berry bushes are not generated in Biomic's overworld while wildFoodInBiomic is on.");
         patch(
@@ -389,6 +386,12 @@ public final class Config {
         patch(
             "ruinsWorldHandles",
             "Ruins keeps each world's records apart: in single player a world opened after another in the same game used the first world's, so it skipped that world's chunks and ruin spots and wrote its ruins into that world's file.");
+        patch(
+            "distantHorizonsBlockStates",
+            "Distant Horizons compares adjacent blocks and checks its wrapper cache before creating temporary block states during chunk scans.");
+        patch(
+            "distantHorizonsChunkHash",
+            "Distant Horizons hashes chunk coordinates without allocating an array for each lookup.");
         patch(
             "distantHorizonsChunkTasks",
             "Distant Horizons generates each chunk for its distant terrain as its own server task, so its tick budget applies between chunks instead of letting nine fresh chunks hold one tick and lag the server for seconds. The game stops at startup if Distant Horizons changed in a way the patch doesn't fit.");
@@ -510,9 +513,6 @@ public final class Config {
         patch(
             "angelicaShaderBlockAliases",
             "Shader packs treat the modded blocks in shaderBlockAliases like the vanilla blocks they name (Dimensional Doors' Fadebloom waves like a flower).");
-        patch(
-            "supernovaSkylight",
-            "Prevent red bands on cliffs and pillars where Supernova loses green and blue skylight in empty chunk sections.");
         patch(
             "supernovaColorStrength",
             "Supernova's colored light keeps as much color at each brightness as coloredLightStrength says, instead of fading dim light toward white. Client only.");

@@ -294,14 +294,22 @@ accessors, into an identity map of metadata bits. Switch: `structureMemoryTracke
 `structurememory.MixinMemoryStoreWorldKey` (client) adds the save folder, or the server address, to the key Structure
 Memory files a world's memory under, which was the seed or the spawn point alone. Switch: `structureMemoryPerSave`.
 
-## Supernova on the server
+## Distant Horizons chunk scans
 
-`minecraft.MixinWorldSupernovaReady` (early, common, only with Supernova) marks worlds built with World's server
-constructor as ready for Supernova's light engine. Supernova sets `supernova$ready` with an `<init>*` hook, but its
-0.1.2 refmap maps that to the client constructor only, so a `WorldServer` never takes a light update: placed lights
-stay unlit on the server, mobs spawn beside torches, and clients see only light they compute for single block changes.
-Runs after Supernova (priority 1100) to shadow the field it adds. Drop it once Supernova targets both constructors.
-Switch: `supernovaServerLight`.
+For GTNH 3.4.1.1, `distantHorizonsBlockStates` compares adjacent blocks by block and metadata, treats air
+independently of metadata and checks DH's shared wrapper cache. DH still handles every cache miss and fires
+its wrapper creation event. `distantHorizonsChunkHash` computes the same hash as `Objects.hash(x, z)` with
+primitive integers. Each switch controls one common mixin. Recheck both overwrites and the three-argument
+cache lookup when updating DH.
+
+`distantHorizonsChunkTasks` schedules each neighboring chunk separately and checks the generator and level
+before each load. GTNH 3.4.1.1 excludes the ticket from simulation when it is created. See the
+[Biomic preview investigation](BIOMIC_LOD.md) for the separate generator API.
+
+## Supernova compatibility
+
+Supernova 0.1.3 handles server light updates and empty-section skylight itself. The old server readiness
+and skylight patches only applied to 0.1.2.
 
 ## Supernova color strength
 

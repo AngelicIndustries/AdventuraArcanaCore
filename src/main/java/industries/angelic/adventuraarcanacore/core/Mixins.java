@@ -164,10 +164,6 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.ANGELICA)
             .setApplyIf(() -> PatchSwitches.enabled("coloredDynamicLights"))
             .addClientMixins("minecraft.MixinEntityLightColor")),
-    SUPERNOVA_SKYLIGHT(new MixinBuilder("Keep all three skylight channels in empty sections").setPhase(Phase.LATE)
-        .addRequiredMod(TargetMod.SUPERNOVA)
-        .setApplyIf(() -> PatchSwitches.enabled("supernovaSkylight"))
-        .addCommonMixins("supernova.MixinSupernovaSkylight")),
     SUPERNOVA_COLOR_STRENGTH(
         new MixinBuilder("Keep as much of Supernova's light colors as coloredLightStrength says").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.SUPERNOVA)
@@ -198,6 +194,16 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.RUINS)
         .setApplyIf(() -> PatchSwitches.enabled("ruinsWorldHandles"))
         .addCommonMixins("ruins.MixinRuinsWorldHandles")),
+    DISTANT_HORIZONS_BLOCK_STATES(
+        new MixinBuilder("Reuse Distant Horizons block states during chunk scans").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.DISTANT_HORIZONS)
+            .setApplyIf(() -> PatchSwitches.enabled("distantHorizonsBlockStates"))
+            .addCommonMixins("distanthorizons.MixinBlockStateWrapper")),
+    DISTANT_HORIZONS_CHUNK_HASH(
+        new MixinBuilder("Hash Distant Horizons chunk coordinates without allocations").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.DISTANT_HORIZONS)
+            .setApplyIf(() -> PatchSwitches.enabled("distantHorizonsChunkHash"))
+            .addCommonMixins("distanthorizons.MixinDhChunkPos")),
     DISTANT_HORIZONS_CHUNK_TASKS(
         new MixinBuilder("Generate Distant Horizons' chunks one server task each").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.DISTANT_HORIZONS)
@@ -493,10 +499,6 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.NETHERLICIOUS)
         .setApplyIf(() -> PatchSwitches.enabled("torchClock"))
         .addCommonMixins("netherlicious.MixinTorchClock", "netherlicious.MixinBoneTorchClock")),
-    SUPERNOVA_SERVER_LIGHT(new MixinBuilder("Let Supernova light the server's worlds").setPhase(Phase.EARLY)
-        .addRequiredMod(TargetMod.SUPERNOVA)
-        .setApplyIf(() -> PatchSwitches.enabled("supernovaServerLight"))
-        .addCommonMixins("minecraft.MixinWorldSupernovaReady")),
     BETTER_FOLIAGE_SHORT_GRASS(
         new MixinBuilder("Give Better Foliage's short grass the shader material of tall grass").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.BETTER_FOLIAGE)
