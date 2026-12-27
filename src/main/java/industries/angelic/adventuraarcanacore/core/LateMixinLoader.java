@@ -17,6 +17,8 @@ public class LateMixinLoader implements ILateMixinLoader {
 
     @Override
     public List<String> getMixins(Set<String> loadedMods) {
-        return IMixins.getLateMixins(Mixins.class, loadedMods);
+        List<String> mixins = IMixins.getLateMixins(Mixins.class, loadedMods);
+        if (mixins.contains("nei.MixinPotionCreator")) NeiPotionCheck.verify();
+        return mixins;
     }
 }

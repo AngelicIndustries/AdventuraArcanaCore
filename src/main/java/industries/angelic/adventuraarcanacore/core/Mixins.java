@@ -7,6 +7,11 @@ import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 /** Patch registrations. See docs/MIXINS.md for early, late, sided and conditional examples. */
 public enum Mixins implements IMixins {
 
+    NEI_POTION_IDS(new MixinBuilder("Keep full potion IDs in NEI's potion editor").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiPotionIds"))
+        .addCommonMixins("nei.MixinPotionCreator")
+        .addClientMixins("nei.MixinPotionList")),
     TOASTER_BREAD(new MixinBuilder("Toast the pack's breads in the toaster").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.COOKING_FOR_BLOCKHEADS)
         .addRequiredMod(TargetMod.HARVESTCRAFT)

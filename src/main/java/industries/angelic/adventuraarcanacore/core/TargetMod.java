@@ -52,6 +52,8 @@ public enum TargetMod implements ITargetMod {
     NATURA(new TargetModBuilder().setModId("Natura")
         .setTargetClass("mods.natura.Natura")
         .testModVersion("Natura", version -> "2.8.19".equals(version) || "2.8.24".equals(version))),
+    NEI(new TargetModBuilder().setModId("NotEnoughItems")
+        .setTargetClass("codechicken.nei.NEIModContainer")),
     NETHERLICIOUS(new TargetModBuilder().setModId("netherlicious")
         .setTargetClass("DelirusCrux.Netherlicious.Netherlicious")),
     OPENBLOCKS(new TargetModBuilder().setModId("OpenBlocks")

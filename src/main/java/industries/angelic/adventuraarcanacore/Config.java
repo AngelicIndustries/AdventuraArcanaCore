@@ -272,6 +272,9 @@ public final class Config {
             "keepForgeSplash",
             "Forge no longer turns its splash screen off in config/splash.properties when the game crashes while loading. The crash is still reported, and the splash can still be turned off by hand. Client only.");
         patch(
+            "neiPotionIds",
+            "Keep effect IDs above 255 in the NEI potion editor. Disable on client and server if NEI changes its packet format to skip both the patch and the startup check.");
+        patch(
             "toasterBread",
             "Cooking for Blockheads' toaster makes Pam's toast and corn bread, salted and abyssal toast. Hides the duplicate toast and removes other recipes that produce toast. Needs Cooking for Blockheads and HarvestCraft; use the same setting on client and server.");
         patch(

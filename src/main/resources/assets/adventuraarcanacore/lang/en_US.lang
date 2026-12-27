@@ -266,6 +266,7 @@ adventuraarcanacore.shadertune.nofile=%s has no shader options for %s (config/ad
 item.adventuraarcanacore.corn_bread_toast.name=Corn Bread Toast
 item.adventuraarcanacore.salted_toast.name=Salted Toast
 item.adventuraarcanacore.abyssal_toast.name=Abyssal Toast
+adventuraarcanacore.config.neiPotionIds=Extended potion IDs in NEI
 adventuraarcanacore.config.toasterBread=Toaster bread recipes
 adventuraarcanacore.config.kitchenSneakTake=Take back kitchen items
 adventuraarcanacore.config.toasterLever=Moving toaster lever

@@ -68,6 +68,16 @@ Ordinary runtime settings can use `Config` and its GUI reload event.
 Keep the JSON mixin lists empty when registering through the builder; otherwise a class can be
 loaded twice or bypass its side/mod guards. All three configs share the generated refmap.
 
+## NEI potion editor
+
+Enable `neiPotionIds` on both sides for effect IDs above 255. NEI keeps its original packets for smaller IDs.
+The server announces support when the editor opens. Until then, the client skips edits above 255 to avoid
+changing a different effect. The editor ignores unreadable entries and keeps their tags on the bottle.
+
+At startup, `NeiPotionCheck` checks the packet reads and writes in NEI's `ContainerPotionCreator`.
+A change stops startup so the workaround can be reviewed. If NEI has fixed the editor, set `B:neiPotionIds=false`
+under `patches` in `config/adventuraarcanacore.cfg` on both sides and restart. This skips the check and both mixins.
+
 ## Growthcraft Forestry dependency
 
 `fml.MixinFMLModContainer` runs after Forge binds mod metadata and before dependency validation.
