@@ -17,15 +17,18 @@ public final class PreviewText extends LoadingView {
     private final int[] advances = new int[128];
     private final boolean[] mask = new boolean[128 * 64];
     public final int[] pixels;
+    public final int offset, rows;
 
     public PreviewText(Minecraft mc, ScaledResolution size) throws IOException {
-        // Normally only the bottom strip needs uploading. The debug readout also needs the top edge.
         this(mc, size, showMemory(mc));
     }
 
     private PreviewText(Minecraft mc, ScaledResolution size, boolean memory) throws IOException {
-        super(size.getScaledWidth(), memory ? size.getScaledHeight() : SHADE_HEIGHT, memory);
-        pixels = new int[screenWidth * screenHeight];
+        super(size, memory);
+        // Only upload the strip around the widget unless the debug readout needs the rest.
+        offset = memory ? 0 : shadeTop;
+        rows = memory ? screenHeight : shadeBottom - shadeTop;
+        pixels = new int[screenWidth * rows];
         try (InputStream in = mc.getResourceManager()
             .getResource(new ResourceLocation("textures/font/ascii.png"))
             .getInputStream()) {
@@ -49,9 +52,10 @@ public final class PreviewText extends LoadingView {
     }
 
     @Override
-    protected void shade() {
-        for (int y = 0; y < SHADE_HEIGHT; y++) {
-            fill(0, screenHeight - SHADE_HEIGHT + y, screenWidth, 1, (y * SHADE_ALPHA / SHADE_HEIGHT) << 24);
+    protected void gradient(int start, int end, int from, int to) {
+        for (int y = start; y < end; y++) {
+            int alpha = from + (to - from) * (y - start) / (end - start);
+            fill(0, y, screenWidth, 1, alpha << 24);
         }
     }
 
@@ -72,7 +76,7 @@ public final class PreviewText extends LoadingView {
             int c = glyph(s.charAt(i));
             for (int j = 0; j < 64; j++) {
                 if (!mask[c * 64 + j] || x + j % 8 >= screenWidth - 1) continue;
-                int index = (y + j / 8) * screenWidth + x + j % 8;
+                int index = (y - offset + j / 8) * screenWidth + x + j % 8;
                 pixels[index + screenWidth + 1] = 0xff000000 | ((color & 0xfcfcfc) >> 2);
                 pixels[index] = color;
             }
@@ -83,6 +87,6 @@ public final class PreviewText extends LoadingView {
     @Override
     protected void fill(int x, int y, int w, int h, int color) {
         for (int i = 0; i < h; i++)
-            Arrays.fill(pixels, (y + i) * screenWidth + x, (y + i) * screenWidth + x + w, color);
+            Arrays.fill(pixels, (y - offset + i) * screenWidth + x, (y - offset + i) * screenWidth + x + w, color);
     }
 }

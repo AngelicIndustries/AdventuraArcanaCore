@@ -47,6 +47,10 @@ public class GuiFactory implements IModGuiFactory {
             elements.add(
                 new ConfigElement<Object>(
                     Config.getRawConfig()
+                        .getCategory(Config.Categories.LOADING_WIDGET)));
+            elements.add(
+                new ConfigElement<Object>(
+                    Config.getRawConfig()
                         .getCategory(Config.Categories.BIOMIC)));
             elements.add(
                 new ConfigElement<Object>(

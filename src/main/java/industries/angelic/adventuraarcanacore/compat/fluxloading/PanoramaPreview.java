@@ -44,7 +44,7 @@ public final class PanoramaPreview implements Runnable {
     private final long startNanos = System.nanoTime();
     private int texture, fbo, samples;
     private PreviewText overlay;
-    private int scale;
+    private float scale = 1;
     private Thread thread;
     private volatile boolean finished;
 
@@ -131,8 +131,8 @@ public final class PanoramaPreview implements Runnable {
         if (WorldProgress.active()) {
             try {
                 ScaledResolution size = new ScaledResolution(mc, p.width, p.height);
-                p.scale = size.getScaleFactor();
                 p.overlay = new PreviewText(mc, size);
+                p.scale = size.getScaleFactor() * p.overlay.scale;
             } catch (IOException e) {
                 AdventuraArcanaCore.LOG.warn("Cannot read preview font", e);
             }
@@ -223,8 +223,8 @@ public final class PanoramaPreview implements Runnable {
             shader(
                 program,
                 GL_FRAGMENT_SHADER,
-                "#version 150\nin vec2 uv; uniform sampler3D frames; uniform sampler2D hud; uniform vec2 panel; uniform float t; out vec4 frag;"
-                    + "void main(){frag=texture(frames,vec3(uv,t)); vec2 p=vec2(0.,1.)+uv*panel;"
+                "#version 150\nin vec2 uv; uniform sampler3D frames; uniform sampler2D hud; uniform vec3 panel; uniform float t; out vec4 frag;"
+                    + "void main(){frag=texture(frames,vec3(uv,t)); vec2 p=vec2(uv.x,1.-uv.y)*panel.xy-vec2(0.,panel.z);"
                     + "if(all(greaterThanEqual(p,vec2(0))) && all(lessThan(p,vec2(1)))){vec4 label=texture(hud,p);frag=mix(frag,label,label.a);}}");
             ContextGL.glLinkProgram(program);
             if (ContextGL.glGetProgrami(program, GL_LINK_STATUS) == 0)
@@ -238,14 +238,15 @@ public final class PanoramaPreview implements Runnable {
             ContextGL.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
             ContextGL.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
             int hudWidth = overlay == null ? 1 : overlay.screenWidth;
-            int hudHeight = overlay == null ? 1 : overlay.screenHeight;
+            int hudHeight = overlay == null ? 1 : overlay.rows;
             int[] data = overlay == null ? new int[1] : overlay.pixels;
             ContextGL.glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, hudWidth, hudHeight, 0, GL_BGRA, GL_UNSIGNED_BYTE, data);
             ContextGL.glUniform1i(ContextGL.glGetUniformLocation(program, "hud"), 1);
-            ContextGL.glUniform2f(
+            ContextGL.glUniform3f(
                 ContextGL.glGetUniformLocation(program, "panel"),
-                (float) width / (Math.max(1, scale) * hudWidth),
-                -(float) height / (Math.max(1, scale) * hudHeight));
+                width / (scale * hudWidth),
+                height / (scale * hudHeight),
+                overlay == null ? 0 : (float) overlay.offset / hudHeight);
             long refreshed = 0;
             int position = ContextGL.glGetUniformLocation(program, "t");
             while (!finished) {

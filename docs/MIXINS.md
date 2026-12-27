@@ -342,7 +342,7 @@ the normal render path. Resize, running out of samples and the start of the fade
 to Minecraft.
 
 With `worldLoadingInfo`, the Et Futurum bridge and FluxLoading HUD use the same six-stage view.
-A thin green bar at the bottom counts completed stages. The line above it names the mod and its
+A thin bar counts completed stages. Set its color, position, width and scale in `loadingwidget`. The line above it names the mod and its
 current action. Known counts appear at the right. Just Another Spawner reports spawn rules, biome
 spawn lists and saving separately. `worldLoadingMemory` shows heap use when F3 is enabled. See [World loading](WORLD_LOADING.md) for the event
 order and timing sources. These options require `fluxLoadingProgress`.

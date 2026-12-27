@@ -32,7 +32,7 @@ samples. Initial save access, garbage collection and the fade itself can still s
 
 ## Reading the loading screen
 
-The green bar along the bottom advances once per completed stage. Each stage can take a different
+The bar advances once per completed stage. Each stage can take a different
 amount of time. The last step marks the handoff to the world. A timeout can release the loading
 screen before all chunks are ready.
 
@@ -44,6 +44,24 @@ loads spawn rules, loads biome spawn lists and saves settings. They keep Forge's
 With F3 and `worldLoadingMemory` enabled, the top right shows used and maximum JVM heap in MiB.
 Used heap is `Runtime.totalMemory() - Runtime.freeMemory()`. Maximum heap is `Runtime.maxMemory()`.
 This excludes native allocations, video memory and other processes.
+
+## World loading widget
+
+Open Adventura Arcana Core's **World loading widget** page or edit `loadingwidget` in
+`config/adventuraarcanacore.cfg`. The game and panorama use the same layout. The default green
+is halfway between #9AD952 and Et Futurum's #00FF00 in RGB.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `barColor` | `#4DEC29` | Filled bar color. Use six hex digits with an optional leading #. |
+| `centerX` | 50 | Horizontal center in percent from the left edge. |
+| `centerY` | 90 | Vertical center in percent from the top edge. |
+| `width` | 87.5 | Bar width in percent of screen width, from 25 to 100. |
+| `scale` | 100 | Text size and bar thickness in percent of Minecraft's GUI scale, from 50 to 300. |
+
+The widget moves inward if it would cross a screen edge. On narrow screens the scale can shrink
+to keep the label and count readable. The existing `worldLoadingInfo` and `worldLoadingMemory`
+switches remain under Patches.
 
 ## World entry in order
 
