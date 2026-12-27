@@ -25,6 +25,12 @@ Gameplay changes and mod integration patches for the Adventura Arcana modpack.
   [![modrinth](images/icons/modrinth.png)](https://modrinth.com/mod/unimixins/versions)
   [![git](images/icons/git.png)](https://github.com/LegacyModdingMC/UniMixins/releases)
 
+Optional, for the giraffe (`mobs.giraffe` in the config):
+[Behavioral](https://github.com/AngelicIndustries/Behavioral),
+[Salamander](https://github.com/AngelicIndustries/Salamander) and
+[Dep Ensurer](https://github.com/AngelicIndustries/DepEnsurer) (with an older one than b3f11c6-snapshot, Naturalist's
+jar is downloaded even while the giraffe is off).
+
 ## Building
 
 ```sh
@@ -35,6 +41,8 @@ VERSION=version ./gradlew build
 
 * [Binnie](https://github.com/GTNewHorizons/Binnie), for the compartments.
 * [Forestry](https://github.com/GTNewHorizons/ForestryMC), for the worktable.
+* [Naturalist](https://modrinth.com/mod/naturalist) by Starfish Studios, for the giraffe: its behaviour, and its model,
+  animations, textures and sounds, which Dep Ensurer fetches from Naturalist's own jar. None of them ship with AAC.
 * [Rhapsodia](https://github.com/makamys/rhapsodia) by Sarys, for the wolf howls.
 * [Twilight Forest](https://github.com/GTNewHorizons/twilightforest), whose firefly jar the placed pixie jars are.
 

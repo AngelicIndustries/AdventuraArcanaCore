@@ -30,6 +30,8 @@ public final class Config {
     public static boolean netherFoodInBiomic = true;
     public static boolean decorInBiomic = true;
     public static boolean caveMoods;
+    public static boolean giraffe;
+    public static int giraffeSpawnWeight = 6;
     public static boolean wolfHowls = true;
     public static boolean extraBaubleSlots = true;
     public static boolean netherliciousDuplicates = true;
@@ -94,6 +96,8 @@ public final class Config {
         public static final String BIOMIC = "biomic";
         public static final String SOUNDS = "sounds";
         public static final String TORCHES = "torches";
+        /** Read before preInit by Dep Ensurer too, as a plain-text switch for the giraffe's assets. */
+        public static final String MOBS = "mobs";
 
         private Categories() {}
     }
@@ -616,6 +620,25 @@ public final class Config {
                 "Wild wolves howl at night in the Overworld, and wild wolves nearby may join in. Server side.")
             .setLanguageKey(AdventuraArcanaCore.MODID + ".config.wolfHowls")
             .getBoolean();
+        configuration.setCategoryLanguageKey(Categories.MOBS, AdventuraArcanaCore.MODID + ".config.mobs");
+        configuration.setCategoryComment(Categories.MOBS, "Mobs AAC adds. Changes need a restart.");
+        configuration.setCategoryRequiresMcRestart(Categories.MOBS, true);
+        giraffe = configuration.get(
+            Categories.MOBS,
+            "giraffe",
+            false,
+            "Giraffes in savannas, with Naturalist's model, sounds and textures, which Dep Ensurer fetches only while this is on. Needs Behavioral, Salamander and Dep Ensurer; use the same setting on client and server.")
+            .setLanguageKey(AdventuraArcanaCore.MODID + ".config.giraffe")
+            .getBoolean();
+        giraffeSpawnWeight = configuration.get(
+            Categories.MOBS,
+            "giraffeSpawnWeight",
+            6,
+            "Giraffe spawn weight in savannas, in groups of 1 to 3; 0 for none. Spawn managers such as JustAnotherSpawner can override it.",
+            0,
+            1000)
+            .setLanguageKey(AdventuraArcanaCore.MODID + ".config.giraffeSpawnWeight")
+            .getInt();
         configuration.setCategoryLanguageKey(Categories.TORCHES, AdventuraArcanaCore.MODID + ".config.torches");
         configuration.setCategoryComment(
             Categories.TORCHES,

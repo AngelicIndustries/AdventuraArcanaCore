@@ -1,0 +1,44 @@
+{
+  "giraffe.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "naturalist:mob/giraffe_idle"
+    ]
+  },
+  "giraffe.ambient_baby": {
+    "category": "neutral",
+    "sounds": [
+      "naturalist:mob/giraffe/baby_idle1",
+      "naturalist:mob/giraffe/baby_idle2",
+      "naturalist:mob/giraffe/baby_idle3"
+    ]
+  },
+  "giraffe.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "naturalist:mob/giraffe/hurt1",
+      "naturalist:mob/giraffe/hurt2"
+    ]
+  },
+  "giraffe.hurt_baby": {
+    "category": "neutral",
+    "sounds": [
+      "naturalist:mob/giraffe/baby_hurt1",
+      "naturalist:mob/giraffe/baby_hurt2"
+    ]
+  },
+  "giraffe.death": {
+    "category": "neutral",
+    "sounds": [
+      "naturalist:mob/giraffe/death1",
+      "naturalist:mob/giraffe/death2"
+    ]
+  },
+  "giraffe.death_baby": {
+    "category": "neutral",
+    "sounds": [
+      "naturalist:mob/giraffe/baby_death1",
+      "naturalist:mob/giraffe/baby_death2"
+    ]
+  }
+}

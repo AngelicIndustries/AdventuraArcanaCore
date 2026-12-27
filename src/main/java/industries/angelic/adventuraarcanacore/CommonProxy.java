@@ -39,6 +39,7 @@ public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         Config.loadConfig(event.getSuggestedConfigurationFile());
         Toasts.register();
+        industries.angelic.adventuraarcanacore.giraffe.Giraffes.preInit();
         if (PatchSwitches.enabled("creativeSword"))
             GameRegistry.registerItem(new ItemCreativeSword(), "creative_sword");
         if (Config.enableCompartments) Compartments.preInit();
@@ -58,6 +59,7 @@ public class CommonProxy {
     public void init(FMLInitializationEvent event) {
         PixieJars.init();
         // Before spawn managers such as JustAnotherSpawner copy the biome spawn lists in postInit
+        industries.angelic.adventuraarcanacore.giraffe.Giraffes.init();
         RemovedSpawns.apply(Config.removedSpawns);
         if (Loader.isModLoaded("netherlicious") && Loader.isModLoaded("Baubles|Expanded")
             && PatchSwitches.enabled("netherliciousLanternBaubles")) NetherliciousLanterns.registerWithMoBends();

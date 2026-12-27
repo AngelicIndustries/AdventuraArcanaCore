@@ -31,4 +31,13 @@ dependencies {
     compileOnly(deobfCurse("dimensional-doors-legacy-404239:4967772"))
     compileOnly("com.github.GTNewHorizons:Hodgepodge:2.8.24:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:twilightforest:2.8.5:dev") { transitive = false }
+    // The giraffe (giraffe/): Behavioral's brains and Salamander's GeckoLib. Optional like every target, so not
+    // published; dev runs and game tests load them, with Dep Ensurer for Naturalist's assets.
+    devOnlyNonPublishable("industries.angelic.behavioral:Behavioral:${project.property('behavioral.version')}:dev")
+    devOnlyNonPublishable("industries.angelic.salamander:Salamander:bc9abeb-snapshot:dev")
+    def depEnsurerVersion = project.property("depensurer.version")
+    runtimeOnlyNonPublishable(
+        project.hasProperty("depEnsurerDir")
+            ? files("${project.property('depEnsurerDir')}/build/libs/+depensurer-${depEnsurerVersion}-dev.jar")
+            : "industries.angelic.depensurer:DepEnsurer:${depEnsurerVersion}:dev")
 }

@@ -44,6 +44,9 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        // Its own class, so nothing of Salamander's is loaded when the giraffe is off or Salamander is missing
+        if (industries.angelic.adventuraarcanacore.giraffe.Giraffes.enabled())
+            industries.angelic.adventuraarcanacore.giraffe.client.GiraffeClient.preInit();
         if (Config.enableCompartments) {
             CompartmentRenderer renderer = new CompartmentRenderer();
             ClientRegistry.bindTileEntitySpecialRenderer(TileCompartment.class, renderer);
