@@ -42,6 +42,11 @@ public enum TargetMod implements ITargetMod {
     DYNAMIC_SURROUNDINGS(new TargetModBuilder().setModId("dsurround")),
     ENDLESSIDS(new TargetModBuilder().setModId("endlessids")),
     ET_FUTURUM(new TargetModBuilder().setModId("etfuturum")),
+    FLUX_LOADING(new TargetModBuilder().setModId("fluxloading")
+        .setCoreModClass("com.tttsaurus.fluxloading.FluxLoadingCoremod")),
+    PANORAMAXXING(new TargetModBuilder().setModId("panoramaxxing")
+        .setCoreModClass("industries.angelic.panoramaxxing.core.EarlyMixinLoader")),
+    JUST_ANOTHER_SPAWNER(new TargetModBuilder().setModId("JustAnotherSpawner")),
     GAIA_TWEAKS(new TargetModBuilder().setModId("gaiablossom")
         .setCoreModClass("henrykado.gaiablossom.asm.GaiaCore")),
     GOLEM_TWEAKS(new TargetModBuilder().setModId("GolemTweaks")),
@@ -72,6 +77,8 @@ public enum TargetMod implements ITargetMod {
         .setTargetClass("toast.specialMobs.ReplacementEntry")),
     SUPERNOVA(new TargetModBuilder().setModId("supernova")
         .setCoreModClass("com.mitchej123.supernova.core.SupernovaCore")),
+    WAWEL_AUTH(new TargetModBuilder().setModId("wawelauth")
+        .setCoreModClass("industries.angelic.wawelauth.core.EarlyMixinLoader")),
     TWILIGHT_FOREST(new TargetModBuilder().setModId("TwilightForest")
         .setTargetClass("twilightforest.TwilightForestMod")),
     URALTE_ZAUBER(new TargetModBuilder().setModId("uraltezauber")),

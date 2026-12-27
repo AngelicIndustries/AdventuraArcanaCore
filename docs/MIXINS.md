@@ -312,6 +312,64 @@ mixins run after AdjaChest's (priority 1100) to reach the methods it adds to van
 chests, copies of the old vanilla chest that join every neighbor, as AdjaChest pairs vanilla's, sneaking included. The
 server picks each pair (`compat.chests.ChestPairs`) and sends it; mimics pair with nothing. Switch: `aetherChestPairs`.
 
+## Singleplayer world list
+
+`minecraft.MixinWorldListScrollbar` (early client, with Wawel Auth) moves the scrollbar and its drag target
+four pixels to the right, leaving a five-pixel gap after the account faces. Switch: `worldListScrollbar`.
+
+`minecraft.MixinWorldListText` (early client, with Wawel Auth) shortens each line to end five pixels before
+the face. It measures from the text position after Et Futurum shifts it for the thumbnail and keeps the
+last-played date on the folder line when it fits. Switch: `worldListText`.
+
+## FluxLoading backgrounds and progress
+
+With Et Futurum's `modernLoadingScreen` enabled, `etfuturum.MixinLoadingScreenRenderer` uses FluxLoading's
+background under Et Futurum's title, progress bar and subtitle. The chunk grid stays hidden while the image
+is available. `etfuturum.MixinLoadingScreenHooks` starts the bar with the integrated server and preserves its
+progress through login. Without a FluxLoading image, Et Futurum draws its usual screen. Switch: `fluxLoadingProgress`.
+
+`minecraft.MixinPanoramaFrameRate` (early client) checks Panoramaxxing's active background during the
+integrated server wait loop. Each frame sleeps only for the time left at the configured frame limit, targeting
+up to 60 FPS. Switch: `panoramaFrameRate`.
+
+With `panoramaPreview`, AAC samples the stock moving menu camera ahead of time while waiting for the
+server. The client draws each sample with Panoramaxxing. A second lwjgl3ify context interpolates the
+captured skybox slices while the client sets up its world and terrain offscreen. The presenter owns the
+window until the handoff. It never touches Minecraft's framebuffer, renderer or textures in use by the
+game. Capture is capped at 48 frames spanning 12 seconds, at most 320 pixels along the longer edge.
+Other camera clocks, custom camera settings, missing SDL support and unavailable shared contexts keep
+the normal render path. Resize, running out of samples and the start of the fade return the display
+to Minecraft.
+
+With `worldLoadingInfo`, the Et Futurum bridge and FluxLoading HUD use the same six-stage view.
+A thin green bar at the bottom counts completed stages. The line above it names the mod and its
+current action. Known counts appear at the right. Just Another Spawner reports spawn rules, biome
+spawn lists and saving separately. `worldLoadingMemory` shows heap use when F3 is enabled. See [World loading](WORLD_LOADING.md) for the event
+order and timing sources. These options require `fluxLoadingProgress`.
+
+## FluxLoading screenshots
+
+FluxLoading 0.0.10 crops the last screenshot to the window size at world selection. Resizing during loading
+then stretches that crop. `fluxloading.MixinWorldLoadingScreenOverhaul` (client) uploads the full screenshot
+once and centers it over the current viewport on each draw, including the fade. The world list keeps its
+square thumbnails. Switch: `fluxLoadingResize`.
+
+Angelica's `RenderChunkEvent` fires on empty passes and shadow passes too. `fluxloading.MixinInitialTerrain`
+(client) keeps FluxLoading's normal chunk count, but waits until the camera section is built and the main view
+contains terrain. `distanthorizons.MixinLoadingTerrain` checks the buffers Distant Horizons submits for that view.
+If its list is empty, it gets up to 1.5 seconds after nearby terrain appears. A dimension without a distant
+render pass skips that wait. The whole check times out five seconds after the first in-world HUD frame, then
+FluxLoading applies its usual delay and fade. Switch: `fluxLoadingTerrain`.
+
+FluxLoading starts its fade after chunks render, but only finishes it if a screenshot exists. On the first
+visit to a save this can lock the mouse indefinitely. `fluxloading.MixinLoadingTransition` (client) checks
+that the current save supplied a texture before starting the fade. It keeps hotbar items hidden while the
+screenshot is opaque and releases the mouse on disconnect. Switch: `fluxLoadingTransition`.
+
+Disabling FluxLoading thumbnails only disables their display. `fluxloading.MixinWorldThumbnails` and
+`AccessorFluxLoadingConfig` (client) also skip making the square image in that case, leaving Et Futurum
+to write `icon.png`. FluxLoading still saves `last_screenshot.png`. Switch: `fluxLoadingThumbnails`.
+
 ## Better Foliage short grass with shaders
 
 Better Foliage 2 draws its short grass while rendering the block underneath. Angelica gives both the ground

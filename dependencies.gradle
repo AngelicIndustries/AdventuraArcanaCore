@@ -41,3 +41,14 @@ dependencies {
             ? files("${project.property('depEnsurerDir')}/build/libs/+depensurer-${depEnsurerVersion}-dev.jar")
             : "industries.angelic.depensurer:DepEnsurer:${depEnsurerVersion}:dev")
 }
+
+// Keep LWJGL 2 first for vanilla classes, while compiling the optional SDL presentation path against LWJGL 3.
+def panoramaClasspath = configurations.create("panoramaGL")
+dependencies {
+    panoramaGL("com.github.GTNewHorizons:lwjgl3ify:3.1.2:dev") { transitive = false }
+    panoramaGL("org.lwjgl:lwjgl-sdl:3.4.3")
+    panoramaGL("org.lwjgl:lwjgl-opengl:3.4.3")
+}
+tasks.named("compileJava") {
+    classpath += panoramaClasspath
+}

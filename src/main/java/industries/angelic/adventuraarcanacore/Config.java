@@ -378,6 +378,39 @@ public final class Config {
             "aetherChestPairs",
             "The Aether's Skyroot, Elysian and breakable treasure chests pair as AdjaChest pairs vanilla ones: each with one neighbor of its kind facing the same way, so any number can stand side by side, and placing one turns no other. Needs AdjaChest; use the same setting on client and server.");
         patch(
+            "worldListScrollbar",
+            "Move the singleplayer scrollbar four pixels right to leave a gap after Wawel Auth's account faces. Client only.");
+        patch(
+            "worldListText",
+            "Shorten long world list entries before Wawel Auth's account faces. Keep the last-played date when it fits. Client only.");
+        patch(
+            "fluxLoadingProgress",
+            "Show Et Futurum's modern loading bar over FluxLoading, without the chunk grid. Requires modernLoadingScreen in Et Futurum. Client only.");
+        patch(
+            "worldLoadingInfo",
+            "Show completed stages, current world loading tasks and counters over the FluxLoading background. Requires fluxLoadingProgress. Client only.");
+        patch(
+            "worldLoadingMemory",
+            "Show JVM heap usage while loading a world with the F3 debug display enabled. Requires worldLoadingInfo. Client only.");
+        patch(
+            "panoramaPreview",
+            "Use a second context for the moving panorama during client world setup on SDL builds of lwjgl3ify. Requires panoramaFrameRate. Client only.");
+        patch(
+            "panoramaFrameRate",
+            "Animate Panoramaxxing's FluxLoading background at up to 60 FPS while waiting for the integrated server. Client only.");
+        patch(
+            "fluxLoadingTerrain",
+            "Keep the FluxLoading screenshot until Angelica draws terrain. Allow up to 1.5 seconds for Distant Horizons and at most five seconds in total before the usual fade delay. Client only.");
+        patch(
+            "fluxLoadingTransition",
+            "Skip FluxLoading's mouse lock without a screenshot and hide the hotbar until the screenshot starts fading. Client only.");
+        patch(
+            "fluxLoadingThumbnails",
+            "Stop FluxLoading from overwriting icon.png when its world list thumbnails are disabled. Client only.");
+        patch(
+            "fluxLoadingResize",
+            "Keep FluxLoading screenshots centered and in proportion when the window changes size. Client only.");
+        patch(
             "betterFoliageShortGrass",
             "With Angelica shaders, Better Foliage 2's short grass gets the lighting and wind of vanilla tall grass. The grass block underneath keeps its own shading. Client only.");
         patch(

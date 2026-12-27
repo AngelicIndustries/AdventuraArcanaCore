@@ -536,6 +536,86 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.NETHERLICIOUS)
         .setApplyIf(() -> PatchSwitches.enabled("torchClock"))
         .addCommonMixins("netherlicious.MixinTorchClock", "netherlicious.MixinBoneTorchClock")),
+    WORLD_LIST_SCROLLBAR(new MixinBuilder("Leave space after Wawel Auth's world faces").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.WAWEL_AUTH)
+        .setApplyIf(() -> PatchSwitches.enabled("worldListScrollbar"))
+        .addClientMixins("minecraft.MixinWorldListScrollbar")),
+    WORLD_LIST_TEXT(new MixinBuilder("Fit world descriptions before Wawel Auth's account faces").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.WAWEL_AUTH)
+        .setApplyIf(() -> PatchSwitches.enabled("worldListText"))
+        .addClientMixins("minecraft.MixinWorldListText")),
+    FLUX_LOADING_PROGRESS(new MixinBuilder("Draw Et Futurum's loading bar over FluxLoading").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .addRequiredMod(TargetMod.ET_FUTURUM)
+        .setApplyIf(() -> PatchSwitches.enabled("fluxLoadingProgress"))
+        .addClientMixins(
+            "fluxloading.AccessorWorldLoadingScreen",
+            "etfuturum.MixinLoadingScreenRenderer",
+            "etfuturum.MixinLoadingScreenHooks")),
+    WORLD_PROGRESS(new MixinBuilder("Track world startup and spawn chunks").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .setApplyIf(() -> PatchSwitches.enabled("worldLoadingInfo") && PatchSwitches.enabled("fluxLoadingProgress"))
+        .addClientMixins(
+            "minecraft.MixinDimensionProgress",
+            "minecraft.MixinWorldSpawnProgress",
+            "minecraft.MixinJoinProgress")),
+    SHADER_PROGRESS(new MixinBuilder("Track Angelica shader preparation").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.ANGELICA)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .setApplyIf(() -> PatchSwitches.enabled("worldLoadingInfo") && PatchSwitches.enabled("fluxLoadingProgress"))
+        .addClientMixins("angelica.MixinShaderProgress", "angelica.MixinShaderPassProgress")),
+    SPAWN_SETTINGS_PROGRESS(new MixinBuilder("Show Just Another Spawner startup tasks").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.JUST_ANOTHER_SPAWNER)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .addRequiredMod(TargetMod.ET_FUTURUM)
+        .setApplyIf(() -> PatchSwitches.enabled("worldLoadingInfo") && PatchSwitches.enabled("fluxLoadingProgress"))
+        .addClientMixins("justanotherspawner.MixinSpawnSettingsProgress")),
+    FLUX_LOADING_INFO(new MixinBuilder("Show world progress until terrain is ready").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .addRequiredMod(TargetMod.ET_FUTURUM)
+        .setApplyIf(() -> PatchSwitches.enabled("worldLoadingInfo") && PatchSwitches.enabled("fluxLoadingProgress"))
+        .addClientMixins("fluxloading.MixinLoadingInfo")),
+    PANORAMA_PREVIEW(new MixinBuilder("Keep the loading skybox moving through client world setup").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.PANORAMAXXING)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("panoramaPreview") && PatchSwitches.enabled("panoramaFrameRate")
+                && PanoramaSupport.available())
+        .addClientMixins(
+            "panoramaxxing.AccessorPanoramaConfig",
+            "panoramaxxing.MixinLoadingPreview",
+            "minecraft.MixinPanoramaPreview")),
+    PANORAMA_FRAME_RATE(new MixinBuilder("Pace moving panoramas during integrated server startup").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.PANORAMAXXING)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .setApplyIf(() -> PatchSwitches.enabled("panoramaFrameRate"))
+        .addClientMixins("panoramaxxing.AccessorLoadingPanorama", "minecraft.MixinPanoramaFrameRate")),
+    FLUX_LOADING_TERRAIN(
+        new MixinBuilder("Wait for visible terrain before fading the loading screenshot").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.FLUX_LOADING)
+            .addRequiredMod(TargetMod.ANGELICA)
+            .setApplyIf(() -> PatchSwitches.enabled("fluxLoadingTerrain"))
+            .addClientMixins("fluxloading.MixinInitialTerrain")),
+    FLUX_LOADING_DISTANT_TERRAIN(new MixinBuilder("Check the first Distant Horizons terrain pass").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .addRequiredMod(TargetMod.ANGELICA)
+        .addRequiredMod(TargetMod.DISTANT_HORIZONS)
+        .setApplyIf(() -> PatchSwitches.enabled("fluxLoadingTerrain"))
+        .addClientMixins("distanthorizons.MixinLoadingTerrain")),
+    FLUX_LOADING_TRANSITION(
+        new MixinBuilder("Keep FluxLoading input and hotbar in sync with the screenshot").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.FLUX_LOADING)
+            .setApplyIf(() -> PatchSwitches.enabled("fluxLoadingTransition"))
+            .addClientMixins("fluxloading.MixinLoadingTransition")),
+    FLUX_LOADING_THUMBNAILS(
+        new MixinBuilder("Honor FluxLoading's thumbnail switch when saving icons").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.FLUX_LOADING)
+            .setApplyIf(() -> PatchSwitches.enabled("fluxLoadingThumbnails"))
+            .addClientMixins("fluxloading.AccessorFluxLoadingConfig", "fluxloading.MixinWorldThumbnails")),
+    FLUX_LOADING_RESIZE(new MixinBuilder("Fit FluxLoading screenshots to the current window").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .setApplyIf(() -> PatchSwitches.enabled("fluxLoadingResize"))
+        .addClientMixins("fluxloading.MixinWorldLoadingScreenOverhaul")),
     BETTER_FOLIAGE_SHORT_GRASS(
         new MixinBuilder("Give Better Foliage's short grass the shader material of tall grass").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.BETTER_FOLIAGE)
