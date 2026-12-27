@@ -16,6 +16,7 @@ import industries.angelic.adventuraarcanacore.compat.baubles.BaubleSlots;
 import industries.angelic.adventuraarcanacore.compat.biomic.BiomicIntegration;
 import industries.angelic.adventuraarcanacore.compat.cookingforblockheads.Toasts;
 import industries.angelic.adventuraarcanacore.compat.jars.PixieJars;
+import industries.angelic.adventuraarcanacore.compat.mobrewindmm.SeaNaga;
 import industries.angelic.adventuraarcanacore.compat.netherlicious.NetherliciousDuplicates;
 import industries.angelic.adventuraarcanacore.compat.netherlicious.NetherliciousLanterns;
 import industries.angelic.adventuraarcanacore.compat.realistictorches.TorchClock;
@@ -57,6 +58,9 @@ public class CommonProxy {
     }
 
     public void init(FMLInitializationEvent event) {
+        if (event.getSide()
+            .isServer() && Loader.isModLoaded("mobrewindmm")
+            && PatchSwitches.enabled("mobRewindSeaNaga")) SeaNaga.installServerNames();
         PixieJars.init();
         // Before spawn managers such as JustAnotherSpawner copy the biome spawn lists in postInit
         industries.angelic.adventuraarcanacore.giraffe.Giraffes.init();

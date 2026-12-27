@@ -96,6 +96,51 @@ it fails during a loading crash, writing `enabled=false` to `config/splash.prope
 `finish` throws the same loading error with Forge's "try disabling the splash screen" message. Turning the splash off
 by hand still works. Client only, early. Switch: `keepForgeSplash`.
 
+## Sea Naga
+
+With `mobRewindSeaNaga`, Mob Rewind MM's English names are Sea Naga and Spawn Sea Naga.
+`minecraft.MixinSeaNagaNames` changes MM's two stock translations on every language or resource reload.
+Forge's LanguageRegistry only fills missing keys. This runs before Minecraft copies the loaded names
+to StringTranslate, so WAILA, Vintage Damage Indicators and NEI use the same names. WAILA still hides
+living mobs when `wailaHideLiving` applies. Enable the switch on dedicated servers too for death messages.
+Twilight Forest's Naga, name tags and custom translations keep their names.
+
+## Project Zulu RipperFins
+
+`projectZuluRipperFinDepth` makes `projectzulu.MixinRipperFinSpawn` measure depth from the first
+non-water block above the fish. Project Zulu 1.4b4 uses strict bounds. At a surface of 63 the fish
+must be above 45 and below 63. At 190 it must be above 172 and below 190. The same entity collision
+check applies. The search stops at 18 blocks of depth.
+
+## Bat, squid, firefly and jellyfish spawns
+
+Each switch defaults to on and takes effect after a restart.
+
+* `batSpawnHeight` makes `minecraft.MixinBatSpawn` use the column height map as the upper limit for
+  vanilla bats. A cave under high ground qualifies. The first open block at the surface does not.
+  Vanilla still checks light, including its Halloween rules, and space.
+* `squidSpawnDepth` makes `minecraft.MixinSquidSpawn` use the same water and collision checks as
+  RipperFins, independently of Project Zulu. Vanilla squid must be in water less than 18 blocks
+  below its surface. Both vanilla patches leave subclasses alone.
+* `twilightForestFireflySpawnHeight` makes `twilightforest.MixinMobileFireflySpawn` use the same
+  height map limit as bats in the Overworld. Mobile fireflies keep their own light and space
+  checks and their original upper limit in the Twilight Forest and other dimensions.
+* `wildMobsJellyfishDepth` makes `wildmobs.MixinJellyfishSpawn` require more than eight blocks of
+  water above the spawn position. With a surface at 63, jellyfish spawn below 55. With a surface
+  at 190, they spawn below 182. Wild Mobs still checks for collisions and handles Nether lava spawns.
+
+## Vanilla slime spawns
+
+* `swampSlimeSurface` replaces the swamp height limits with the open block at the column's height
+  map in `minecraft.MixinSwampSlimeSpawn`. This includes Forge SWAMP biomes such as Biomic's
+  Murky Marshlands. Vanilla still checks world type, difficulty, chance, moon phase, light and space.
+  `biomesoplenty.MixinSlimeSpawnEvent` leaves vanilla slimes to that check so Biomes O' Plenty
+  cannot grant a second chance in a covered swamp at the old heights.
+* `disableSlimeChunks` disables the separate underground spawn rule in `minecraft.MixinDisableSlimeChunks`.
+  Turn it off to restore vanilla slime chunk spawns below 40 independently of the swamp rule.
+
+Both switches default to on and leave slime subclasses alone. Neither affects slime blocks or splitting.
+
 ## Project Zulu gamerules
 
 `projectzulu.MixinDeathGamerulesKeep` replaces Project Zulu's world load handler, which set `keepInventory` and its own

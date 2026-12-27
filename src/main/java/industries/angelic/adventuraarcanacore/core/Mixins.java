@@ -67,6 +67,38 @@ public enum Mixins implements IMixins {
         new MixinBuilder("Keep Forge from turning its splash screen off after a loading crash").setPhase(Phase.EARLY)
             .setApplyIf(() -> PatchSwitches.enabled("keepForgeSplash"))
             .addClientMixins("fml.MixinSplashProgressKeepEnabled")),
+    MOB_REWIND_SEA_NAGA(new MixinBuilder("Name Mob Rewind MM's naga Sea Naga").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("mobRewindSeaNaga"))
+        .addClientMixins("minecraft.MixinSeaNagaNames")),
+    PROJECT_ZULU_RIPPER_FIN(new MixinBuilder("Spawn RipperFins near the water surface").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PROJECT_ZULU)
+        .setApplyIf(() -> PatchSwitches.enabled("projectZuluRipperFinDepth"))
+        .addCommonMixins("projectzulu.MixinRipperFinSpawn")),
+    BAT_SPAWN_HEIGHT(new MixinBuilder("Spawn bats below the local surface").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("batSpawnHeight"))
+        .addCommonMixins("minecraft.MixinBatSpawn")),
+    SQUID_SPAWN_DEPTH(new MixinBuilder("Spawn squid near the water surface").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("squidSpawnDepth"))
+        .addCommonMixins("minecraft.MixinSquidSpawn")),
+    TWILIGHT_FOREST_FIREFLY_SPAWN(
+        new MixinBuilder("Spawn mobile fireflies below the Overworld surface").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.TWILIGHT_FOREST)
+            .setApplyIf(() -> PatchSwitches.enabled("twilightForestFireflySpawnHeight"))
+            .addCommonMixins("twilightforest.MixinMobileFireflySpawn")),
+    WILD_MOBS_JELLYFISH_DEPTH(new MixinBuilder("Spawn jellyfish in deep water").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.WILD_MOBS)
+        .setApplyIf(() -> PatchSwitches.enabled("wildMobsJellyfishDepth"))
+        .addCommonMixins("wildmobs.MixinJellyfishSpawn")),
+    SWAMP_SLIME_SURFACE(new MixinBuilder("Spawn swamp slimes at the surface").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("swampSlimeSurface"))
+        .addCommonMixins("minecraft.MixinSwampSlimeSpawn")),
+    BOP_SWAMP_SLIMES(new MixinBuilder("Use one swamp slime check in Biomes O' Plenty").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.BIOMES_O_PLENTY)
+        .setApplyIf(() -> PatchSwitches.enabled("swampSlimeSurface"))
+        .addCommonMixins("biomesoplenty.MixinSlimeSpawnEvent")),
+    DISABLE_SLIME_CHUNKS(new MixinBuilder("Disable underground slime chunk spawns").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("disableSlimeChunks"))
+        .addCommonMixins("minecraft.MixinDisableSlimeChunks")),
     PROJECT_ZULU_GAMERULES(
         new MixinBuilder("Keep Project Zulu from resetting keepInventory and its drop gamerules on world load")
             .setPhase(Phase.LATE)

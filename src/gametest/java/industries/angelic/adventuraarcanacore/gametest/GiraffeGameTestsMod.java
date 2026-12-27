@@ -19,5 +19,7 @@ public class GiraffeGameTestsMod {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         GameTests.register(GiraffeGameTests.class);
+        GameTests.register(PackMobsGameTests.class);
+        GameTests.register(SpawnHeightGameTests.class);
     }
 }

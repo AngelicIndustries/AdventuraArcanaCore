@@ -309,6 +309,26 @@ public final class Config {
             "fireflyJarRelease",
             "Sneak-using Twilight Forest's firefly jar uncorks it and lets the firefly out, giving back the empty jar (glass bottle without shared jars). As an item the jar shows its fireflies glowing, as a set-down jar does. Use the same setting on client and server.");
         patch(
+            "mobRewindSeaNaga",
+            "Call Mob Rewind MM's naga Sea Naga in English, including its spawn egg. Enable on the server for death messages.");
+        patch(
+            "projectZuluRipperFinDepth",
+            "Measure Project Zulu's RipperFin spawn depth from the local water surface.");
+        patch("batSpawnHeight", "Vanilla bats spawn below the local surface, with the usual seasonal light checks.");
+        patch("squidSpawnDepth", "Vanilla squid spawn less than 18 blocks below the local water surface.");
+        patch(
+            "twilightForestFireflySpawnHeight",
+            "Twilight Forest's mobile fireflies spawn below the local surface in the Overworld. Other dimensions keep their usual limit.");
+        patch(
+            "wildMobsJellyfishDepth",
+            "Wild Mobs' jellyfish spawn more than eight blocks below the local water surface. Nether spawns are unchanged.");
+        patch(
+            "swampSlimeSurface",
+            "Vanilla slimes spawn at the surface of swamps at any elevation, with the usual light and moon checks. Includes Forge swamps.");
+        patch(
+            "disableSlimeChunks",
+            "Disable underground slime chunk spawns for vanilla slimes. Swamp spawns work independently.");
+        patch(
             "projectZuluBossBarConfig",
             "Project Zulu's boss health bar reads its setting from ProjectZuluConfig.cfg once, instead of loading the file and writing it back twice every frame. Changing that setting then needs a restart. Client only.");
         patch(
