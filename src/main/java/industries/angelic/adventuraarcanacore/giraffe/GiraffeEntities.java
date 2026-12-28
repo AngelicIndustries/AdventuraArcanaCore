@@ -2,7 +2,10 @@ package industries.angelic.adventuraarcanacore.giraffe;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
@@ -20,7 +23,33 @@ final class GiraffeEntities {
 
     private static final int GIRAFFE_ID = 0;
 
+    private static Function<Class<?>, Predicate<EntityLiving>> rules = type -> null;
+
     private GiraffeEntities() {}
+
+    // Older Behavioral releases have no spawn API. Bind once, before other spawners copy the biome lists.
+    @SuppressWarnings("unchecked")
+    private static void loadSpawnRules() {
+        try {
+            Class<?> api = Class.forName("industries.angelic.behavioral.entity.NaturalSpawns");
+            rules = (Function<Class<?>, Predicate<EntityLiving>>) api
+                .getMethod("configure", String.class, Class[].class, Class[].class, Class[].class)
+                .invoke(
+                    null,
+                    AdventuraArcanaCore.MODID,
+                    new Class<?>[] { EntityGiraffe.class },
+                    new Class<?>[0],
+                    new Class<?>[0]);
+        } catch (ClassNotFoundException older) {
+            // Keep the original savanna spawning rules.
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot configure giraffe spawning", e);
+        }
+    }
+
+    static Predicate<EntityLiving> spawnOverride() {
+        return rules.apply(EntityGiraffe.class);
+    }
 
     static void register() {
         EntityRegistry
@@ -37,9 +66,10 @@ final class GiraffeEntities {
         egg.registerDispenserBehavior();
     }
 
-    /** Every savanna; {@link EntityGiraffe#getCanSpawnHere()} keeps them to the Overworld. */
+    /** Built-in spawning uses Overworld savannas. */
     static void addSpawns() {
-        if (Config.giraffeSpawnWeight <= 0) return;
+        loadSpawnRules();
+        if (spawnOverride() != null || Config.giraffeSpawnWeight <= 0) return;
         List<BiomeGenBase> biomes = new ArrayList<>();
         for (BiomeGenBase biome : BiomeDictionary.getBiomesForType(Type.SAVANNA)) {
             if (biome != null && !BiomeDictionary.isBiomeOfType(biome, Type.NETHER)
