@@ -1,6 +1,9 @@
 package industries.angelic.adventuraarcanacore.giraffe;
 
+import java.util.function.Predicate;
+
 import net.minecraft.entity.EntityAgeable;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.player.EntityPlayer;
@@ -172,9 +175,11 @@ public class EntityGiraffe extends EntityAnimal implements GeoEntity {
         return new EntityGiraffe(worldObj);
     }
 
-    /** Only in the Overworld, on vanilla's grass and light rules. */
+    /** Built-in spawning requires Overworld grass and light. */
     @Override
     public boolean getCanSpawnHere() {
+        Predicate<EntityLiving> rule = GiraffeEntities.spawnOverride();
+        if (rule != null) return rule.test(this);
         return worldObj.provider.dimensionId == 0 && super.getCanSpawnHere();
     }
 

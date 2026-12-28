@@ -31,6 +31,13 @@ Optional, for the giraffe (`mobs.giraffe` in the config):
 [Dep Ensurer](https://github.com/AngelicIndustries/DepEnsurer) (with an older one than b3f11c6-snapshot, Naturalist's
 jar is downloaded even while the giraffe is off).
 
+With Behavioral's [natural spawn rules](https://github.com/AngelicIndustries/Behavioral/wiki/Natural-Spawning),
+enable the giraffe and start once to generate `config/adventuraarcanacore/spawning.cfg`.
+In `spawning.giraffe`, set `mode` to `builtin` for savanna herds with optional inclusive `minY` and `maxY`
+limits, `external` for JAS or RiftFlux, or `disabled` to stop natural spawning.
+External mode needs a rule for `adventuraarcanacore.giraffe` in the other spawner and works
+with `giraffeSpawnWeight=0`. Restart after changes.
+
 ## Building
 
 ```sh
