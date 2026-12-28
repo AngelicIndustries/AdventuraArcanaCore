@@ -32,6 +32,8 @@ public enum TargetMod implements ITargetMod {
     BIBLIOCRAFT(new TargetModBuilder().setModId("BiblioCraft")
         .setTargetClass("jds.bibliocraft.BiblioCraft")),
     BIOMES_O_PLENTY(new TargetModBuilder().setModId("BiomesOPlenty")),
+    CARBON_CONFIG(new TargetModBuilder().setModId("carbonconfig")
+        .setCoreModClass("carbonconfiglib.impl.internal.CarbonConfigHooks")),
     CHROMATIC_TOOLTIPS_COMPAT(new TargetModBuilder().setModId("chromatictooltipscompat")),
     COOKING_FOR_BLOCKHEADS(new TargetModBuilder().setModId("cookingforblockheads")
         .setTargetClass("net.blay09.mods.cookingforblockheads.registry.CookingRegistry")),

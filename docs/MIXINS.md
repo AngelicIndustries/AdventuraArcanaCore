@@ -371,6 +371,41 @@ reloads the sheet. Resource pack reloads also pick up changes to the source PNG.
 * `texture` defaults to `minecraft:textures/blocks/planks_spruce.png`. Use a full resource path including the extension.
 * `hoverColor` defaults to `#F5AB42`. `hoverOpacity` defaults to 30 percent and accepts 0 through 100.
 
+## Carbon Config
+
+`carbonConfig` lets Carbon handle Forge settings on the client. Angelica loads Forge configuration
+before Carbon installs its transformer. The RetroFuturaBootstrap plugin fills in the missing constructor
+hook and leaves an existing Carbon hook alone. Registration starts at Minecraft startup, after FML
+installs the remapper. AAC adds early GTNHLib configs under their declared mod IDs when Carbon
+builds the menu. Carbon still applies its own Forge support switches and blacklist.
+
+The client patches live in `compat/config`. Each has its own restart switch under Patches.
+
+* `carbonFiles` selects one populated instance per file and owner, corrects known temporary
+  readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.
+* `carbonLabels` reads the merged language table on resource reload. A scoped label takes
+  priority over a native key. If Forge supplies only the raw name, AAC tries
+  `<mod>.config.<category>.<property>`. A case-insensitive match must be unique.
+  Missing labels fall back to the category or property name split into words.
+  Descriptions fall back to the Forge comment. The saved keys and enum values stay unchanged.
+* `carbonMobGroups` requires `carbonLabels`. It groups Mob Rewind's Mobs options by creature
+  and shortens common spawn labels. Hover for the full name. These folders exist only in the menu.
+
+Keep all translations for mods we maintain in each mod's own language files, including labels
+used only by AAC's menus. Mob Rewind supplies its compact labels under `mobrewind.config.mobgroup.*`.
+Use the keys supplied by Forge, including GTNHLib's lowercase property keys.
+For third-party settings, add a line to AAC's language files or a resource pack.
+Use the exact mod ID, path relative to `config/`, qualified category and optional property.
+Use forward slashes. For example, these keys change one Waila label and a Dashboard choice.
+
+```properties
+adventuraarcanacore.settings/Waila/Waila.cfg/general/waila.cfg.fontcolor/title=Text color
+adventuraarcanacore.settings/dashboard/dashboard/editor.cfg/editor/armorDurabilityStyle/value/PERCENT=Percentage
+```
+
+End a category or property key with `/title` or `/description`. Use `/value/<stored value>`
+for a choice in the suggestion list.
+
 ## Main menu info button
 
 `mainMenuInfo` draws a pixel info icon in place of the `aacInfo` button's text. The tooltip lists

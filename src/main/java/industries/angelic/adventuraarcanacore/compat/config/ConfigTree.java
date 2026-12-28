@@ -1,0 +1,209 @@
+package industries.angelic.adventuraarcanacore.compat.config;
+
+import java.io.File;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.IChatComponent;
+import net.minecraftforge.common.config.ConfigCategory;
+import net.minecraftforge.common.config.Configuration;
+import net.minecraftforge.common.config.Property;
+
+import carbonconfiglib.api.ISuggestionProvider.Suggestion;
+import carbonconfiglib.gui.api.node.ConfigPath;
+import carbonconfiglib.gui.api.node.IConfigNode;
+import carbonconfiglib.gui.impl.forge.ForgeFolder;
+import carbonconfiglib.gui.impl.forge.ForgeLeaf;
+import carbonconfiglib.gui.impl.forge.ForgeRoot;
+import cpw.mods.fml.common.Loader;
+import industries.angelic.adventuraarcanacore.core.PatchSwitches;
+
+/** Keep Carbon's original paths, property editors and save callbacks, including for virtual folders. */
+public final class ConfigTree extends ForgeRoot {
+
+    private final List<IConfigNode> folders = new ArrayList<>();
+
+    public ConfigTree(Configuration config, String mod, String file) {
+        super(config, file, new ConfigPath(mod, file));
+        ConfigPath root = new ConfigPath(mod, file);
+        String prefix = "adventuraarcanacore.settings/" + mod + "/" + relativeFile(config.getConfigFile()) + "/";
+        for (String name : config.getCategoryNames()) {
+            ConfigCategory category = config.getCategory(name);
+            boolean group = mod.equals("mobrewind") && name.equals("mobs") && PatchSwitches.enabled("carbonMobGroups");
+            folders.add(new Folder(category, root.append(name), prefix + name, mod + ".config." + name, group));
+        }
+    }
+
+    private static String relativeFile(File file) {
+        Path base = Loader.instance()
+            .getConfigDir()
+            .toPath()
+            .toAbsolutePath()
+            .normalize();
+        Path path = file.toPath()
+            .toAbsolutePath()
+            .normalize();
+        if (!base.getRoot()
+            .equals(path.getRoot())) return file.getName();
+        return base.relativize(path)
+            .toString()
+            .replace(File.separatorChar, '/');
+    }
+
+    // Forge defaults to the raw name, which can coincide with an unrelated translation.
+    private static String languageKey(String supplied, String raw, String conventional) {
+        return supplied == null || supplied.isEmpty() || supplied.equals(raw) ? conventional : supplied;
+    }
+
+    @Override
+    public List<IConfigNode> getChildren() {
+        return folders;
+    }
+
+    private static final class Folder extends ForgeFolder {
+
+        private final ConfigCategory source;
+        private final ConfigPath original;
+        private final String key;
+        private final String nativeKey;
+        private final boolean group;
+        private List<IConfigNode> entries;
+
+        Folder(ConfigCategory source, ConfigPath path, String key, String conventional, boolean group) {
+            super(source, path);
+            this.source = source;
+            this.original = path;
+            this.key = key;
+            this.group = group;
+            this.nativeKey = languageKey(source.getLanguagekey(), source.getName(), conventional);
+        }
+
+        @Override
+        public IChatComponent getName() {
+            return new ChatComponentText(
+                ConfigLabels.current()
+                    .label(key + "/title", nativeKey, source.getName()));
+        }
+
+        @Override
+        public IChatComponent getTooltip() {
+            String text = ConfigLabels.current()
+                .text(key + "/description", nativeKey + ".tooltip");
+            return text == null ? super.getTooltip() : new ChatComponentText(text);
+        }
+
+        @Override
+        public List<IConfigNode> getChildren() {
+            if (entries != null) return entries;
+            entries = new ArrayList<>();
+            if (group) {
+                for (Map.Entry<String, List<String>> entry : MobGroups.byCreature(source.keySet())
+                    .entrySet()) {
+                    List<IConfigNode> leaves = new ArrayList<>();
+                    for (String raw : entry.getValue()) leaves.add(leaf(source.get(raw)));
+                    entries.add(new CreatureFolder(entry.getKey(), leaves));
+                }
+            } else {
+                for (Property property : source.getOrderedValues()) entries.add(leaf(property));
+            }
+            return entries;
+        }
+
+        private Leaf leaf(Property property) {
+            return new Leaf(
+                property,
+                original.append(property.getName()),
+                key + "/" + property.getName(),
+                nativeKey + "." + property.getName(),
+                group);
+        }
+    }
+
+    private static final class CreatureFolder implements carbonconfiglib.gui.api.node.IConfigFolderNode {
+
+        private final String name;
+        private final List<IConfigNode> leaves;
+
+        CreatureFolder(String name, List<IConfigNode> leaves) {
+            this.name = name;
+            this.leaves = leaves;
+        }
+
+        @Override
+        public String getNodeName() {
+            return name.toLowerCase(Locale.ROOT)
+                .replace(' ', '_');
+        }
+
+        @Override
+        public IChatComponent getName() {
+            String id = getNodeName();
+            return new ChatComponentText(
+                ConfigLabels.current()
+                    .label("mobrewind.config.mobgroup." + id, "entity.mobrewind." + id + ".name", name));
+        }
+
+        @Override
+        public List<IConfigNode> getChildren() {
+            return leaves;
+        }
+    }
+
+    private static final class Leaf extends ForgeLeaf {
+
+        private final Property source;
+        private final String key;
+        private final String nativeKey;
+
+        private final String shortKey;
+
+        Leaf(Property source, ConfigPath path, String key, String conventional, boolean group) {
+            super(source, path);
+            this.nativeKey = key.startsWith("adventuraarcanacore.settings/Waila/Waila.cfg/") && !source.getName()
+                .startsWith("waila.cfg.") ? "option." + source.getName()
+                    : languageKey(source.getLanguageKey(), source.getName(), conventional);
+            this.shortKey = group ? MobGroups.shortKey(source.getName()) : null;
+            this.source = source;
+            this.key = key;
+        }
+
+        @Override
+        public IChatComponent getName() {
+            String compact = ConfigLabels.current()
+                .lookup(shortKey);
+            return new ChatComponentText(compact == null ? fullName() : compact);
+        }
+
+        private String fullName() {
+            return ConfigLabels.current()
+                .label(key + "/title", nativeKey, source.getName());
+        }
+
+        @Override
+        public IChatComponent getTooltip() {
+            String text = ConfigLabels.current()
+                .text(key + "/description", nativeKey + ".tooltip");
+            IChatComponent tip = text == null ? super.getTooltip() : new ChatComponentText(text);
+            if (ConfigLabels.current()
+                .lookup(shortKey) == null) return tip;
+            return new ChatComponentText(fullName() + "\n").appendSibling(tip);
+        }
+
+        @Override
+        public List<Suggestion> getValidValues() {
+            List<Suggestion> choices = super.getValidValues();
+            for (int index = 0; index < choices.size(); index++) {
+                String value = choices.get(index)
+                    .getValue();
+                String label = ConfigLabels.current()
+                    .text(key + "/value/" + value, nativeKey + "." + value);
+                if (label != null) choices.set(index, Suggestion.namedValue(label, value));
+            }
+            return choices;
+        }
+    }
+}

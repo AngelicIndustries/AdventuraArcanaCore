@@ -565,6 +565,18 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.WAWEL_AUTH)
         .setApplyIf(() -> PatchSwitches.enabled("worldListText"))
         .addClientMixins("minecraft.MixinWorldListText")),
+    CARBON_LANGUAGE(new MixinBuilder("Refresh config translations with the language table").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonLabels"))
+        .addClientMixins("minecraft.MixinConfigLanguage")),
+    CARBON_LABELS(new MixinBuilder("Localize Carbon Forge settings").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonLabels"))
+        .addClientMixins("carbon.MixinForgeConfig")),
+    CARBON_CONFIG(new MixinBuilder("Let Carbon see Forge configs loaded after Angelica").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig"))
+        .addClientMixins("minecraft.MixinCarbonConfig", "carbon.MixinEventHandler")),
     MAIN_MENU_INFO(new MixinBuilder("Show Forge branding on the menu info button").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CUSTOM_MAIN_MENU)
         .setApplyIf(() -> PatchSwitches.enabled("mainMenuInfo"))
