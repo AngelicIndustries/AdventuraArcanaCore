@@ -10,11 +10,13 @@ import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 
 import industries.angelic.adventuraarcanacore.compat.loading.LoadingWidget;
+import industries.angelic.adventuraarcanacore.gui.ButtonStyle;
 
 public final class Config {
 
     private static Configuration configuration;
     public static LoadingWidget loadingWidget = LoadingWidget.DEFAULT;
+    public static ButtonStyle buttons = ButtonStyle.DEFAULT;
     public static boolean debugMode;
     public static boolean enableCompartments = true;
     public static boolean enableWorktable = true;
@@ -97,6 +99,7 @@ public final class Config {
         /** Read before preInit by core.PatchSwitches, which selects the mixins. */
         public static final String PATCHES = industries.angelic.adventuraarcanacore.core.PatchSwitches.CATEGORY;
         public static final String LOADING_WIDGET = "loadingwidget";
+        public static final String BUTTONS = "buttons";
         public static final String BIOMIC = "biomic";
         public static final String SOUNDS = "sounds";
         public static final String TORCHES = "torches";
@@ -256,6 +259,7 @@ public final class Config {
         itemLightColors = itemLightColorsProperty().getStringList();
         industries.angelic.adventuraarcanacore.compat.ItemLightColors.load(itemLightColors);
         loadingWidget = LoadingWidget.read(configuration);
+        buttons = ButtonStyle.read(configuration);
         configuration.setCategoryLanguageKey(Categories.PATCHES, AdventuraArcanaCore.MODID + ".config.patches");
         configuration.setCategoryComment(
             Categories.PATCHES,

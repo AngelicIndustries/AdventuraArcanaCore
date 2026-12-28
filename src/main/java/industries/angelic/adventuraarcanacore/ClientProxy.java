@@ -32,6 +32,7 @@ import industries.angelic.adventuraarcanacore.compat.supernova.LightColorCommand
 import industries.angelic.adventuraarcanacore.compat.twilightforest.FireflyGlow;
 import industries.angelic.adventuraarcanacore.core.AetherBuild;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
+import industries.angelic.adventuraarcanacore.gui.ButtonTextures;
 import industries.angelic.adventuraarcanacore.sounds.CaveMoodFilter;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
 import industries.angelic.adventuraarcanacore.worktable.client.GuiWorktable;
@@ -107,6 +108,7 @@ public class ClientProxy extends CommonProxy {
     public void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
         if (AdventuraArcanaCore.MODID.equals(event.modID)) {
             Config.sync();
+            ButtonTextures.reload();
             onConfigReload();
         }
     }
