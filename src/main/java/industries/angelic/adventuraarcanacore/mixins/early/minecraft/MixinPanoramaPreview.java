@@ -16,7 +16,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import industries.angelic.adventuraarcanacore.compat.fluxloading.PanoramaPreview;
 import industries.angelic.adventuraarcanacore.mixins.early.panoramaxxing.AccessorLoadingPanorama;
-import industries.angelic.adventuraarcanacore.mixins.early.panoramaxxing.AccessorPanoramaConfig;
+import industries.angelic.adventuraarcanacore.mixins.early.panoramaxxing.AccessorPanoramaRenderer;
 
 @Mixin(Minecraft.class)
 public abstract class MixinPanoramaPreview {
@@ -29,7 +29,7 @@ public abstract class MixinPanoramaPreview {
         require = 1)
     private void adventuraarcanacore$record(String folder, String name, WorldSettings settings, CallbackInfo ci) {
         if (AccessorLoadingPanorama.adventuraarcanacore$isActive()
-            && !AccessorPanoramaConfig.adventuraarcanacore$customCamera()) {
+            && !AccessorPanoramaRenderer.adventuraarcanacore$customCamera()) {
             Minecraft mc = Minecraft.getMinecraft();
             PanoramaPreview
                 .prepare(mc.displayWidth, mc.displayHeight, mc.gameSettings.limitFramerate, Minecraft.getSystemTime());

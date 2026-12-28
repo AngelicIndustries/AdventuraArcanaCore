@@ -385,6 +385,7 @@ progress through login. Without a FluxLoading image, Et Futurum draws its usual 
 integrated server wait loop. Each frame sleeps only for the time left at the configured frame limit, targeting
 up to 60 FPS. Switch: `panoramaFrameRate`.
 
+`panoramaxxing.AccessorPanoramaRenderer` checks the renderer's active camera, including pack overrides.
 With `panoramaPreview`, AAC samples the stock moving menu camera ahead of time while waiting for the
 server. The client draws each sample with Panoramaxxing. A second lwjgl3ify context interpolates the
 captured skybox slices while the client sets up its world and terrain offscreen. The presenter owns the

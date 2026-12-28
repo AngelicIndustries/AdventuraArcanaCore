@@ -605,7 +605,7 @@ public enum Mixins implements IMixins {
             () -> PatchSwitches.enabled("panoramaPreview") && PatchSwitches.enabled("panoramaFrameRate")
                 && PanoramaSupport.available())
         .addClientMixins(
-            "panoramaxxing.AccessorPanoramaConfig",
+            "panoramaxxing.AccessorPanoramaRenderer",
             "panoramaxxing.MixinLoadingPreview",
             "minecraft.MixinPanoramaPreview")),
     PANORAMA_FRAME_RATE(new MixinBuilder("Pace moving panoramas during integrated server startup").setPhase(Phase.EARLY)
