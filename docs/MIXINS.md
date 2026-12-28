@@ -383,6 +383,15 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 
 * `carbonFiles` selects one populated instance per file and owner, corrects known temporary
   readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.
+* `carbonReload` routes saves and backup restores through the same FML bus as Forge's
+  `GuiConfig`. Carbon still sends one change event, checks for a veto and sends its post
+  event. Backup restores match values by category and key, preserving defaults, ranges
+  and restart flags. For GTNHLib, AAC uses the registered configuration and the field parser to apply
+  changed local options. It leaves synced fields, game restart settings and in-world edits
+  requiring a world restart alone.
+* `carbonRestarts` copies restart requirements from parent categories to their properties
+  when Carbon opens a file or restores a backup. Game restart takes priority over world
+  restart. Carbon reads these flags for both row icons and its save prompt.
 * `carbonLabels` reads the merged language table on resource reload. A scoped label takes
   priority over a native key. If Forge supplies only the raw name, AAC tries
   `<mod>.config.<category>.<property>`. A case-insensitive match must be unique.
@@ -390,6 +399,12 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   Descriptions fall back to the Forge comment. The saved keys and enum values stay unchanged.
 * `carbonMobGroups` requires `carbonLabels`. It groups Mob Rewind's Mobs options by creature
   and shortens common spawn labels. Hover for the full name. These folders exist only in the menu.
+
+For a local mod with a named Done handler, listen for file-wide
+`ConfigChangedEvent.PostConfigChangedEvent` on the client FML bus. Match the mod ID and a
+null config ID. Reuse the existing Forge configuration so Carbon keeps editing the same
+object. Refresh any caches that the native Done button normally updates. Keep server overrides
+in effect on remote connections.
 
 Keep all translations for mods we maintain in each mod's own language files, including labels
 used only by AAC's menus. Mob Rewind supplies its compact labels under `mobrewind.config.mobgroup.*`.

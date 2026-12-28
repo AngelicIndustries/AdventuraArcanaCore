@@ -599,6 +599,8 @@ adventuraarcanacore.potion.blindness=Potion of Blindness
 adventuraarcanacore.effect.slowfall=Slow Falling
 adventuraarcanacore.effect.thorns=Thorns
 
+adventuraarcanacore.config.carbonReload=Apply changes from Carbon
+adventuraarcanacore.config.carbonRestarts=Show category restart requirements in Carbon
 adventuraarcanacore.config.carbonLabels=Translate Carbon settings
 adventuraarcanacore.config.carbonMobGroups=Group Mob Rewind settings by creature
 adventuraarcanacore.config.carbonFiles=Organize Carbon config files

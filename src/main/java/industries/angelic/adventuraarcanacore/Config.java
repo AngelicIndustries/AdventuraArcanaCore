@@ -394,6 +394,8 @@ public final class Config {
             "aetherChestPairs",
             "The Aether's Skyroot, Elysian and breakable treasure chests pair as AdjaChest pairs vanilla ones: each with one neighbor of its kind facing the same way, so any number can stand side by side, and placing one turns no other. Needs AdjaChest; use the same setting on client and server.");
         patch("carbonConfig", "Let Carbon Config find Forge settings and early GTNHLib configs. Client only.");
+        patch("carbonReload", "Apply live settings when Carbon saves or restores a Forge config. Client only.");
+        patch("carbonRestarts", "Honor category restart requirements in Carbon. Client only.");
         patch("carbonLabels", "Localize Forge settings in Carbon Config. Client only.");
         patch(
             "carbonMobGroups",

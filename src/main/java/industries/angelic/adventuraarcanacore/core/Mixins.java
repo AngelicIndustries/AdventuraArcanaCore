@@ -569,6 +569,14 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonLabels"))
         .addClientMixins("minecraft.MixinConfigLanguage")),
+    CARBON_SAVE(new MixinBuilder("Send Carbon config changes through FML").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonReload"))
+        .addClientMixins("carbon.MixinForgeSave")),
+    CARBON_RESTARTS(new MixinBuilder("Respect category restart flags in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonRestarts"))
+        .addClientMixins("carbon.MixinForgeRestarts")),
     CARBON_LABELS(new MixinBuilder("Localize Carbon Forge settings").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonLabels"))

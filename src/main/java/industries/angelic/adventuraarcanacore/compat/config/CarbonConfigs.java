@@ -17,6 +17,7 @@ import net.minecraftforge.common.config.Property;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.ModContainer;
 import industries.angelic.adventuraarcanacore.AdventuraArcanaCore;
+import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 
 public final class CarbonConfigs {
 
@@ -124,6 +125,14 @@ public final class CarbonConfigs {
                 for (Class<?> type : entry.getValue()) {
                     Configuration config = (Configuration) getConfig.invoke(null, type);
                     if (config == null || config.getConfigFile() == null) continue;
+                    if (PatchSwitches.enabled("carbonReload")) {
+                        try {
+                            GtnhFields.bind(type, config);
+                        } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
+                            AdventuraArcanaCore.LOG
+                                .warn("Could not bind Carbon controls for " + type.getName(), failure);
+                        }
+                    }
                     List<Configuration> files = registered.computeIfAbsent(owner, ignored -> new ArrayList<>());
                     if (files.stream()
                         .noneMatch(
