@@ -337,6 +337,9 @@ public final class Config {
             "projectZuluBossBarConfig",
             "Project Zulu's boss health bar reads its setting from ProjectZuluConfig.cfg once, instead of loading the file and writing it back twice every frame. Changing that setting then needs a restart. Client only.");
         patch(
+            "projectZuluUniquePotions",
+            "Keep unique Project Zulu potions with vanilla durations, redstone for longer effects and glowstone for level II. Its stands accept vanilla Night Vision, Fire Resistance and Leaping for unique recipes. Existing bottles still work. Use the same setting on client and server.");
+        patch(
             "projectZuluGamerules",
             "Project Zulu no longer sets keepInventory and its dropInventory, dropHotbar, dropArmor and dropXP gamerules back to its config defaults whenever a world loads, which undid /gamerule changes. It only adds its own gamerules, with those defaults, to a world that lacks them.");
         patch(

@@ -141,6 +141,44 @@ Each switch defaults to on and takes effect after a restart.
 
 Both switches default to on and leave slime subclasses alone. Neither affects slime blocks or splitting.
 
+## Project Zulu potions
+
+With `projectZuluUniquePotions` on, the vanilla brewing stand makes the standard potions. Project
+Zulu's stands no longer make copies, including their splash, prolonged and stronger variants.
+The creative list and NEI omit them. Keep both Project Zulu potion items enabled so bottles already
+in saves still work. Use the same AAC setting on clients and servers.
+
+The eleven families on `PZVanillaPotion` overlap vanilla. On `PZCustomPotion`, Water Breathing
+also overlaps. Jump Boost overlaps when Et Futurum supplies vanilla Leaping. The other families
+keep their original IDs and base ingredients. Use these vanilla bottles in either Project Zulu stand.
+
+| Vanilla bottle | Ingredient | Project Zulu result |
+| --- | --- | --- |
+| Night Vision | Antennae | Blindness |
+| Fire Resistance | Fermented Spider Eye | Incendiary |
+| Leaping | Feather | Slow Fall |
+
+Redstone extends a potion. Glowstone dust makes level II. Each replaces the other upgrade.
+Gunpowder makes a splash potion. As in vanilla 1.7.10, a direct splash hit lasts about three
+quarters as long as a drink. Vanilla duration and strength bits do not carry over as Zulu upgrades.
+
+| Potion | Normal | Redstone | Glowstone |
+| --- | --- | --- | --- |
+| Haste, Resistance, Thorns, Cleansing | 3:00 | 8:00 | 1:30 |
+| Slow Falling, Mining Fatigue | 1:30 | 4:00 | 0:45 |
+| Cursing | 0:45 | 2:00 | 0:22 |
+| Blindness | 0:45 | 2:00 | None |
+| Ignition (Incendiary) | Instant splash | None | Instant splash II |
+
+Bubbling remains the brewing base. There are 49 entries in the pack including splash bottles.
+Existing bottles use the new timings when their metadata matches a standard variant. Older
+nonstandard bottles retain their original effects but no longer appear in brewing or item lists.
+
+`projectzulu.MixinPotionInputs` and `MixinPotionRecipes` share the recipe rules for both stands.
+`MixinPotionDuration` applies the timings to the actual effects. `MixinPotionList` handles creative
+entries and tooltips. `NEIZuluPotionsConfig` stops NEI from adding variants back when scanning
+an empty item list.
+
 ## Project Zulu gamerules
 
 `projectzulu.MixinDeathGamerulesKeep` replaces Project Zulu's world load handler, which set `keepInventory` and its own

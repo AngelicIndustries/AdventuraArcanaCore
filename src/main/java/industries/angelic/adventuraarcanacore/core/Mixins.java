@@ -99,6 +99,15 @@ public enum Mixins implements IMixins {
     DISABLE_SLIME_CHUNKS(new MixinBuilder("Disable underground slime chunk spawns").setPhase(Phase.EARLY)
         .setApplyIf(() -> PatchSwitches.enabled("disableSlimeChunks"))
         .addCommonMixins("minecraft.MixinDisableSlimeChunks")),
+    PROJECT_ZULU_UNIQUE_POTIONS(new MixinBuilder("Keep only Project Zulu's unique potions").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PROJECT_ZULU)
+        .setApplyIf(() -> PatchSwitches.enabled("projectZuluUniquePotions"))
+        .addCommonMixins(
+            "projectzulu.MixinPotionInputs",
+            "projectzulu.MixinPotionRecipes",
+            "projectzulu.AccessorSubItemPotion",
+            "projectzulu.MixinPotionDuration")
+        .addClientMixins("projectzulu.MixinPotionList")),
     PROJECT_ZULU_GAMERULES(
         new MixinBuilder("Keep Project Zulu from resetting keepInventory and its drop gamerules on world load")
             .setPhase(Phase.LATE)
