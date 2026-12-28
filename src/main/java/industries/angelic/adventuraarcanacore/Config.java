@@ -337,6 +337,10 @@ public final class Config {
             "projectZuluBossBarConfig",
             "Project Zulu's boss health bar reads its setting from ProjectZuluConfig.cfg once, instead of loading the file and writing it back twice every frame. Changing that setting then needs a restart. Client only.");
         patch(
+            "projectZuluCreeperBlossomTint",
+            "Tint Creeper Blossom stems and leaves like local grass. Keep the petals unchanged. Client only.");
+        patch("projectZuluHammerPalmSlabs", "Keep Project Zulu's hammers working when palm wood is disabled.");
+        patch(
             "projectZuluUniquePotions",
             "Keep unique Project Zulu potions with vanilla durations, redstone for longer effects and glowstone for level II. Its stands accept vanilla Night Vision, Fire Resistance and Leaping for unique recipes. Existing bottles still work. Use the same setting on client and server.");
         patch(

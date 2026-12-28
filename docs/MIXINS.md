@@ -141,6 +141,14 @@ Each switch defaults to on and takes effect after a restart.
 
 Both switches default to on and leave slime subclasses alone. Neither affects slime blocks or splitting.
 
+## Project Zulu plants
+
+`projectZuluCreeperBlossomTint` tints only the green stem and leaves with the local grass color.
+The renderer blends 90% grayscale shading with 10% of the original green before applying the biome tint.
+The petals and inventory icon keep their original colors.
+`projectZuluHammerPalmSlabs` lets the hammer skip absent palm slabs when checking which drops to give.
+Project Zulu 1.4b4 otherwise looks up both slabs even when breaking unrelated blocks.
+
 ## Project Zulu potions
 
 With `projectZuluUniquePotions` on, the vanilla brewing stand makes the standard potions. Project

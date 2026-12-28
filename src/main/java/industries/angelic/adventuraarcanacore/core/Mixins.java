@@ -99,6 +99,16 @@ public enum Mixins implements IMixins {
     DISABLE_SLIME_CHUNKS(new MixinBuilder("Disable underground slime chunk spawns").setPhase(Phase.EARLY)
         .setApplyIf(() -> PatchSwitches.enabled("disableSlimeChunks"))
         .addCommonMixins("minecraft.MixinDisableSlimeChunks")),
+    PROJECT_ZULU_CREEPER_BLOSSOM_TINT(
+        new MixinBuilder("Tint Creeper Blossom stems and leaves like local grass").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.PROJECT_ZULU)
+            .setApplyIf(() -> PatchSwitches.enabled("projectZuluCreeperBlossomTint"))
+            .addClientMixins("projectzulu.MixinCreeperBlossomTint")),
+    PROJECT_ZULU_HAMMER_PALM_SLABS(
+        new MixinBuilder("Skip disabled palm slabs when breaking blocks with a hammer").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.PROJECT_ZULU)
+            .setApplyIf(() -> PatchSwitches.enabled("projectZuluHammerPalmSlabs"))
+            .addCommonMixins("projectzulu.MixinHammerPalmSlabs")),
     PROJECT_ZULU_UNIQUE_POTIONS(new MixinBuilder("Keep only Project Zulu's unique potions").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.PROJECT_ZULU)
         .setApplyIf(() -> PatchSwitches.enabled("projectZuluUniquePotions"))
