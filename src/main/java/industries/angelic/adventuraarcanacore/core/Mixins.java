@@ -563,6 +563,10 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.WAWEL_AUTH)
         .setApplyIf(() -> PatchSwitches.enabled("worldListText"))
         .addClientMixins("minecraft.MixinWorldListText")),
+    MAIN_MENU_INFO(new MixinBuilder("Show Forge branding on the menu info button").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CUSTOM_MAIN_MENU)
+        .setApplyIf(() -> PatchSwitches.enabled("mainMenuInfo"))
+        .addClientMixins("custommainmenu.MixinInfoButton")),
     FLUX_LOADING_PROGRESS(new MixinBuilder("Draw Et Futurum's loading bar over FluxLoading").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.FLUX_LOADING)
         .addRequiredMod(TargetMod.ET_FUTURUM)

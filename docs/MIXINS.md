@@ -358,6 +358,13 @@ mixins run after AdjaChest's (priority 1100) to reach the methods it adds to van
 chests, copies of the old vanilla chest that join every neighbor, as AdjaChest pairs vanilla's, sneaking included. The
 server picks each pair (`compat.chests.ChestPairs`) and sends it; mimics pair with nothing. Switch: `aetherChestPairs`.
 
+## Main menu info button
+
+`mainMenuInfo` draws a pixel info icon in place of the `aacInfo` button's text. The tooltip lists
+Forge's current branding lines followed by the tooltip text from Custom Main Menu. The pack sets the
+position and copyright line in `config/CustomMainMenu/mainmenu.json` and leaves `texts` empty.
+Other buttons and menus without `aacInfo` keep their normal behavior.
+
 ## Singleplayer world list
 
 `minecraft.MixinWorldListScrollbar` (early client, with Wawel Auth) moves the scrollbar and its drag target

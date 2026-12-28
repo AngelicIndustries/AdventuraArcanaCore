@@ -390,6 +390,9 @@ public final class Config {
             "aetherChestPairs",
             "The Aether's Skyroot, Elysian and breakable treasure chests pair as AdjaChest pairs vanilla ones: each with one neighbor of its kind facing the same way, so any number can stand side by side, and placing one turns no other. Needs AdjaChest; use the same setting on client and server.");
         patch(
+            "mainMenuInfo",
+            "Draw an info icon and show game versions and mod counts on Custom Main Menu's aacInfo button. Client only.");
+        patch(
             "worldListScrollbar",
             "Move the singleplayer scrollbar four pixels right to leave a gap after Wawel Auth's account faces. Client only.");
         patch(

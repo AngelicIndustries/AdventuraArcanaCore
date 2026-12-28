@@ -36,6 +36,8 @@ public enum TargetMod implements ITargetMod {
     COOKING_FOR_BLOCKHEADS(new TargetModBuilder().setModId("cookingforblockheads")
         .setTargetClass("net.blay09.mods.cookingforblockheads.registry.CookingRegistry")),
     HARVESTCRAFT(new TargetModBuilder().setModId("harvestcraft")),
+    CUSTOM_MAIN_MENU(new TargetModBuilder().setModId("custommainmenu")
+        .setTargetClass("lumien.custommainmenu.gui.GuiCustomButton")),
     DIMENSIONAL_DOORS(new TargetModBuilder().setModId("dimdoors")
         .setTargetClass("org.dimdev.dimdoors.core.DDTeleporter")),
     DISTANT_HORIZONS(new TargetModBuilder().setModId("distanthorizons")),

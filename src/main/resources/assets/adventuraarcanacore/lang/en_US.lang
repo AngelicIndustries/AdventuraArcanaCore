@@ -70,6 +70,7 @@ adventuraarcanacore.config.torchClock=Torches burn out on AAC's clock
 adventuraarcanacore.config.adjaChestTwilightForest=Pair Twilight Forest chests with AdjaChest
 adventuraarcanacore.config.chestSneakPlacing=Sneak-placed chests pair on purpose
 adventuraarcanacore.config.aetherChestPairs=Aether chests pair like AdjaChest's
+adventuraarcanacore.config.mainMenuInfo=Main menu info button
 adventuraarcanacore.config.worldListScrollbar=Space the scrollbar after Wawel Auth faces
 adventuraarcanacore.config.worldListText=Shorten world list text before Wawel Auth faces
 adventuraarcanacore.config.fluxLoadingProgress=Show Et Futurum progress over FluxLoading
