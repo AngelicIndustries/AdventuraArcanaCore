@@ -620,6 +620,16 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.CARBON_CONFIG)
             .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonBackupReturn"))
             .addClientMixins("carbon.MixinCarbonBackupReturn")),
+    CATALOGUE_DH(new MixinBuilder("Open Distant Horizons settings from Catalogue").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CATALOGUE)
+        .addRequiredMod(TargetMod.DISTANT_HORIZONS)
+        .setApplyIf(() -> PatchSwitches.enabled("catalogueDistantHorizons"))
+        .addClientMixins("catalogue.MixinCatalogueDh")),
+    CARBON_DH(new MixinBuilder("Edit Distant Horizons settings in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.DISTANT_HORIZONS)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonDistantHorizons"))
+        .addClientMixins("distanthorizons.MixinDistantHorizonsSettings")),
     CARBON_WHEEL(new MixinBuilder("Use lwjgl3ify wheel units on Carbon screens").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .addRequiredMod(TargetMod.LWJGL3IFY)

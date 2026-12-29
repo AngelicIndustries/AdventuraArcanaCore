@@ -40,6 +40,7 @@ public enum TargetMod implements ITargetMod {
         .setTargetClass("industries.angelic.olderpingdisplay.Config")),
     VRAP(new TargetModBuilder().setModId("vrap")
         .setTargetClass("industries.angelic.vrap.VrapConfig")),
+    CATALOGUE(new TargetModBuilder().setModId("catalogue")),
     CARBON_CONFIG(new TargetModBuilder().setModId("carbonconfig")
         .setCoreModClass("carbonconfiglib.impl.internal.CarbonConfigHooks")),
     CHROMATIC_TOOLTIPS_COMPAT(new TargetModBuilder().setModId("chromatictooltipscompat")),

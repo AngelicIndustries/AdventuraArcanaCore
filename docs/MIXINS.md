@@ -389,6 +389,11 @@ builds the menu. Carbon still applies its own Forge support switches and blackli
 
 The client patches live in `compat/config`. Each has its own restart switch under Patches.
 
+* `catalogueDistantHorizons` enables the Config button for Distant Horizons in Catalogue Vintage.
+  It opens the same screen as the Distant Horizons button in Options, even without Carbon.
+* `carbonDistantHorizons` opens that screen in Carbon. The quick settings and advanced categories
+  share the same entries. Saving runs Distant Horizons' UI callbacks and writes its own TOML file.
+  With `carbonOriginalSettings` enabled, the anvil opens the original Distant Horizons screen.
 * `carbonColorPicker` adds the AngelLib picker beside Forge fields registered with AngelLib ColorEntry. Carbon still owns editing, undo and saving.
 * `carbonFiles` selects one populated instance per file and owner, corrects known temporary
   readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.

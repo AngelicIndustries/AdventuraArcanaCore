@@ -406,6 +406,8 @@ public final class Config {
         patch("carbonBattlegear", "Keep Battlegear rendering and HUD settings in sync with Carbon. Client only.");
         patch("carbonReload", "Apply live settings when Carbon saves or restores a Forge config. Client only.");
         patch("carbonRestarts", "Honor category restart requirements in Carbon. Client only.");
+        patch("catalogueDistantHorizons", "Open Distant Horizons settings from Catalogue Vintage. Client only.");
+        patch("carbonDistantHorizons", "Use Carbon for the Distant Horizons settings screen. Client only.");
         patch("carbonOriginalSettings", "Show a Forge config button alongside Carbon. Client only.");
         patch(
             "carbonBackupReturn",
