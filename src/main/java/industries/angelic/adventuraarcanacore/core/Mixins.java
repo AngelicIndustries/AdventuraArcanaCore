@@ -638,6 +638,10 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CLEAR_MY_BACKGROUND)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonBackground"))
         .addClientMixins("carbon.MixinCarbonBackground")),
+    CARBON_COLOR_PICKER(new MixinBuilder("Keep AngelLib colour pickers in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonColorPicker"))
+        .addClientMixins("carbon.MixinForgeColor", "carbon.MixinColorButton")),
     CARBON_ROWS(new MixinBuilder("Wrap long Carbon setting names").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonWrapLabels"))

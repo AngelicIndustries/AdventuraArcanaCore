@@ -609,6 +609,7 @@ adventuraarcanacore.config.carbonListHover=Speed up long Carbon lists
 adventuraarcanacore.config.carbonHideLogo=Hide Carbon mod page button
 adventuraarcanacore.config.carbonBackground=Use Clear My Background in Carbon
 adventuraarcanacore.config.carbonTooltips=Simplify Carbon tooltips
+adventuraarcanacore.config.carbonColorPicker=Show AngelLib colour pickers in Carbon
 adventuraarcanacore.config.carbonWrapLabels=Wrap long Carbon labels
 adventuraarcanacore.config.carbonTools=Show mod tools in Carbon
 adventuraarcanacore.config.carbonOriginalSettings=Show Forge config button in Carbon

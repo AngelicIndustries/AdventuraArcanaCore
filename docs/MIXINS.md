@@ -389,6 +389,7 @@ builds the menu. Carbon still applies its own Forge support switches and blackli
 
 The client patches live in `compat/config`. Each has its own restart switch under Patches.
 
+* `carbonColorPicker` adds the AngelLib picker beside Forge fields registered with AngelLib ColorEntry. Carbon still owns editing, undo and saving.
 * `carbonFiles` selects one populated instance per file and owner, corrects known temporary
   readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.
 * `carbonOriginalSettings` keeps Forge's original settings screen available from the

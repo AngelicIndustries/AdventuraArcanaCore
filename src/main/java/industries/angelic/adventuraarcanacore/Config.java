@@ -415,6 +415,7 @@ public final class Config {
         patch("carbonHideLogo", "Remove the top left Carbon mod page button. Client only.");
         patch("carbonBackground", "Use Clear My Background behind Carbon settings. Client only.");
         patch("carbonTooltips", "Separate setting names from keys and hide redundant keys. Client only.");
+        patch("carbonColorPicker", "Show AngelLib colour pickers beside supported Carbon text fields. Client only.");
         patch("carbonWrapLabels", "Wrap long setting names onto two lines in Carbon. Client only.");
         patch("carbonTools", "Open mod tools such as HUD, font and sound editors directly from Carbon. Client only.");
         patch("carbonVisibility", "Hide settings and categories that mods mark as hidden in Forge. Client only.");
