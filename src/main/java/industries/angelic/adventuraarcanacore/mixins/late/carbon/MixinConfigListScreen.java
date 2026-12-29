@@ -26,6 +26,7 @@ import carbonconfiglib.gui.base.widgets.CarbonBaseButton;
 import carbonconfiglib.gui.base.widgets.CarbonButton;
 import carbonconfiglib.gui.screens.ConfigListScreen;
 import industries.angelic.adventuraarcanacore.compat.config.CarbonTools;
+import industries.angelic.adventuraarcanacore.compat.config.ExpressionButton;
 import industries.angelic.adventuraarcanacore.compat.config.OriginalSettings;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 
@@ -64,24 +65,35 @@ public abstract class MixinConfigListScreen {
         require = 1)
     private CarbonButton aac$footer(ConfigListScreen screen, int x, int y, int width, int height, Align horizontal,
         Align vertical, IChatComponent label, Consumer<CarbonBaseButton> back) {
-        if (aac$original != null && PatchSwitches.enabled("carbonOriginalSettings"))
-            CarbonTools.forgeButton(screen, aac$original);
+        if (PatchSwitches.enabled("carbonOriginalSettings")) {
+            if (aac$original != null) CarbonTools.forgeButton(screen, aac$original);
+            else {
+                Runnable fallback = OriginalSettings.gtnhFallback(aac$mod, screen);
+                if (fallback != null) CarbonTools.forgeButton(screen, fallback);
+            }
+        }
         Map<String, Runnable> actions = CarbonTools.actions(aac$mod, screen, aac$original, holder);
         if (actions.isEmpty()) return screen.button(x, y, width, height, horizontal, vertical, label, back);
         int count = actions.size() + 1;
         int size = Math.min(width, (Math.min(360, screen.width - 12) - (count - 1) * 4) / count);
         int left = -(count * (size + 4) - 4) / 2;
         for (Map.Entry<String, Runnable> entry : actions.entrySet()) {
-            CarbonButton tool = screen.button(
-                left,
-                y,
-                size,
-                height,
-                horizontal,
-                vertical,
-                new ChatComponentTranslation(entry.getKey()),
-                button -> entry.getValue()
-                    .run());
+            IChatComponent title = new ChatComponentTranslation(entry.getKey());
+            Runnable open = entry.getValue();
+            CarbonButton tool;
+            if ("salamander".equals(aac$mod) && "salamander.config.expressioneditor".equals(entry.getKey())
+                && PatchSwitches.enabled("carbonExpressionFace")) {
+                tool = screen.addWidget(
+                    new ExpressionButton(
+                        horizontal.alignStart(left, screen.width, 0),
+                        vertical.alignStart(y, screen.height, 0),
+                        size,
+                        height,
+                        title,
+                        open));
+            } else {
+                tool = screen.button(left, y, size, height, horizontal, vertical, title, button -> open.run());
+            }
             tool.setActive(CarbonTools.isEnabled(aac$mod, entry.getKey()));
             left += size + 4;
         }

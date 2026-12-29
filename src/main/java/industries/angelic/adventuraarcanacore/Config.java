@@ -394,6 +394,13 @@ public final class Config {
             "aetherChestPairs",
             "The Aether's Skyroot, Elysian and breakable treasure chests pair as AdjaChest pairs vanilla ones: each with one neighbor of its kind facing the same way, so any number can stand side by side, and placing one turns no other. Needs AdjaChest; use the same setting on client and server.");
         patch("carbonConfig", "Let Carbon Config find Forge settings and early GTNHLib configs. Client only.");
+        patch("carbonOlderPing", "Refresh Older Ping Display after a Carbon edit. Client only.");
+        patch("carbonVrap", "Apply VRAP settings through its normal setter in Carbon. Client only.");
+        patch("carbonExpressionFace", "Show Salamander's animated face on the expression editor button. Client only.");
+        patch("carbonWaila", "Respect server locks and update the Waila HUD from Carbon. Client only.");
+        patch("carbonValidation", "Keep Forge input limits, choices and sliders in Carbon. Client only.");
+        patch("carbonArrayIndex", "Save edits to the correct Forge list row in Carbon. Client only.");
+        patch("carbonBattlegear", "Keep Battlegear rendering and HUD settings in sync with Carbon. Client only.");
         patch("carbonReload", "Apply live settings when Carbon saves or restores a Forge config. Client only.");
         patch("carbonRestarts", "Honor category restart requirements in Carbon. Client only.");
         patch("carbonOriginalSettings", "Show a Forge config button alongside Carbon. Client only.");

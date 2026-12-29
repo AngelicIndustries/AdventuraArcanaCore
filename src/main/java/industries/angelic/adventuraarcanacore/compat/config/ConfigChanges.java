@@ -2,9 +2,11 @@ package industries.angelic.adventuraarcanacore.compat.config;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Predicate;
 
 import net.minecraft.client.Minecraft;
@@ -31,6 +33,7 @@ public final class ConfigChanges {
         if (categories == null) return null;
         boolean inWorld = Minecraft.getMinecraft().theWorld != null;
         List<Runnable> updates = new ArrayList<>();
+        Set<Runnable> scheduled = new HashSet<>();
         categories.forEach((category, bindings) -> {
             if (!config.hasCategory(category)) return;
             bindings.forEach((name, apply) -> {
@@ -38,7 +41,7 @@ public final class ConfigChanges {
                     .get(name);
                 if (property == null || property.requiresMcRestart() || inWorld && property.requiresWorldRestart())
                     return;
-                if (!changed.test(property)) return;
+                if (!changed.test(property) || !scheduled.add(apply)) return;
                 updates.add(() -> {
                     try {
                         apply.run();

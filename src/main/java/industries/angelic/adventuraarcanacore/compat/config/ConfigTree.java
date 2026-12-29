@@ -51,6 +51,20 @@ public final class ConfigTree extends ForgeRoot {
         }
     }
 
+    public static void resetVisible(Configuration config, String mod) {
+        for (String name : config.getCategoryNames()) {
+            ConfigCategory category = config.getCategory(name);
+            if (!visible(category)) continue;
+            if ("Waila".equals(mod) && name.equals("modules") && PatchSwitches.enabled("carbonWaila")) {
+                WailaSettings.resetUnlocked(category);
+                continue;
+            }
+            for (Property property : category.values()) {
+                if (property.showInGui()) property.setToDefault();
+            }
+        }
+    }
+
     static boolean visible(ConfigCategory category) {
         for (ConfigCategory current = category; current != null; current = current.parent) {
             if (!current.showInGui()) return false;
@@ -137,6 +151,8 @@ public final class ConfigTree extends ForgeRoot {
             } else {
                 for (String raw : keys) entries.add(leaf(source.get(raw)));
             }
+            if (key.equals("adventuraarcanacore.settings/Waila/Waila.cfg/modules")
+                && PatchSwitches.enabled("carbonWaila")) WailaSettings.lockModules(source, original, entries);
             return entries;
         }
 

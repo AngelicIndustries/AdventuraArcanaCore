@@ -25,6 +25,8 @@ public enum TargetMod implements ITargetMod {
         .testModVersion("bettersleeping", "1.7.10-1.2.27")),
     DASHBOARD(new TargetModBuilder().setModId("dashboard")
         .setTargetClass("com.gtnewhorizons.dashboard.Dashboard")),
+    BATTLEGEAR(new TargetModBuilder().setModId("battlegear2")
+        .setTargetClass("mods.battlegear2.utils.BattlegearConfig")),
     BETTER_FOLIAGE(new TargetModBuilder().setModId("BetterFoliage")
         .setTargetClass("mods.betterfoliage.BetterFoliageMod")),
     BIOMIC(new TargetModBuilder().setModId("biomic")
@@ -34,6 +36,10 @@ public enum TargetMod implements ITargetMod {
     BIOMES_O_PLENTY(new TargetModBuilder().setModId("BiomesOPlenty")),
     CLEAR_MY_BACKGROUND(new TargetModBuilder().setModId("clearmybackground")
         .setTargetClass("com.clear.clearmybackground.ClearMyBackground")),
+    OLDER_PING(new TargetModBuilder().setModId("olderpingdisplay")
+        .setTargetClass("industries.angelic.olderpingdisplay.Config")),
+    VRAP(new TargetModBuilder().setModId("vrap")
+        .setTargetClass("industries.angelic.vrap.VrapConfig")),
     CARBON_CONFIG(new TargetModBuilder().setModId("carbonconfig")
         .setCoreModClass("carbonconfiglib.impl.internal.CarbonConfigHooks")),
     CHROMATIC_TOOLTIPS_COMPAT(new TargetModBuilder().setModId("chromatictooltipscompat")),

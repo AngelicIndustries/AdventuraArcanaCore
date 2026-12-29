@@ -9,14 +9,17 @@ public final class ConfigRestarts {
 
     private ConfigRestarts() {}
 
-    public static void inherit(Configuration config) {
+    public static void inherit(Configuration config, String modId) {
         for (String name : config.getCategoryNames()) {
-            inherit(config.getCategory(name));
+            inherit(config.getCategory(name), ConfigScreenRestarts.requiresGame(modId, name));
         }
     }
 
     static void inherit(ConfigCategory category) {
-        boolean game = false;
+        inherit(category, false);
+    }
+
+    private static void inherit(ConfigCategory category, boolean game) {
         boolean world = false;
         for (ConfigCategory parent = category; parent != null; parent = parent.parent) {
             game |= parent.requiresMcRestart();

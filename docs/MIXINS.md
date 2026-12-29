@@ -385,7 +385,9 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.
 * `carbonOriginalSettings` keeps Forge's original settings screen available from the
   anvil button next to Carbon's import and export buttons. The shortcut appears for a
-  single mod with a usable Forge screen. Closing that screen returns to Carbon.
+  single mod with a usable Forge screen. Mods registered with GTNHLib that have no GUI
+  factory get the same generated screen as in Catalogue. Forge's chunk override editor
+  and lwjgl3ify's scroll test remain available on the original screens.
 * `carbonBackupReturn` closes the backup selector on Back or Escape. Carbon normally
   pushes the file list on top, keeping both screens active and obscuring the panorama.
 * `carbonWheel` counts wheel steps as reported by lwjgl3ify. Carbon otherwise divides
@@ -407,19 +409,37 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   pickups. Pickup labels include the mod ID when names collide. Search matches the full
   sound ID. On save, the mod writes the edited list, Carbon saves the Forge file and
   Dynamic Surroundings refreshes its sound registry. These shortcuts work independently
-  of the Forge button.
+  of the Forge button. Salamander and Dashboard require a world for the expression and
+  HUD editors. `carbonExpressionFace` uses Salamander's animated face beside the label.
+  Even Mo' Bends opens its animation editor. Waila opens its HUD and module
+  screens. Battlegear opens its screen customizer.
 * `carbonVisibility` skips properties and category trees hidden by Forge's `showInGui`.
   This keeps internal data such as Dynamic Surroundings' sound lists out of the generic
-  editor. The mod's own controls still use that data.
+  editor. Resetting a file also skips hidden settings.
+* `carbonValidation` keeps numeric bounds, allowed values, text patterns, sliders and
+  list length limits. Empty text is accepted where valid. A new blank placeholder that
+  fails validation is discarded on save. Existing values and mod defaults remain usable.
+* `carbonArrayIndex` saves the row being edited, including after moving it. When a row
+  has no corresponding default, its reset button restores its starting value.
+* `carbonBattlegear` updates the renderer switches and HUD offsets on save and restore,
+  so the native editor cannot write stale values back on close.
+* `carbonWaila` updates the HUD and shows server-controlled modules as read-only with
+  their effective values. File resets skip those modules.
+* `carbonOlderPing` keeps Older Ping Display 1.1.0 on the same configuration object and
+  reloads its display options. `carbonVrap` calls VRAP 1.0.3's normal setting handler.
+  Both releases otherwise apply changes only through their Forge screens.
 * `carbonReload` routes saves and backup restores through the same FML bus as Forge's
   `GuiConfig`. Carbon still sends one change event, checks for a veto and sends its post
   event. Backup restores match values by category and key, preserving defaults, ranges
   and restart flags. For GTNHLib, AAC uses the registered configuration and the field parser to apply
-  changed local options. It leaves synced fields, game restart settings and in-world edits
-  requiring a world restart alone.
+  changed local options. Synced fields apply at the main menu. In a world, server values
+  and options requiring a world restart stay unchanged. Game restart settings never apply
+  live. Forge gets its own general and chunk loading IDs for saves and backup restores.
 * `carbonRestarts` copies restart requirements from parent categories to their properties
   when Carbon opens a file or restores a backup. Game restart takes priority over world
-  restart. Carbon reads these flags for both row icons and its save prompt.
+  restart. Carbon reads these flags for both row icons and its save prompt. OpenMods,
+  OpenBlocks, Wild Mobs, Recurrent Complex and Village Names also set restart requirements
+  in their original screens. AAC applies those rules to the corresponding categories.
 * `carbonLabels` reads the merged language table on resource reload. A scoped label takes
   priority over a native key. If Forge supplies only the raw name, AAC tries
   `<mod>.config.<category>.<property>`. A case-insensitive match must be unique.

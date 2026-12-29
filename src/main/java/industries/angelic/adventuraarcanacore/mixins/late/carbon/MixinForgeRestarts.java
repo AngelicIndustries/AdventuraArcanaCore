@@ -17,11 +17,14 @@ public abstract class MixinForgeRestarts {
     @Shadow
     Configuration config;
 
+    @Shadow
+    public abstract String getModId();
+
     @Inject(
         method = "<init>(Lcpw/mods/fml/common/ModContainer;Lnet/minecraftforge/common/config/Configuration;Ljava/lang/String;)V",
         at = @At("RETURN"))
     private void aac$inheritRestarts(CallbackInfo ci) {
-        ConfigRestarts.inherit(config);
+        ConfigRestarts.inherit(config, getModId());
     }
 
     @Inject(
@@ -30,6 +33,6 @@ public abstract class MixinForgeRestarts {
             value = "INVOKE",
             target = "Lcarbonconfiglib/gui/impl/forge/ForgeConfig;scanConfigs(Ljava/util/function/Predicate;)Z"))
     private void aac$restoredRestarts(CallbackInfo ci) {
-        ConfigRestarts.inherit(config);
+        ConfigRestarts.inherit(config, getModId());
     }
 }

@@ -656,3 +656,14 @@ adventuraarcanacore.settings/dashboard/dashboard/editor.cfg/editor/armorDurabili
 adventuraarcanacore.settings/dashboard/dashboard/editor.cfg/editor/armorDurabilityStyle/value/CURRENT=Current durability
 adventuraarcanacore.settings/dashboard/dashboard/editor.cfg/editor/armorDurabilityStyle/value/MAX=Maximum durability
 adventuraarcanacore.settings/dashboard/dashboard/editor.cfg/editor/armorDurabilityStyle/value/PERCENT=Percentage
+adventuraarcanacore.config.carbonArrayIndex=Save the correct list row in Carbon
+adventuraarcanacore.config.carbonValidation=Keep Forge input controls and limits in Carbon
+adventuraarcanacore.config.carbonBattlegear=Apply Battlegear HUD settings from Carbon
+adventuraarcanacore.gui.carbonRange=Enter a value from %s to %s.
+adventuraarcanacore.gui.carbonInvalid=This value is not allowed by the setting.
+adventuraarcanacore.config.carbonWaila=Apply Waila settings and respect server locks
+adventuraarcanacore.gui.carbonWailaForced=The server controls this setting.
+adventuraarcanacore.gui.carbonWailaMissing=This setting requires Waila on the server.
+adventuraarcanacore.config.carbonOlderPing=Apply Older Ping Display settings from Carbon
+adventuraarcanacore.config.carbonVrap=Apply VRAP settings from Carbon
+adventuraarcanacore.config.carbonExpressionFace=Show the animated face on the expression editor button

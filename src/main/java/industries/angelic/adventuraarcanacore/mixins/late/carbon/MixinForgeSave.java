@@ -11,12 +11,14 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import carbonconfiglib.gui.impl.forge.ForgeConfig;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.EventBus;
+import industries.angelic.adventuraarcanacore.compat.config.CarbonConfigs;
 import industries.angelic.adventuraarcanacore.compat.config.ConfigBackup;
 import industries.angelic.adventuraarcanacore.compat.config.ConfigChanges;
 
@@ -55,6 +57,29 @@ public abstract class MixinForgeSave {
             target = "Lcarbonconfiglib/gui/impl/forge/ForgeConfig;scanConfigs(Ljava/util/function/Predicate;)Z"))
     private boolean aac$restoredRestart(ForgeConfig owner, Predicate<Property> check) {
         return aac$backupRestart;
+    }
+
+    // ForgeModContainer selects the file to reload by the child screen's configID.
+    @ModifyArg(
+        method = { "save", "loadBackup" },
+        at = @At(
+            value = "INVOKE",
+            target = "Lcpw/mods/fml/client/event/ConfigChangedEvent$OnConfigChangedEvent;<init>(Ljava/lang/String;Ljava/lang/String;ZZ)V"),
+        index = 1,
+        require = 2)
+    private String aac$changeId(String original) {
+        return CarbonConfigs.eventId(config, original);
+    }
+
+    @ModifyArg(
+        method = { "save", "loadBackup" },
+        at = @At(
+            value = "INVOKE",
+            target = "Lcpw/mods/fml/client/event/ConfigChangedEvent$PostConfigChangedEvent;<init>(Ljava/lang/String;Ljava/lang/String;ZZ)V"),
+        index = 1,
+        require = 2)
+    private String aac$postChangeId(String original) {
+        return CarbonConfigs.eventId(config, original);
     }
 
     // Forge's GuiConfig uses the FML bus for both events. Keep Carbon's DENY check and post exactly once.

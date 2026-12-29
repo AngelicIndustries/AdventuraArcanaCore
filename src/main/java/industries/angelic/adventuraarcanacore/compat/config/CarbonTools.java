@@ -41,6 +41,22 @@ public final class CarbonTools {
         }
     }
 
+    static {
+        addScreen("dashboard", "dashboard.config.open_editor", "com.gtnewhorizons.dashboard.client.GuiHudEditor", true);
+        addScreen(
+            "Waila",
+            "screen.button.configureaspect",
+            "mcp.mobius.waila.gui.screens.config.ScreenHUDConfig",
+            false);
+        addScreen("Waila", "screen.button.modules", "mcp.mobius.waila.gui.screens.config.ScreenModuleChoice", false);
+        addScreen("battlegear2", "gui.open.fake", "mods.battlegear2.client.gui.BattlegearFakeGUI", false);
+    }
+
+    private static void addScreen(String mod, String key, String type, boolean inGame) {
+        screens.computeIfAbsent(mod, ignored -> new LinkedHashMap<>())
+            .put(key, new Registration(type, inGame, false));
+    }
+
     private CarbonTools() {}
 
     public static void register(FMLInterModComms.IMCEvent event) {
@@ -66,19 +82,14 @@ public final class CarbonTools {
     }
 
     public static void forgeButton(ConfigListScreen screen, Constructor<? extends GuiScreen> original) {
+        forgeButton(screen, () -> OriginalSettings.open(original, screen));
+    }
+
+    public static void forgeButton(ConfigListScreen screen, Runnable open) {
         Icon icon = ForgeIcon.get();
         int x = ((int) (screen.width * 0.3F) >> 1) + 42;
         int y = (int) (screen.height * 0.15F) - 21;
-        screen
-            .iconButton(
-                x,
-                y,
-                18,
-                18,
-                Align.CENTER,
-                Align.START,
-                icon,
-                button -> OriginalSettings.open(original, screen))
+        screen.iconButton(x, y, 18, 18, Align.CENTER, Align.START, icon, button -> open.run())
             .setPadding(1)
             .withTooltip(new ChatComponentTranslation("adventuraarcanacore.gui.originalSettings"));
     }
@@ -97,8 +108,9 @@ public final class CarbonTools {
                         actions.put(key, () -> openPage(mod, key, factory, parent, holder));
                         return;
                     }
-                    Constructor<? extends GuiScreen> constructor = type.asSubclass(GuiScreen.class)
-                        .getConstructor(GuiScreen.class);
+                    Class<? extends GuiScreen> gui = type.asSubclass(GuiScreen.class);
+                    Constructor<? extends GuiScreen> constructor = "dashboard".equals(mod) ? gui.getConstructor()
+                        : gui.getConstructor(GuiScreen.class);
                     actions.put(key, () -> OriginalSettings.open(constructor, parent));
                 } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
                     AdventuraArcanaCore.LOG.warn("Cannot open Carbon tool " + tool.className, failure);

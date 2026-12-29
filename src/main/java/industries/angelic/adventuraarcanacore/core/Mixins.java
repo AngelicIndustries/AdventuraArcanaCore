@@ -569,6 +569,40 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonLabels"))
         .addClientMixins("minecraft.MixinConfigLanguage")),
+    CARBON_VALIDATION(new MixinBuilder("Keep Forge input controls and limits in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonValidation"))
+        .addClientMixins(
+            "carbon.MixinForgeConstraints",
+            "carbon.MixinForgeEmptyString",
+            "carbon.MixinForgeArrayControls",
+            "carbon.MixinForgeBlankRows",
+            "carbon.MixinForgeArrayDelete")),
+    CARBON_ARRAY_INDEX(new MixinBuilder("Save the selected Forge list row in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonArrayIndex"))
+        .addClientMixins("carbon.MixinForgeArrayIndex")),
+    CARBON_BATTLEGEAR(new MixinBuilder("Apply Battlegear HUD settings in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.BATTLEGEAR)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonReload")
+                && PatchSwitches.enabled("carbonBattlegear"))
+        .addClientMixins("carbon.MixinBattlegearSettings")),
+    CARBON_OLDER_PING(new MixinBuilder("Apply olderpingdisplay settings in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.OLDER_PING)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonReload")
+                && PatchSwitches.enabled("carbonOlderPing"))
+        .addClientMixins("carbon.MixinOlderPingSettings")),
+    CARBON_VRAP(new MixinBuilder("Apply vrap settings in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.VRAP)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonReload")
+                && PatchSwitches.enabled("carbonVrap"))
+        .addClientMixins("carbon.MixinVrapSettings")),
     CARBON_SAVE(new MixinBuilder("Send Carbon config changes through FML").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonReload"))

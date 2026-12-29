@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import net.minecraftforge.common.ForgeChunkManager;
+import net.minecraftforge.common.ForgeModContainer;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 
@@ -28,6 +30,14 @@ public final class CarbonConfigs {
         Map<String, ModContainer> mods = Loader.instance()
             .getIndexedModList();
         if (mods.containsKey("gtnhlib")) includeEarlyConfigs(registered, mods);
+        if (PatchSwitches.enabled("carbonReload") && PatchSwitches.enabled("carbonWaila")) {
+            ModContainer waila = mods.get("Waila");
+            if (waila != null && registered.containsKey(waila)) {
+                for (Configuration config : registered.get(waila)) {
+                    if (config.hasKey("general", "waila.cfg.scale")) WailaSettings.bind(config);
+                }
+            }
+        }
         if (!fixFiles) return;
         includeStatic(registered, mods.get("etfuturum"), "ganymedes01.etfuturum.configuration.ConfigBase");
         includeStatic(registered, mods.get("gaiablossom"), "henrykado.gaiablossom.Config");
@@ -44,8 +54,30 @@ public final class CarbonConfigs {
                     .merge(file, config, CarbonConfigs::prefer);
             }
         });
+        // Forge creates forge.cfg before Carbon hooks Configuration. Prefer the objects Forge actually reloads.
+        ModContainer forge = mods.get("Forge");
+        if (forge != null) {
+            Map<File, Configuration> configs = files.computeIfAbsent(forge, ignored -> new LinkedHashMap<>());
+            includeForge(configs, ForgeModContainer.getConfig());
+            includeForge(configs, ForgeChunkManager.getConfig());
+        }
         registered.clear();
         files.forEach((mod, entries) -> registered.put(mod, new ArrayList<>(entries.values())));
+    }
+
+    static void includeForge(Map<File, Configuration> configs, Configuration config) {
+        if (config != null && config.getConfigFile() != null) configs.put(canonical(config.getConfigFile()), config);
+    }
+
+    public static String eventId(Configuration config, String original) {
+        return eventId(config, original, ForgeModContainer.getConfig(), ForgeChunkManager.getConfig());
+    }
+
+    static String eventId(Configuration config, String original, Configuration general, Configuration chunks) {
+        if (original != null || config == null) return original;
+        if (config == general) return "general";
+        if (config == chunks) return "chunkLoader";
+        return null;
     }
 
     private static File canonical(File file) {

@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Locale;
 
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.common.config.Configuration;
 
 import com.gtnewhorizon.gtnhlib.config.Config;
@@ -41,20 +42,21 @@ final class GtnhFields {
                 field.setAccessible(true);
                 Object nested = field.get(instance);
                 if (nested != null) bind(field.getType(), nested, config, child, server);
-            } else if (!server && config.hasKey(category, name)) {
+            } else if (config.hasKey(category, name)) {
                 field.setAccessible(true);
-                ConfigChanges.bind(
-                    config,
-                    category,
-                    name,
-                    () -> ConfigFieldParser.loadField(
+                ConfigChanges.bind(config, category, name, () -> {
+                    // Menu edits configure the next local world. Never overwrite a running server's synced values,
+                    // even if Carbon's category restart patch is disabled.
+                    if (server && Minecraft.getMinecraft().theWorld != null) return;
+                    ConfigFieldParser.loadField(
                         instance,
                         field,
                         config,
                         category,
                         config.getCategory(category)
                             .get(name)
-                            .getLanguageKey()));
+                            .getLanguageKey());
+                });
             }
         }
     }
