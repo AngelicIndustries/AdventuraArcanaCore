@@ -22,7 +22,9 @@ public abstract class MixinForgeColor {
     @Inject(method = "asNode", at = @At("RETURN"))
     private void aac$recordColor(CallbackInfoReturnable<INode> cir) {
         Class<?> entry = property.getConfigEntryClass();
-        if (LLibrarySettings.isAccent(property) || entry != null && entry.getName()
-            .equals("industries.angelic.angellib.gui.ColorEntry")) CarbonColors.register(cir.getReturnValue());
+        if (property.getValidationPattern() == CarbonColors.ARGB || LLibrarySettings.isAccent(property)
+            || entry != null && entry.getName()
+                .equals("industries.angelic.angellib.gui.ColorEntry"))
+            CarbonColors.register(cir.getReturnValue());
     }
 }

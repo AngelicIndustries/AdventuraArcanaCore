@@ -451,6 +451,14 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 * `carbonArchaicFix` shares ArchaicFix 0.8.2's early Forge configuration with Carbon.
   With `carbonReload`, its native listener updates fields after saves and restores.
   Restart requirements and limits come from the original configuration.
+* `carbonNEI` exposes inventory, search, tooltips, Item Zoom, bookmarks and history from GTNH NEI's
+  `config/NEI/client.cfg`. With `carbonColorPicker`, the recipe marker and history divider have AngelLib
+  color swatches. Carbon backups restore the exposed preferences. NEI owns the bookmark and history
+  files. Changing storage in a world saves and reloads the affected panel through NEI. From the main
+  menu, NEI picks up the setting when a world opens.
+  With `carbonTools`, the in-game footer opens panel layout, item sorting, presets or the full NEI
+  Options screen. The editors use NEI's registered options and return to Carbon. Shortcuts stay in
+  Minecraft Controls.
 * `carbonLLibrary` exposes LLibrary 1.5.2's six preferences in Carbon. LLibrary still
   owns `llibrary/config.dat`. Native saves and backup restores refresh the same
   properties. The accent uses the AngelLib picker when `carbonColorPicker` is on.

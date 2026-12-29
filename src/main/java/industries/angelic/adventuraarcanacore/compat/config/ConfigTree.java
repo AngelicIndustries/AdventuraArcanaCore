@@ -31,6 +31,7 @@ public final class ConfigTree extends ForgeRoot {
 
     public ConfigTree(Configuration config, String mod, String file) {
         super(config, file, new ConfigPath(mod, file));
+        if ("NotEnoughItems".equals(mod) && config instanceof NeiSettings nei) nei.refresh();
         ConfigPath root = new ConfigPath(mod, file);
         String prefix = "adventuraarcanacore.settings/" + mod + "/" + relativeFile(config.getConfigFile()) + "/";
         boolean filter = PatchSwitches.enabled("carbonVisibility");

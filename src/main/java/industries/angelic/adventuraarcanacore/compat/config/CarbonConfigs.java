@@ -31,6 +31,14 @@ public final class CarbonConfigs {
             .getIndexedModList();
         include(registered, mods.get("plantmegapack"), PmpSettings.current());
         include(registered, mods.get("llibrary"), LLibrarySettings.current());
+        ModContainer nei = mods.get("NotEnoughItems");
+        if (nei != null && PatchSwitches.enabled("carbonNEI")) {
+            try {
+                include(registered, nei, new NeiSettings());
+            } catch (LinkageError | RuntimeException failure) {
+                AdventuraArcanaCore.LOG.warn("Cannot expose NEI settings in Carbon", failure);
+            }
+        }
         ModContainer archaic = mods.get("archaicfix");
         if (archaic != null && PatchSwitches.enabled("carbonArchaicFix")) includeArchaicFix(registered, archaic);
         if (mods.containsKey("gtnhlib")) includeEarlyConfigs(registered, mods);

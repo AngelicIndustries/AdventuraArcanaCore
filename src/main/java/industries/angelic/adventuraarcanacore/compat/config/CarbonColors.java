@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.IntConsumer;
+import java.util.regex.Pattern;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
@@ -17,6 +18,9 @@ import carbonconfiglib.gui.base.widgets.CarbonEditBox;
 
 /** Carbon strips the Forge entry class when creating its text widgets. Track just those nodes. */
 public final class CarbonColors {
+
+    // Virtual Forge properties can opt into a swatch even without an entry class.
+    public static final Pattern ARGB = Pattern.compile("[0-9A-Fa-f]{8}");
 
     private static final Set<INode> colors = Collections.newSetFromMap(new WeakHashMap<>());
     private static Method open;

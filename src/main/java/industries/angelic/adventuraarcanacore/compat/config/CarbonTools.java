@@ -82,9 +82,13 @@ public final class CarbonTools {
     }
 
     public static boolean isEnabled(String mod, String label) {
+        if ("NotEnoughItems".equals(mod)) return inWorld();
         Registration tool = screens.getOrDefault(mod, Collections.emptyMap())
             .get(label);
-        if (tool == null || !tool.inGameOnly) return true;
+        return tool == null || !tool.inGameOnly || inWorld();
+    }
+
+    private static boolean inWorld() {
         Minecraft mc = Minecraft.getMinecraft();
         return mc.theWorld != null && mc.thePlayer != null;
     }
@@ -124,6 +128,7 @@ public final class CarbonTools {
                     AdventuraArcanaCore.LOG.warn("Cannot open Carbon tool " + tool.className, failure);
                 }
             });
+        if ("NotEnoughItems".equals(mod) && PatchSwitches.enabled("carbonNEI")) NeiSettings.addTools(actions, parent);
         if ("dsurround".equals(mod) && original != null) {
             actions.put("adventuraarcanacore.gui.blockedSounds", () -> soundSettings(original, parent, holder, false));
             actions.put("adventuraarcanacore.gui.soundVolumes", () -> soundSettings(original, parent, holder, true));
