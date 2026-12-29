@@ -400,6 +400,9 @@ public final class Config {
         patch("carbonOlderPing", "Refresh Older Ping Display after a Carbon edit. Client only.");
         patch("carbonVrap", "Apply VRAP settings through its normal setter in Carbon. Client only.");
         patch("carbonExpressionFace", "Show Salamander's animated face on the expression editor button. Client only.");
+        patch(
+            "carbonConfigKeys",
+            "Open Carbon from the Waila and Better Foliage config keys when it replaces their menus. Client only.");
         patch("carbonWaila", "Respect server locks and update the Waila HUD from Carbon. Client only.");
         patch("carbonValidation", "Keep Forge input limits, choices and sliders in Carbon. Client only.");
         patch("carbonArrayIndex", "Save edits to the correct Forge list row in Carbon. Client only.");
@@ -412,6 +415,28 @@ public final class Config {
         patch(
             "carbonBackupReturn",
             "Close the Carbon backup selector when returning to the settings list. Client only.");
+        patch("scrollCarbon", "Use Scrolling Extras in Carbon Config. Client only.");
+        patch("scrollCodeChickenCore", "Use Scrolling Extras in CodeChickenCore panes. Client only.");
+        patch("scrollCatalogue", "Use Scrolling Extras in Catalogue. Client only.");
+        patch(
+            "angelicaSliderDrag",
+            "Keep dragging Angelica video sliders outside the track until release. Client only.");
+        patch(
+            "angelicaSliderPrecision",
+            "Use physical pixels for Angelica video sliders. Shift-drag for one step per two pixels. Client only.");
+        patch("angelicaScrollbar", "Drag Angelica video scrollbars once per frame. Client only.");
+        patch("angelicaWheel", "Keep wheel events received between Angelica list draws. Client only.");
+        patch("resourcePackHeader", "Clip resource pack headings with Clear My Background. Client only.");
+        patch("scrollIris", "Use Scrolling Extras in Angelica shader and lighting lists. Client only.");
+        patch("scrollServerUtilities", "Use Scrolling Extras in ServerUtilities. Client only.");
+        patch("scrollStructureMemory", "Use Scrolling Extras in Structure Memory. Client only.");
+        patch("scrollShaderTuning", "Use Scrolling Extras in the shader tuning screen. Client only.");
+        patch("scrollAtlas", "Use Scrolling Extras in Antique Atlas marker lists. Client only.");
+        patch("scrollWaila", "Use Scrolling Extras in Waila tables. Client only.");
+        patch("scrollBattlegear", "Use Scrolling Extras in Battlegear lists. Client only.");
+        patch("scrollProjectZulu", "Use Scrolling Extras in Project Zulu spawner lists. Client only.");
+        patch("carbonFileIcons", "Keep Carbon file icons visible as they scroll under the toolbar. Client only.");
+        patch("catalogueIcons", "Load Catalogue list images in the background. Client only.");
         patch("carbonWheel", "Use lwjgl3ify wheel units on Carbon screens. Client only.");
         patch("carbonListHover", "Check only the hovered Carbon row for tooltips and wheel input. Client only.");
         patch("carbonHideLogo", "Remove the top left Carbon mod page button. Client only.");

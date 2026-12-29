@@ -35,7 +35,13 @@ public abstract class MixinColorButton extends ValueElement {
     private void aac$addPicker(IValueNode node, CallbackInfo ci) {
         if (CarbonColors.supports(node)) {
             aac$picker = addChild(
-                new CarbonButton(0, 0, 20, 20, new ChatComponentText(""), button -> CarbonColors.edit(text)));
+                new CarbonButton(
+                    0,
+                    0,
+                    20,
+                    20,
+                    new ChatComponentText(""),
+                    button -> CarbonColors.edit(text, () -> setBulkEdit(true))));
             aac$picker.withTooltip(new ChatComponentTranslation("angellib.picker.pick"));
         }
     }
@@ -62,9 +68,8 @@ public abstract class MixinColorButton extends ValueElement {
         aac$picker.setY(y);
         aac$picker.setWidth(height);
         aac$picker.setHeight(height);
-        aac$picker.setActive(text.isActive());
         aac$picker.render(mx, my, partial);
-        boolean over = text.isActive() && mx >= left && mx < left + height && my >= y && my < y + height;
+        boolean over = aac$picker.isMouseOver(mx, my);
         Gui.drawRect(left - 1, y - 1, left + height + 1, y + height + 1, over ? 0xFFFFFFFF : 0xFFA0A0A0);
         Gui.drawRect(left, y, left + height, y + height, CarbonColors.color(text) | 0xFF000000);
     }

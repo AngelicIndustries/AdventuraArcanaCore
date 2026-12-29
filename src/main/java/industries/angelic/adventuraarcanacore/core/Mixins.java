@@ -561,6 +561,20 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.NETHERLICIOUS)
         .setApplyIf(() -> PatchSwitches.enabled("torchClock"))
         .addCommonMixins("netherlicious.MixinTorchClock", "netherlicious.MixinBoneTorchClock")),
+    RESOURCE_PACK_HEADER(new MixinBuilder("Clip resource pack headings to the list").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.CLEAR_MY_BACKGROUND)
+        .setApplyIf(() -> PatchSwitches.enabled("resourcePackHeader"))
+        .addClientMixins("minecraft.MixinResourcePackHeader")),
+    ANGELICA_DRAG(new MixinBuilder("Track video settings drags until mouse release").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.ANGELICA)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("angelicaSliderDrag") || PatchSwitches.enabled("angelicaSliderPrecision")
+                || PatchSwitches.enabled("angelicaScrollbar"))
+        .addClientMixins("angelica.MixinAngelicaDrag")),
+    ANGELICA_INPUT(new MixinBuilder("Collect Angelica wheel events from normal input ticks").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.ANGELICA)
+        .setApplyIf(() -> PatchSwitches.enabled("angelicaWheel"))
+        .addClientMixins("minecraft.MixinAngelicaWheel", "angelica.MixinScrollableGuiScreen")),
     WORLD_LIST_SCROLLBAR(new MixinBuilder("Leave space after Wawel Auth's world faces").setPhase(Phase.EARLY)
         .addRequiredMod(TargetMod.WAWEL_AUTH)
         .setApplyIf(() -> PatchSwitches.enabled("worldListScrollbar"))
@@ -573,6 +587,16 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonLabels"))
         .addClientMixins("minecraft.MixinConfigLanguage")),
+    CARBON_BETTER_FOLIAGE_KEY(new MixinBuilder("Open Carbon from the BetterFoliage config key").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.BETTER_FOLIAGE)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonConfigKeys"))
+        .addClientMixins("carbon.MixinBetterFoliageConfigKey")),
+    CARBON_WAILA_KEY(new MixinBuilder("Open Carbon from the Waila config key").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.WAILA)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonConfigKeys"))
+        .addClientMixins("carbon.MixinWailaConfigKey")),
     CARBON_VALIDATION(new MixinBuilder("Keep Forge input controls and limits in Carbon").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonValidation"))
@@ -620,6 +644,16 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.CARBON_CONFIG)
             .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonBackupReturn"))
             .addClientMixins("carbon.MixinCarbonBackupReturn")),
+    SCROLL_CARBON_CONFIG(new MixinBuilder("Animate wheel scrolling in Carbon Config").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollCarbon"))
+        .addClientMixins("carbon.MixinAbstractScrollList", "carbon.MixinCarbonDynamicList")),
+    SCROLL_CODE_CHICKEN_CORE(new MixinBuilder("Animate wheel scrolling in CodeChickenCore panes").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CODE_CHICKEN_CORE)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollCodeChickenCore"))
+        .addClientMixins("codechickencore.MixinGuiScrollPane")),
     CATALOGUE_DH(new MixinBuilder("Open Distant Horizons settings from Catalogue").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CATALOGUE)
         .addRequiredMod(TargetMod.DISTANT_HORIZONS)
@@ -630,6 +664,63 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.DISTANT_HORIZONS)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonDistantHorizons"))
         .addClientMixins("distanthorizons.MixinDistantHorizonsSettings")),
+    CARBON_FILE_ICONS(new MixinBuilder("Reset Carbon file icon tint").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonFileIcons"))
+        .addClientMixins("carbon.MixinConfigFileIcon")),
+    CATALOGUE_ICONS(new MixinBuilder("Load Catalogue list images off the render thread").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CATALOGUE)
+        .setApplyIf(() -> PatchSwitches.enabled("catalogueIcons"))
+        .addClientMixins("catalogue.CatalogueCacheAccessor", "catalogue.MixinCatalogueEntry")),
+    SCROLL_CATALOGUE(new MixinBuilder("Animate wheel scrolling in Catalogue").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CATALOGUE)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollCatalogue"))
+        .addClientMixins("catalogue.MixinCatalogueListExtended")),
+    ANGELICA_SLIDERS(new MixinBuilder("Keep video sliders active and allow precise adjustments").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.ANGELICA)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("angelicaSliderDrag") || PatchSwitches.enabled("angelicaSliderPrecision"))
+        .addClientMixins("angelica.MixinSliderControlElement")),
+    ANGELICA_SCROLLBAR(new MixinBuilder("Track video settings scrollbars per frame").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.ANGELICA)
+        .setApplyIf(() -> PatchSwitches.enabled("angelicaScrollbar"))
+        .addClientMixins("angelica.MixinVideoScrollbar")),
+    SCROLL_ANGELICA(
+        new MixinBuilder("Animate wheel scrolling in Angelica shader and lighting lists").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.ANGELICA)
+            .setApplyIf(() -> PatchSwitches.enabled("angelicaWheel") || PatchSwitches.enabled("scrollIris"))
+            .addClientMixins("angelica.MixinIrisGuiSlotScroll")),
+    SCROLL_SERVER_UTILITIES(new MixinBuilder("Animate wheel scrolling in ServerUtilities").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.SERVER_UTILITIES)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollServerUtilities"))
+        .addClientMixins("serverutilities.MixinScrollBar")),
+    SCROLL_STRUCTURE_MEMORY(new MixinBuilder("Animate wheel scrolling in Structure Memory").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.STRUCTURE_MEMORY)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollStructureMemory"))
+        .addClientMixins("structurememory.MixinMemoryScreen")),
+    SCROLL_ANTIQUE_ATLAS(new MixinBuilder("Animate wheel scrolling in Antique Atlas marker lists").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.ANTIQUE_ATLAS)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollAtlas"))
+        .addClientMixins("antiqueatlas.MixinAtlasScrollbar")),
+    SCROLL_WAILA(new MixinBuilder("Animate wheel scrolling in Waila tables").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.WAILA)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollWaila"))
+        .addClientMixins("waila.MixinViewportScrollable")),
+    SCROLL_BATTLEGEAR(new MixinBuilder("Animate wheel scrolling in Battlegear lists").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.BATTLEGEAR)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollBattlegear"))
+        .addClientMixins("battlegear.MixinBattleList", "battlegear.MixinBattleListScreen")),
+    SCROLL_PROJECT_ZULU(new MixinBuilder("Animate wheel scrolling in Project Zulu spawner lists").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PROJECT_ZULU)
+        .addRequiredMod(TargetMod.SCROLLING_EXTRAS)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollProjectZulu"))
+        .addClientMixins("projectzulu.MixinSpawnerList", "projectzulu.MixinSpawnerListScreen")),
     CARBON_WHEEL(new MixinBuilder("Use lwjgl3ify wheel units on Carbon screens").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .addRequiredMod(TargetMod.LWJGL3IFY)

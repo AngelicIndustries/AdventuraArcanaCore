@@ -379,6 +379,55 @@ reloads the sheet. Resource pack reloads also pick up changes to the source PNG.
 * `texture` defaults to `minecraft:textures/blocks/planks_spruce.png`. Use a full resource path including the extension.
 * `hoverColor` defaults to `#F5AB42`. `hoverOpacity` defaults to 30 percent and accepts 0 through 100.
 
+## Video settings and menu input
+
+* `angelicaWheel` delivers wheel notches consumed by the input tick to Angelica's video
+  settings and Iris lists on their next draw. Events already processed during drawing
+  stay on Angelica's own path. This works independently of Scrolling Extras.
+* `angelicaScrollbar` tracks the video settings scrollbar every frame. The point
+  grabbed on the thumb stays under the pointer.
+* `angelicaSliderDrag` keeps the video slider visible and active outside its track
+  until the left button is released.
+* `angelicaSliderPrecision` uses physical pixels for slider input. Hold Shift before
+  clicking or during a drag to move one option step per two physical pixels.
+  Fine adjustment lasts until mouse-up. Max Framerate moves in steps of 1 FPS.
+* `resourcePackHeader` clips both resource pack list headings to their list bounds
+  when Clear My Background removes the opaque strip behind the toolbar.
+
+## Scrolling Extras
+
+When Scrolling Extras is installed and enabled, these client patches use its wheel
+duration, easing and step multiplier. Each switch is under Patches and takes effect
+after a restart. The target mod and Scrolling Extras are both optional. Without the
+public API, each list keeps its original wheel handling.
+
+| Switch | Lists |
+| --- | --- |
+| `scrollCarbon` | Carbon's fixed and variable height lists. Child widgets handle wheel input first. |
+| `scrollCatalogue` | Catalogue mod list and description pane. |
+| `scrollIris` | Angelica shader packs, shader options, atlas packs and dynamic lights. |
+| `scrollCodeChickenCore` | NEI option panes. Slots with row snapping keep it. |
+| `scrollServerUtilities` | ServerUtilities panel scrollbars. |
+| `scrollStructureMemory` | Filtered structure records. |
+| `scrollAtlas` | Antique Atlas scrollbars, including the horizontal marker picker. |
+| `scrollBattlegear` | Battlegear config text lists. |
+| `scrollProjectZulu` | Project Zulu spawner lists. |
+| `scrollWaila` | Waila tables, including enchantments. |
+| `scrollShaderTuning` | AAC's own `/shadertune` slider list. |
+
+Scrolling Extras handles Hodgepodge lists, Angelica's Reese options and NEI
+`ScrollContainer` itself. Leave ModularUI 2 and LLibrary on their own animations.
+Catalogue, Carbon and the shader tuning screen follow the physical pointer each frame
+while their scrollbar is held. Grabbing a thumb stops wheel motion immediately.
+
+## Catalogue Vintage
+
+`catalogueIcons` loads list images as their rows become visible. A spinner occupies
+the icon slot while a worker decodes and scales the image. The client owns the
+resource manager, texture uploads and Catalogue's cache. Only rows without an image
+look up a fallback item in the creative tabs and item registry. The first registry
+lookup indexes the first item for each mod so later rows skip the scan.
+
 ## Carbon Config
 
 `carbonConfig` lets Carbon handle Forge settings on the client. Angelica loads Forge configuration
@@ -394,7 +443,10 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 * `carbonDistantHorizons` opens that screen in Carbon. The quick settings and advanced categories
   share the same entries. Saving runs Distant Horizons' UI callbacks and writes its own TOML file.
   With `carbonOriginalSettings` enabled, the anvil opens the original Distant Horizons screen.
-* `carbonColorPicker` adds the AngelLib picker beside Forge fields registered with AngelLib ColorEntry. Carbon still owns editing, undo and saving.
+* `carbonFileIcons` clears the previous tint before Carbon draws a file icon at the top of a scrolled list.
+* `carbonColorPicker` adds the AngelLib picker beside Forge fields registered with AngelLib ColorEntry.
+  Clicking a swatch opens the picker directly. Accepting a changed colour enables that row for editing.
+  Carbon still owns undo and saving.
 * `carbonFiles` selects one populated instance per file and owner, corrects known temporary
   readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.
 * `carbonOriginalSettings` keeps Forge's original settings screen available from the
@@ -405,7 +457,8 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 * `carbonBackupReturn` closes the backup selector on Back or Escape. Carbon normally
   pushes the file list on top, keeping both screens active and obscuring the panorama.
 * `carbonWheel` counts wheel steps as reported by lwjgl3ify. Carbon otherwise divides
-  each step by 120 and drops the fraction. LWJGL 2 keeps its original conversion.
+  each step by 120 and drops the fraction. On screen initialization the patch also
+  clears wheel movement left over from the previous menu. LWJGL 2 keeps its original conversion.
 * `carbonListHover` uses Carbon's hovered row to collect tooltips. A wheel event uses
   the current pointer position to find its target. Both avoid asking every row to scan
   the preceding rows to figure out whether it is under the cursor.
@@ -437,6 +490,10 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   has no corresponding default, its reset button restores its starting value.
 * `carbonBattlegear` updates the renderer switches and HUD offsets on save and restore,
   so the native editor cannot write stale values back on close.
+* `carbonConfigKeys` makes the Waila and Better Foliage config keys open the same
+  settings as Catalogue when Carbon owns the mod's factory. The original handlers
+  still check the key and screen context. Disabling the override or blacklisting
+  the mod keeps its original menu. Carbon's anvil still opens the native editor.
 * `carbonWaila` updates the HUD and shows server-controlled modules as read-only with
   their effective values. File resets skip those modules.
 * `carbonOlderPing` keeps Older Ping Display 1.1.0 on the same configuration object and

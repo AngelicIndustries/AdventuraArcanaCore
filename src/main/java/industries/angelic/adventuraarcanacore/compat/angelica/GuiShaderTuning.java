@@ -12,12 +12,17 @@ import net.coderbot.iris.shaderpack.ShaderPack;
 import net.coderbot.iris.shaderpack.option.MergedStringOption;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.resources.I18n;
 
 import org.lwjgl.input.Mouse;
+import org.lwjgl.opengl.GL11;
 
 import cpw.mods.fml.client.config.GuiSlider;
 import industries.angelic.adventuraarcanacore.AdventuraArcanaCore;
+import industries.angelic.adventuraarcanacore.compat.ScrollAxis;
+import industries.angelic.adventuraarcanacore.compat.ThumbDrag;
+import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 
 /**
  * Sliders for the numeric shader options a dimension sets for the current shader pack (/shadertune), to tune them by
@@ -43,8 +48,9 @@ public class GuiShaderTuning extends GuiScreen implements GuiSlider.ISlider {
     private final List<Integer> defaults = new ArrayList<>();
     private final List<GuiSlider> sliders = new ArrayList<>();
     private final List<GuiButton> resets = new ArrayList<>();
-    private int rows, scroll;
-    private boolean dragging;
+    private final ScrollAxis wheelScroll = new ScrollAxis();
+    private int rows, scroll, scale;
+    private final ThumbDrag thumb = new ThumbDrag();
     private String status = "";
 
     public GuiShaderTuning(File file, String dimensionName, String packName, ShaderPack pack) throws IOException {
@@ -88,6 +94,9 @@ public class GuiShaderTuning extends GuiScreen implements GuiSlider.ISlider {
 
     @Override
     public void initGui() {
+        wheelScroll.stop();
+        thumb.stop();
+        scale = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight).getScaleFactor();
         buttonList.clear();
         sliders.clear();
         resets.clear();
@@ -132,12 +141,15 @@ public class GuiShaderTuning extends GuiScreen implements GuiSlider.ISlider {
             .add(new GuiButton(DONE, LEFT + 2 * (third + 4), y, WIDTH - 2 * (third + 4), 20, I18n.format("gui.done")));
     }
 
-    /** Shows the rows from the given one on, as many as fit. */
-    private void scrollTo(int first) {
-        scroll = Math.max(0, Math.min(names.size() - rows, first));
+    private int maxScroll() {
+        return (names.size() - rows) * ROW;
+    }
+
+    private void scrollTo(int pixels) {
+        scroll = Math.max(0, Math.min(maxScroll(), pixels));
         for (int i = 0; i < names.size(); i++) {
-            boolean shown = i >= scroll && i < scroll + rows;
-            int y = TOP + (i - scroll) * ROW;
+            int y = TOP + i * ROW - scroll;
+            boolean shown = y + 20 > TOP && y < TOP + trackHeight();
             sliders.get(i).yPosition = y;
             sliders.get(i).visible = shown;
             resets.get(i).yPosition = y;
@@ -162,45 +174,47 @@ public class GuiShaderTuning extends GuiScreen implements GuiSlider.ISlider {
     }
 
     private int thumbY() {
-        return TOP + (trackHeight() - thumbHeight()) * scroll / (names.size() - rows);
-    }
-
-    /** Scrolls so the bar's thumb centres on the mouse. */
-    private void dragTo(int mouseY) {
-        double along = (mouseY - TOP - thumbHeight() / 2.0) / (trackHeight() - thumbHeight());
-        scrollTo((int) Math.round(along * (names.size() - rows)));
+        return TOP + Math.round((trackHeight() - thumbHeight()) * (float) scroll / maxScroll());
     }
 
     @Override
     public void handleMouseInput() {
         super.handleMouseInput();
         int wheel = Mouse.getEventDWheel();
-        if (wheel != 0 && scrolls()) scrollTo(scroll + (wheel > 0 ? -1 : 1));
+        if (wheel == 0 || !scrolls() || thumb.active()) return;
+        int step = wheel > 0 ? -ROW : ROW;
+        if (!PatchSwitches.enabled("scrollShaderTuning") || !wheelScroll.wheel(scroll, step, maxScroll())) {
+            scrollTo(scroll + step);
+        }
     }
 
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int button) {
+        if (mouseY < TOP) return;
+        if (mouseY >= TOP + trackHeight()) {
+            // A partially visible slider may extend into the footer.
+            for (int i = 0; i < sliders.size(); i++) {
+                sliders.get(i).visible = resets.get(i).visible = false;
+            }
+            super.mouseClicked(mouseX, mouseY, button);
+            scrollTo(scroll);
+            return;
+        }
+        wheelScroll.stop();
         super.mouseClicked(mouseX, mouseY, button);
         if (button == 0 && scrolls()
             && mouseX >= barX() - 2
             && mouseX < barX() + BAR + 2
             && mouseY >= TOP
             && mouseY < TOP + trackHeight()) {
-            dragging = true;
-            dragTo(mouseY);
+            thumb.begin(TOP, trackHeight(), thumbHeight(), scroll, maxScroll());
         }
-    }
-
-    @Override
-    protected void mouseClickMove(int mouseX, int mouseY, int button, long held) {
-        super.mouseClickMove(mouseX, mouseY, button, held);
-        if (dragging) dragTo(mouseY);
     }
 
     @Override
     protected void mouseMovedOrUp(int mouseX, int mouseY, int which) {
         super.mouseMovedOrUp(mouseX, mouseY, which);
-        if (which != -1) dragging = false;
+        if (which == 0 && thumb.active()) scrollTo(Math.round(thumb.position(true)));
     }
 
     @Override
@@ -252,6 +266,8 @@ public class GuiShaderTuning extends GuiScreen implements GuiSlider.ISlider {
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        if (thumb.active()) scrollTo(Math.round(thumb.position(false)));
+        else if (wheelScroll.isMoving()) scrollTo(Math.round(wheelScroll.position(scroll, maxScroll())));
         // No darkening: the world stays in view behind a panel for the controls
         int bottom = 52 + rows * ROW + (status.isEmpty() ? 0 : 12);
         drawRect(LEFT - 4, 4, LEFT + WIDTH + (scrolls() ? BAR + 8 : 4), bottom, 0x90000000);
@@ -263,7 +279,24 @@ public class GuiShaderTuning extends GuiScreen implements GuiSlider.ISlider {
         if (names.isEmpty())
             drawString(fontRendererObj, I18n.format("adventuraarcanacore.shadertune.none"), LEFT, 30, 0xAAAAAA);
         if (!status.isEmpty()) drawString(fontRendererObj, status, LEFT, bottom - 10, 0xAAAAAA);
-        super.drawScreen(mouseX, mouseY, partialTicks);
+        if (scroll % ROW == 0) {
+            super.drawScreen(mouseX, mouseY, partialTicks);
+            return;
+        }
+        GL11.glPushAttrib(GL11.GL_SCISSOR_BIT);
+        try {
+            GL11.glEnable(GL11.GL_SCISSOR_TEST);
+            GL11.glScissor(0, mc.displayHeight - (TOP + trackHeight()) * scale, mc.displayWidth, trackHeight() * scale);
+            int pointerY = mouseY >= TOP && mouseY < TOP + trackHeight() ? mouseY : -ROW;
+            for (GuiSlider slider : sliders) slider.drawButton(mc, mouseX, pointerY);
+            for (GuiButton reset : resets) reset.drawButton(mc, mouseX, pointerY);
+        } finally {
+            GL11.glPopAttrib();
+        }
+        for (Object item : buttonList) {
+            GuiButton button = (GuiButton) item;
+            if (button.id < FIRST_SLIDER) button.drawButton(mc, mouseX, mouseY);
+        }
     }
 
     @Override

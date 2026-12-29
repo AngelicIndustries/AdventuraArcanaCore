@@ -2,6 +2,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     compileOnly("maven.modrinth:1jDdpgcc:jHDiwI2a") { transitive = false } // Carbon Config 2.0.3
     compileOnly("com.github.GTNewHorizons:GTNHLib:0.12.20:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:waila:1.20.4:dev") { transitive = false }
     compileOnly("com.gtnewhorizons.retrofuturabootstrap:RetroFuturaBootstrap:1.1.2") { transitive = false }
     testImplementation("com.gtnewhorizons.retrofuturabootstrap:RetroFuturaBootstrap:1.1.2") { transitive = false }
     compileOnly("mist475:DynamicSurroundings:1.0.10.0:dev") { transitive = false }
@@ -21,6 +22,7 @@ dependencies {
     // Et Futurum's bee nests in Biomic's worlds (compat/biomic/BeeNests) and its AssetDirector (compat/etfuturum).
     compileOnly("ganymedes01.etfuturum:Et-Futurum-Requiem:2.7.10-GTNH:dev")
     // Read Golem Tweaks' snowball healing amount for Et Futurum snow golems.
+    compileOnly(deobfCurse("catalogue-vintage-1465746:8384975"))
     compileOnly(deobfCurse("golem-tweaks-746411:5623375"))
     // Optional cave decorators for Biomic worlds.
     compileOnly(deobfCurse("gaiatweaks-1415536:9969358"))

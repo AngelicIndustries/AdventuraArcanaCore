@@ -47,12 +47,17 @@ public final class CarbonColors {
         return hex.matches("[a-fA-F0-9]{8}") ? (int) Long.parseLong(hex, 16) : 0xFF000000;
     }
 
-    public static void edit(CarbonEditBox field) {
-        if (!field.isActive()) return;
-        IntConsumer apply = value -> field.getState()
-            .setValue(String.format(Locale.ROOT, "%08X", value));
+    public static void edit(CarbonEditBox field, Runnable beginEdit) {
+        int original = color(field);
+        IntConsumer apply = value -> {
+            if (value == original) return;
+            // Carbon stores edits in a temporary node. Leave the row untouched on Cancel.
+            if (!field.isActive()) beginEdit.run();
+            field.getState()
+                .setValue(String.format(Locale.ROOT, "%08X", value));
+        };
         try {
-            open.invoke(null, Minecraft.getMinecraft().currentScreen, color(field), true, apply);
+            open.invoke(null, Minecraft.getMinecraft().currentScreen, original, true, apply);
         } catch (ReflectiveOperationException | LinkageError error) {
             LogManager.getLogger("AdventuraArcanaCore")
                 .warn("Could not open the AngelLib colour picker", error);
