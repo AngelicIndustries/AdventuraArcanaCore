@@ -626,6 +626,7 @@ adventuraarcanacore.config.carbonWheel=Fix Carbon wheel scrolling
 adventuraarcanacore.config.carbonListHover=Speed up long Carbon lists
 adventuraarcanacore.config.carbonHideLogo=Hide Carbon mod page button
 adventuraarcanacore.config.carbonBackground=Use Clear My Background in Carbon
+adventuraarcanacore.config.carbonDashboardWidgets=Hide UZ stats and the sleep bar in Carbon
 adventuraarcanacore.config.carbonTooltips=Simplify Carbon tooltips
 adventuraarcanacore.config.carbonColorPicker=Show AngelLib colour pickers in Carbon
 adventuraarcanacore.config.carbonWrapLabels=Wrap long Carbon labels

@@ -465,6 +465,9 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 * `carbonHideLogo` removes the top left Carbon mod page button and its click target.
 * `carbonBackground` keeps Clear My Background visible under the settings list and toolbar
   when both mods are loaded. Carbon still draws its list shadows and controls.
+* `carbonDashboardWidgets` hides Dashboard's `uraltezauber:magic_stats` and
+  `bettersleeping:sleep_bar` on Carbon screens. Closing settings restores their usual
+  visibility without changing the HUD layout. The sleep bar uses `betterSleepingDashboard`.
 * `carbonWrapLabels` wraps long setting and folder labels across two lines, with an
   ellipsis for longer names. Search and tooltips still use the complete label.
 * `carbonTooltips` puts a space before a different raw key, hides case-only repeats and

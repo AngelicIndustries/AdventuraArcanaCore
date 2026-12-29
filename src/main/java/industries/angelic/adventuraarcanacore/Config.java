@@ -441,6 +441,9 @@ public final class Config {
         patch("carbonListHover", "Check only the hovered Carbon row for tooltips and wheel input. Client only.");
         patch("carbonHideLogo", "Remove the top left Carbon mod page button. Client only.");
         patch("carbonBackground", "Use Clear My Background behind Carbon settings. Client only.");
+        patch(
+            "carbonDashboardWidgets",
+            "Hide Uralte Zauber stats and the Better Sleeping bar while a Carbon Config screen is open. Requires Dashboard. Client only.");
         patch("carbonTooltips", "Separate setting names from keys and hide redundant keys. Client only.");
         patch("carbonColorPicker", "Show AngelLib colour pickers beside supported Carbon text fields. Client only.");
         patch("carbonWrapLabels", "Wrap long setting names onto two lines in Carbon. Client only.");

@@ -740,6 +740,12 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CLEAR_MY_BACKGROUND)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonBackground"))
         .addClientMixins("carbon.MixinCarbonBackground")),
+    CARBON_DASHBOARD_WIDGETS(
+        new MixinBuilder("Hide UZ stats and the sleep bar behind Carbon settings").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.CARBON_CONFIG)
+            .addRequiredMod(TargetMod.DASHBOARD)
+            .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonDashboardWidgets"))
+            .addClientMixins("carbon.MixinDashboardWidgets")),
     CARBON_COLOR_PICKER(new MixinBuilder("Keep AngelLib colour pickers in Carbon").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonColorPicker"))
