@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import carbonconfiglib.gui.api.node.INode;
 import carbonconfiglib.gui.impl.forge.ForgeLeaf;
 import industries.angelic.adventuraarcanacore.compat.config.CarbonColors;
+import industries.angelic.adventuraarcanacore.compat.config.LLibrarySettings;
 
 @Mixin(value = ForgeLeaf.class, remap = false)
 public abstract class MixinForgeColor {
@@ -21,7 +22,7 @@ public abstract class MixinForgeColor {
     @Inject(method = "asNode", at = @At("RETURN"))
     private void aac$recordColor(CallbackInfoReturnable<INode> cir) {
         Class<?> entry = property.getConfigEntryClass();
-        if (entry != null && entry.getName()
+        if (LLibrarySettings.isAccent(property) || entry != null && entry.getName()
             .equals("industries.angelic.angellib.gui.ColorEntry")) CarbonColors.register(cir.getReturnValue());
     }
 }

@@ -188,6 +188,11 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.PLANTMEGAPACK)
         .setApplyIf(() -> PatchSwitches.enabled("pmpOptionNames"))
         .addCommonMixins("plantmegapack.MixinPmpOptionNames")),
+    CARBON_LLIBRARY(new MixinBuilder("Edit LLibrary preferences in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.LLIBRARY)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonLLibrary"))
+        .addClientMixins("llibrary.MixinLLibrarySettings")),
     CARBON_PLANT_MEGA_PACK(new MixinBuilder("Edit Plant Mega Pack options in Carbon").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.PLANTMEGAPACK)
         .addRequiredMod(TargetMod.CARBON_CONFIG)

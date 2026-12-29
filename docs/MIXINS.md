@@ -443,6 +443,12 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 * `scrollPlantMegaPack` adds wheel input to Plant Mega Pack's string lists, with easing
   when Scrolling Extras is enabled. `pmpListBackground` clips the rows and uses Clear
   My Background's list texture. Both also apply in the original menu without Carbon.
+* `carbonArchaicFix` shares ArchaicFix 0.8.2's early Forge configuration with Carbon.
+  With `carbonReload`, its native listener updates fields after saves and restores.
+  Restart requirements and limits come from the original configuration.
+* `carbonLLibrary` exposes LLibrary 1.5.2's six preferences in Carbon. LLibrary still
+  owns `llibrary/config.dat`. Native saves and backup restores refresh the same
+  properties. The accent uses the AngelLib picker when `carbonColorPicker` is on.
 * `carbonPlantMegaPack` edits the 37 options in Plant Mega Pack 4.33's `settings.cfg`.
   Content changes need a restart. The anvil opens the original menu. With `carbonTools`,
   Customize Plants and Decorators open the native editors for their separate files.

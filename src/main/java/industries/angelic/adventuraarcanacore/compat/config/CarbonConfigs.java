@@ -29,11 +29,10 @@ public final class CarbonConfigs {
     public static void register(Map<ModContainer, List<Configuration>> registered, boolean fixFiles) {
         Map<String, ModContainer> mods = Loader.instance()
             .getIndexedModList();
-        ModContainer plants = mods.get("plantmegapack");
-        if (plants != null && PmpSettings.current() != null) {
-            registered.computeIfAbsent(plants, ignored -> new ArrayList<>())
-                .add(PmpSettings.current());
-        }
+        include(registered, mods.get("plantmegapack"), PmpSettings.current());
+        include(registered, mods.get("llibrary"), LLibrarySettings.current());
+        ModContainer archaic = mods.get("archaicfix");
+        if (archaic != null && PatchSwitches.enabled("carbonArchaicFix")) includeArchaicFix(registered, archaic);
         if (mods.containsKey("gtnhlib")) includeEarlyConfigs(registered, mods);
         if (PatchSwitches.enabled("carbonReload") && PatchSwitches.enabled("carbonWaila")) {
             ModContainer waila = mods.get("Waila");
@@ -68,6 +67,31 @@ public final class CarbonConfigs {
         }
         registered.clear();
         files.forEach((mod, entries) -> registered.put(mod, new ArrayList<>(entries.values())));
+    }
+
+    private static void include(Map<ModContainer, List<Configuration>> registered, ModContainer mod,
+        Configuration config) {
+        if (mod == null || config == null) return;
+        List<Configuration> files = registered.computeIfAbsent(mod, ignored -> new ArrayList<>());
+        if (!files.contains(config)) files.add(config);
+    }
+
+    // ArchaicFix constructs this configuration in its core plugin, before Carbon hooks Forge.
+    private static void includeArchaicFix(Map<ModContainer, List<Configuration>> registered, ModContainer mod) {
+        try {
+            Class<?> manager = Class.forName("org.embeddedt.archaicfix.config.ConfigurationManager");
+            Field field = manager.getDeclaredField("configs");
+            field.setAccessible(true);
+            Map<?, ?> configs = (Map<?, ?>) field.get(null);
+            Configuration config = (Configuration) configs.get(mod.getModId());
+            if (config == null || config.getConfigFile() == null) return;
+            // 0.8.2 provides a change listener but only its native editor normally refreshes the fields.
+            if (PatchSwitches.enabled("carbonReload")) manager.getMethod("registerBus")
+                .invoke(null);
+            include(registered, mod, config);
+        } catch (ReflectiveOperationException | LinkageError | RuntimeException failure) {
+            AdventuraArcanaCore.LOG.warn("Cannot expose ArchaicFix settings in Carbon", failure);
+        }
     }
 
     static void includeForge(Map<File, Configuration> configs, Configuration config) {

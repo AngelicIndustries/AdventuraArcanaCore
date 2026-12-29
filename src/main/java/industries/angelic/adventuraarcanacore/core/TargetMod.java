@@ -81,6 +81,7 @@ public enum TargetMod implements ITargetMod {
         .setTargetClass("DelirusCrux.Netherlicious.Netherlicious")),
     OPENBLOCKS(new TargetModBuilder().setModId("OpenBlocks")
         .setTargetClass("openblocks.OpenBlocks")),
+    LLIBRARY(new TargetModBuilder().setModId("llibrary")),
     PLANTMEGAPACK(new TargetModBuilder().setModId("plantmegapack")),
     REALISTIC_TORCHES(new TargetModBuilder().setModId("RealisticTorches")
         .setTargetClass("com.chaosthedude.realistictorches.handler.TorchHandler")),

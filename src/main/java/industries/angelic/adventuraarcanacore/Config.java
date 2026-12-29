@@ -404,6 +404,8 @@ public final class Config {
         patch(
             "carbonConfigKeys",
             "Open Carbon from the Waila and Better Foliage config keys when it replaces their menus. Client only.");
+        patch("carbonArchaicFix", "Edit ArchaicFix settings in Carbon. Client only.");
+        patch("carbonLLibrary", "Edit LLibrary preferences in Carbon. Client only.");
         patch("carbonWaila", "Respect server locks and update the Waila HUD from Carbon. Client only.");
         patch("carbonValidation", "Keep Forge input limits, choices and sliders in Carbon. Client only.");
         patch("carbonArrayIndex", "Save edits to the correct Forge list row in Carbon. Client only.");
