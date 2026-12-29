@@ -10,10 +10,15 @@ public enum Mixins implements IMixins {
     CONTROL_CATEGORIES(new MixinBuilder("Group related key bindings in Controls").setPhase(Phase.EARLY)
         .setApplyIf(() -> PatchSwitches.enabled("controlCategories"))
         .addClientMixins("minecraft.MixinControlCategories")),
-    CONTROL_LABELS(new MixinBuilder("Shorten Waila labels under their category").setPhase(Phase.LATE)
+    CONTROL_LABELS(new MixinBuilder("Clarify control labels").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CONTROLLING)
         .setApplyIf(() -> PatchSwitches.enabled("controlCategories"))
-        .addClientMixins("controlling.MixinKeyLabel")),
+        .addClientMixins("controlling.MixinKeyLabel", "controlling.MixinActionLabel")),
+    NEI_KEY_MODIFIERS(new MixinBuilder("Show NEI modifiers on shortcut buttons").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CONTROLLING)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiKeyModifiers"))
+        .addClientMixins("controlling.MixinNeiKeyButton", "controlling.MixinNeiKeySearch")),
     CONTROL_CONFLICTS(new MixinBuilder("Check shortcut context in Controlling").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CONTROLLING)
         .setApplyIf(() -> PatchSwitches.enabled("controlConflicts"))

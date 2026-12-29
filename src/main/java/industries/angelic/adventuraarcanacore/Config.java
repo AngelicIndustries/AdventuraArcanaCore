@@ -282,7 +282,10 @@ public final class Config {
             "Forge no longer turns its splash screen off in config/splash.properties when the game crashes while loading. The crash is still reported, and the splash can still be turned off by hand. Client only.");
         patch(
             "controlCategories",
-            "Group Waila and miscellaneous controls, shorten Waila labels and hide Bogo Sorter's terminal search in Controlling when AE2 is absent. Client only.");
+            "Group Waila and miscellaneous controls, clarify Waila, Battlegear and Shoulder Surfing labels and hide Bogo Sorter's terminal search in Controlling when AE2 is absent. Client only.");
+        patch(
+            "neiKeyModifiers",
+            "Show NEI's required Shift and Ctrl modifiers on the key buttons and in key searches in Controlling. Client only.");
         patch(
             "controlConflicts",
             "Skip conflict warnings for compatible shortcuts that use separate screens or built-in modifiers. Keep warnings for custom bindings. Client only.");

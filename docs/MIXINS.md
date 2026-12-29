@@ -71,9 +71,15 @@ loaded twice or bypass its side/mod guards. All three configs share the generate
 ## Controls
 
 * `controlCategories` groups Waila's enchanting shortcut with Waila and NoHotbarNeeded
-  with Miscellaneous. Controlling omits the repeated Waila prefix. Without AE2,
-  Bogo Sorter's terminal search uses Controlling's hidden category. Binding IDs
-  and saved assignments stay intact.
+  with Miscellaneous. Controlling omits the repeated Waila prefix and shows
+  Battlegear's Special as Shield Bash / Cycle Arrows in the list and on the
+  visual keyboard. Only Shoulder Surfing's separate action becomes Toggle
+  Shoulder View. Without AE2, Bogo Sorter's terminal search uses Controlling's
+  hidden category. Binding IDs and saved assignments stay intact.
+* `neiKeyModifiers` moves the required modifier from nine NEI action labels to
+  their key buttons. Controlling's key search matches the same text. NEI reads
+  the base code and checks its own modifiers, so the patch leaves saved combos
+  and key dispatch alone. The visual keyboard keeps NEI's original hints.
 * `controlConflicts` filters Controlling's row markers and Show Conflicts list
   with the same rules. Only reviewed default pairs qualify. Other pairs and
   reassigned keys retain Controlling's verdict. The Item Zoom exception depends
