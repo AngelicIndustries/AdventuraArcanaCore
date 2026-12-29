@@ -284,6 +284,9 @@ public final class Config {
             "neiItemZoomHint",
             "Highlight the Item Zoom shortcut and hide the hint after the first toggle. Re-enable Display Help Text in NEI to keep it visible. Client only.");
         patch(
+            "neiItemZoomKey",
+            "When Item Zoom and tooltip paging share a key, the zoom shortcut leaves the current page in place in NEI and Chromatic Tooltips. Client only.");
+        patch(
             "neiPotionIds",
             "Keep effect IDs above 255 in the NEI potion editor. Disable on client and server if NEI changes its packet format to skip both the patch and the startup check.");
         patch(

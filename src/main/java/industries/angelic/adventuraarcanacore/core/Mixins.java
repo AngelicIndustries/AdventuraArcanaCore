@@ -11,6 +11,15 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.NEI)
         .setApplyIf(() -> PatchSwitches.enabled("neiItemZoomHint"))
         .addClientMixins("nei.MixinItemZoom")),
+    NEI_TOOLTIP_KEY(new MixinBuilder("Keep Item Zoom from paging NEI tooltips").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiItemZoomKey"))
+        .addClientMixins("nei.MixinTooltipPageKey")),
+    CHROMATIC_TOOLTIP_KEY(new MixinBuilder("Keep Item Zoom from paging Chromatic Tooltips").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .addRequiredMod(TargetMod.CHROMATIC_TOOLTIPS)
+        .setApplyIf(() -> PatchSwitches.enabled("neiItemZoomKey"))
+        .addClientMixins("chromatictooltips.MixinTooltipPageKey")),
     NEI_POTION_IDS(new MixinBuilder("Keep full potion IDs in NEI's potion editor").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NEI)
         .setApplyIf(() -> PatchSwitches.enabled("neiPotionIds"))

@@ -76,6 +76,11 @@ successful toggle turns off Display Help Text and records `inventory.itemzoom.aa
 in NEI's client config. Holding or resizing the preview leaves the hint alone.
 Players can turn Display Help Text back on in NEI's Item Zoom options.
 
+The client patch `neiItemZoomKey` gives the Item Zoom toggle priority when it shares
+a key with NEI or Chromatic Tooltips paging. Both handlers use the current NEI
+binding and its Shift modifier. Chromatic Tooltips still records the key press so
+releasing Shift before the page key does not turn a page.
+
 ## NEI potion editor
 
 Enable `neiPotionIds` on both sides for effect IDs above 255. NEI keeps its original packets for smaller IDs.

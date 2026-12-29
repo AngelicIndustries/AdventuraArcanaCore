@@ -304,6 +304,7 @@ adventuraarcanacore.shadertune.nofile=%s has no shader options for %s (config/ad
 item.adventuraarcanacore.corn_bread_toast.name=Corn Bread Toast
 item.adventuraarcanacore.salted_toast.name=Salted Toast
 item.adventuraarcanacore.abyssal_toast.name=Abyssal Toast
+adventuraarcanacore.config.neiItemZoomKey=Keep the current tooltip page when toggling Item Zoom
 adventuraarcanacore.config.neiItemZoomHint=Highlight the Item Zoom shortcut until first use
 adventuraarcanacore.config.neiPotionIds=Extended potion IDs in NEI
 adventuraarcanacore.config.toasterBread=Toaster bread recipes
