@@ -3,9 +3,11 @@ package industries.angelic.adventuraarcanacore.compat.config;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.IChatComponent;
@@ -31,11 +33,29 @@ public final class ConfigTree extends ForgeRoot {
         super(config, file, new ConfigPath(mod, file));
         ConfigPath root = new ConfigPath(mod, file);
         String prefix = "adventuraarcanacore.settings/" + mod + "/" + relativeFile(config.getConfigFile()) + "/";
+        boolean filter = PatchSwitches.enabled("carbonVisibility");
+        boolean labels = PatchSwitches.enabled("carbonLabels");
         for (String name : config.getCategoryNames()) {
             ConfigCategory category = config.getCategory(name);
-            boolean group = mod.equals("mobrewind") && name.equals("mobs") && PatchSwitches.enabled("carbonMobGroups");
-            folders.add(new Folder(category, root.append(name), prefix + name, mod + ".config." + name, group));
+            if (filter && !visible(category)) continue;
+            Set<String> keys = new LinkedHashSet<>();
+            for (Property property : category.getOrderedValues()) {
+                if (!filter || property.showInGui()) keys.add(property.getName());
+            }
+            if (filter && keys.isEmpty() && !category.isEmpty()) continue;
+            boolean group = labels && mod.equals("mobrewind")
+                && name.equals("mobs")
+                && PatchSwitches.enabled("carbonMobGroups");
+            folders.add(
+                new Folder(category, root.append(name), prefix + name, mod + ".config." + name, group, keys, labels));
         }
+    }
+
+    static boolean visible(ConfigCategory category) {
+        for (ConfigCategory current = category; current != null; current = current.parent) {
+            if (!current.showInGui()) return false;
+        }
+        return true;
     }
 
     private static String relativeFile(File file) {
@@ -71,10 +91,15 @@ public final class ConfigTree extends ForgeRoot {
         private final String key;
         private final String nativeKey;
         private final boolean group;
+        private final Set<String> keys;
+        private final boolean labels;
         private List<IConfigNode> entries;
 
-        Folder(ConfigCategory source, ConfigPath path, String key, String conventional, boolean group) {
+        Folder(ConfigCategory source, ConfigPath path, String key, String conventional, boolean group, Set<String> keys,
+            boolean labels) {
             super(source, path);
+            this.keys = keys;
+            this.labels = labels;
             this.source = source;
             this.original = path;
             this.key = key;
@@ -84,6 +109,7 @@ public final class ConfigTree extends ForgeRoot {
 
         @Override
         public IChatComponent getName() {
+            if (!labels) return super.getName();
             return new ChatComponentText(
                 ConfigLabels.current()
                     .label(key + "/title", nativeKey, source.getName()));
@@ -91,6 +117,7 @@ public final class ConfigTree extends ForgeRoot {
 
         @Override
         public IChatComponent getTooltip() {
+            if (!labels) return super.getTooltip();
             String text = ConfigLabels.current()
                 .text(key + "/description", nativeKey + ".tooltip");
             return text == null ? super.getTooltip() : new ChatComponentText(text);
@@ -101,19 +128,20 @@ public final class ConfigTree extends ForgeRoot {
             if (entries != null) return entries;
             entries = new ArrayList<>();
             if (group) {
-                for (Map.Entry<String, List<String>> entry : MobGroups.byCreature(source.keySet())
+                for (Map.Entry<String, List<String>> entry : MobGroups.byCreature(keys)
                     .entrySet()) {
                     List<IConfigNode> leaves = new ArrayList<>();
                     for (String raw : entry.getValue()) leaves.add(leaf(source.get(raw)));
                     entries.add(new CreatureFolder(entry.getKey(), leaves));
                 }
             } else {
-                for (Property property : source.getOrderedValues()) entries.add(leaf(property));
+                for (String raw : keys) entries.add(leaf(source.get(raw)));
             }
             return entries;
         }
 
-        private Leaf leaf(Property property) {
+        private ForgeLeaf leaf(Property property) {
+            if (!labels) return new ForgeLeaf(property, original.append(property.getName()));
             return new Leaf(
                 property,
                 original.append(property.getName()),

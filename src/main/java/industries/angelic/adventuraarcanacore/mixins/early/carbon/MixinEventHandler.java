@@ -11,9 +11,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.google.common.collect.BiMap;
+
 import carbonconfiglib.impl.internal.EventHandler;
+import cpw.mods.fml.client.IModGuiFactory;
 import cpw.mods.fml.common.ModContainer;
 import industries.angelic.adventuraarcanacore.compat.config.CarbonConfigs;
+import industries.angelic.adventuraarcanacore.compat.config.OriginalSettings;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.core.rfb.CarbonRegistration;
 import speiger.src.collections.objects.maps.interfaces.Object2ObjectMap;
@@ -31,7 +35,9 @@ public abstract class MixinEventHandler {
             value = "FIELD",
             target = "Lcarbonconfiglib/impl/internal/EventHandler;loaded:Z",
             opcode = Opcodes.PUTFIELD))
-    private void aac$prepareConfigs(CallbackInfo ci) {
+    private void aac$prepareConfigs(BiMap<ModContainer, IModGuiFactory> factories, CallbackInfo ci) {
+        if (PatchSwitches.enabled("carbonOriginalSettings") || PatchSwitches.enabled("carbonTools"))
+            OriginalSettings.remember(factories);
         boolean fixFiles = PatchSwitches.enabled("carbonFiles");
         if (fixFiles) CarbonRegistration.finish();
         CarbonConfigs.register(forgeConfigs, fixFiles);

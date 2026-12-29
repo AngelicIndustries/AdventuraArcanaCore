@@ -577,9 +577,53 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonRestarts"))
         .addClientMixins("carbon.MixinForgeRestarts")),
-    CARBON_LABELS(new MixinBuilder("Localize Carbon Forge settings").setPhase(Phase.LATE)
+    CARBON_BACKUP_RETURN(
+        new MixinBuilder("Close the Carbon backup selector when returning to the settings list").setPhase(Phase.LATE)
+            .addRequiredMod(TargetMod.CARBON_CONFIG)
+            .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonBackupReturn"))
+            .addClientMixins("carbon.MixinCarbonBackupReturn")),
+    CARBON_WHEEL(new MixinBuilder("Use lwjgl3ify wheel units on Carbon screens").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
-        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonLabels"))
+        .addRequiredMod(TargetMod.LWJGL3IFY)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonWheel"))
+        .addClientMixins("carbon.MixinCarbonWheel")),
+    CARBON_HOVER(new MixinBuilder("Check only the hovered Carbon row for tooltips and wheel input").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonListHover"))
+        .addClientMixins("carbon.MixinCarbonListTooltips", "carbon.MixinCarbonListWheel")),
+    CARBON_LOGO(new MixinBuilder("Remove the top left Carbon mod page button").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonHideLogo"))
+        .addClientMixins("carbon.MixinCarbonLogo")),
+    CARBON_BACKGROUND(new MixinBuilder("Use Clear My Background behind Carbon settings").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.CLEAR_MY_BACKGROUND)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonBackground"))
+        .addClientMixins("carbon.MixinCarbonBackground")),
+    CARBON_ROWS(new MixinBuilder("Wrap long Carbon setting names").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonWrapLabels"))
+        .addClientMixins("carbon.MixinCarbonRows")),
+    CARBON_TOOLTIP(new MixinBuilder("Separate setting names from keys and hide redundant keys").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonTooltips"))
+        .addClientMixins("carbon.MixinCarbonTooltip")),
+    CARBON_SOUNDS(new MixinBuilder("Edit Dynamic Surroundings sounds in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .addRequiredMod(TargetMod.DYNAMIC_SURROUNDINGS)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonTools"))
+        .addClientMixins("carbon.MixinSoundEditor", "carbon.MixinSoundSearch")),
+    CARBON_ORIGINAL(new MixinBuilder("Keep original Forge screens accessible from Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("carbonConfig")
+                && (PatchSwitches.enabled("carbonOriginalSettings") || PatchSwitches.enabled("carbonTools")))
+        .addClientMixins("carbon.MixinConfigListScreen")),
+    CARBON_LABELS(new MixinBuilder("Organize Carbon Forge settings").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("carbonConfig")
+                && (PatchSwitches.enabled("carbonLabels") || PatchSwitches.enabled("carbonVisibility")))
         .addClientMixins("carbon.MixinForgeConfig")),
     CARBON_CONFIG(new MixinBuilder("Let Carbon see Forge configs loaded after Angelica").setPhase(Phase.EARLY)
         .addRequiredMod(TargetMod.CARBON_CONFIG)

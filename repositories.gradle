@@ -12,6 +12,7 @@ repositories {
             }
         }
         filter {
+            includeModule("mist475", "DynamicSurroundings")
             includeModule("GTNewHorizons", "DistantHorizons")
         }
     }

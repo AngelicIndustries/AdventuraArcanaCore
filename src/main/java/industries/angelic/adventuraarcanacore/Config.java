@@ -396,6 +396,18 @@ public final class Config {
         patch("carbonConfig", "Let Carbon Config find Forge settings and early GTNHLib configs. Client only.");
         patch("carbonReload", "Apply live settings when Carbon saves or restores a Forge config. Client only.");
         patch("carbonRestarts", "Honor category restart requirements in Carbon. Client only.");
+        patch("carbonOriginalSettings", "Show a Forge config button alongside Carbon. Client only.");
+        patch(
+            "carbonBackupReturn",
+            "Close the Carbon backup selector when returning to the settings list. Client only.");
+        patch("carbonWheel", "Use lwjgl3ify wheel units on Carbon screens. Client only.");
+        patch("carbonListHover", "Check only the hovered Carbon row for tooltips and wheel input. Client only.");
+        patch("carbonHideLogo", "Remove the top left Carbon mod page button. Client only.");
+        patch("carbonBackground", "Use Clear My Background behind Carbon settings. Client only.");
+        patch("carbonTooltips", "Separate setting names from keys and hide redundant keys. Client only.");
+        patch("carbonWrapLabels", "Wrap long setting names onto two lines in Carbon. Client only.");
+        patch("carbonTools", "Open mod tools such as HUD, font and sound editors directly from Carbon. Client only.");
+        patch("carbonVisibility", "Hide settings and categories that mods mark as hidden in Forge. Client only.");
         patch("carbonLabels", "Localize Forge settings in Carbon Config. Client only.");
         patch(
             "carbonMobGroups",

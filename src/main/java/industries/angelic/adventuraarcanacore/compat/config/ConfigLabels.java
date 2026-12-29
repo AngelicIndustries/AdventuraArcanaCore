@@ -53,6 +53,29 @@ public final class ConfigLabels {
         return value == null ? readable(raw) : value;
     }
 
+    private static final String PICKUP = "anextratouch:item.pickup.";
+
+    static String pickupMod(String id) {
+        if (!id.startsWith(PICKUP)) return null;
+        int end = id.indexOf('.', PICKUP.length());
+        return end > PICKUP.length() && end < id.length() - 1 ? id.substring(PICKUP.length(), end) : null;
+    }
+
+    static String soundName(String id) {
+        String mod = pickupMod(id);
+        if (mod != null) {
+            String item = id.substring(PICKUP.length() + mod.length() + 1);
+            if (item.startsWith("item.") || item.startsWith("tile.")) item = item.substring(5);
+            if (item.endsWith("Item") && item.length() > 4) item = item.substring(0, item.length() - 4);
+            return readable("pickup." + item);
+        }
+        String path = id.substring(id.indexOf(':') + 1);
+        // AA Soundscape puts the pack, module and biome before an already descriptive event.
+        if (path.startsWith("aamix.")) return readable(path.substring(path.lastIndexOf('.') + 1));
+        if (path.startsWith("mob.")) path = path.substring(4);
+        return readable(path);
+    }
+
     static String readable(String raw) {
         String name = WORDS.matcher(raw)
             .replaceAll(" ")

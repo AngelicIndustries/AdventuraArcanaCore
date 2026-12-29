@@ -13,6 +13,9 @@ import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import industries.angelic.adventuraarcanacore.compat.config.CarbonTools;
 import industries.angelic.adventuraarcanacore.compat.cookingforblockheads.Toasts;
 import industries.angelic.adventuraarcanacore.compat.etfuturum.ModernAssets;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
@@ -62,6 +65,15 @@ public class AdventuraArcanaCore {
         proxy.init(event);
         // Dimensional Doors' 6.x traps shoot arrows through fire when arrows catch fire, fire charges otherwise
         if (PatchSwitches.enabled("arrowsCatchFire")) FMLInterModComms.sendMessage("dimdoors", "arrowsCatchFire", "");
+    }
+
+    @Mod.EventHandler
+    @SideOnly(Side.CLIENT)
+    public void registerConfigTools(FMLInterModComms.IMCEvent event) {
+        if (Loader.isModLoaded("carbonconfig") && PatchSwitches.enabled("carbonConfig")
+            && PatchSwitches.enabled("carbonTools")) {
+            CarbonTools.register(event);
+        }
     }
 
     @Mod.EventHandler

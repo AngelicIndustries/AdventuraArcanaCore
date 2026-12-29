@@ -16,6 +16,26 @@ import org.junit.Test;
 public class ConfigLabelsTest {
 
     @Test
+    public void soundNamesKeepTheEventWithoutSoundscapeFolders() {
+        assertEquals(
+            "Flame thrower fire hit",
+            ConfigLabels.soundName("minecraft:aamix.defaulthl.matmos_hl.atmosphere.flame_thrower_fire_hit"));
+        assertEquals(
+            "Forest morning",
+            ConfigLabels.soundName("minecraft:aamix.rhapsodia.biomes.forest.forest_morning"));
+        assertEquals("Giraffe ambient baby", ConfigLabels.soundName("adventuraarcanacore:giraffe.ambient.baby"));
+        assertEquals(
+            "Pickup sentry boots",
+            ConfigLabels.soundName("anextratouch:item.pickup.aether_legacy.sentry_boots"));
+        assertEquals(
+            "Pickup Meef Stroganoff",
+            ConfigLabels.soundName("anextratouch:item.pickup.TwilightForest.item.MeefStroganoff"));
+        assertEquals("Pickup bamboo", ConfigLabels.soundName("anextratouch:item.pickup.harvestcraft.bambooItem"));
+        assertEquals("harvestcraft", ConfigLabels.pickupMod("anextratouch:item.pickup.harvestcraft.bambooItem"));
+        assertEquals("Wolf growl", ConfigLabels.soundName("minecraft:mob.wolf.growl"));
+    }
+
+    @Test
     public void translationsAreScopedAndKeepTheirPunctuation() {
         Map<String, String> translations = new HashMap<>();
         translations.put("test.config.netherScale", "Nether (100%)");

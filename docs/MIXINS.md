@@ -383,6 +383,34 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 
 * `carbonFiles` selects one populated instance per file and owner, corrects known temporary
   readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.
+* `carbonOriginalSettings` keeps Forge's original settings screen available from the
+  anvil button next to Carbon's import and export buttons. The shortcut appears for a
+  single mod with a usable Forge screen. Closing that screen returns to Carbon.
+* `carbonBackupReturn` closes the backup selector on Back or Escape. Carbon normally
+  pushes the file list on top, keeping both screens active and obscuring the panorama.
+* `carbonWheel` counts wheel steps as reported by lwjgl3ify. Carbon otherwise divides
+  each step by 120 and drops the fraction. LWJGL 2 keeps its original conversion.
+* `carbonListHover` uses Carbon's hovered row to collect tooltips. A wheel event uses
+  the current pointer position to find its target. Both avoid asking every row to scan
+  the preceding rows to figure out whether it is under the cursor.
+* `carbonHideLogo` removes the top left Carbon mod page button and its click target.
+* `carbonBackground` keeps Clear My Background visible under the settings list and toolbar
+  when both mods are loaded. Carbon still draws its list shadows and controls.
+* `carbonWrapLabels` wraps long setting and folder labels across two lines, with an
+  ellipsis for longer names. Search and tooltips still use the complete label.
+* `carbonTooltips` puts a space before a different raw key, hides case-only repeats and
+  moves long keys and resource IDs to the wrapped description.
+* `carbonTools` adds direct shortcuts beside Back. VDI supplies HUD positioning, mob
+  overrides and logo previews. Minemoticon supplies fonts, emoji packs and server cache.
+  Wawel Auth supplies a Carbon page for its local JSON settings. AAC displays Dynamic
+  Surroundings' sound categories with short names for AA Soundscape and An Extra Touch
+  pickups. Pickup labels include the mod ID when names collide. Search matches the full
+  sound ID. On save, the mod writes the edited list, Carbon saves the Forge file and
+  Dynamic Surroundings refreshes its sound registry. These shortcuts work independently
+  of the Forge button.
+* `carbonVisibility` skips properties and category trees hidden by Forge's `showInGui`.
+  This keeps internal data such as Dynamic Surroundings' sound lists out of the generic
+  editor. The mod's own controls still use that data.
 * `carbonReload` routes saves and backup restores through the same FML bus as Forge's
   `GuiConfig`. Carbon still sends one change event, checks for a veto and sends its post
   event. Backup restores match values by category and key, preserving defaults, ranges
@@ -400,11 +428,29 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 * `carbonMobGroups` requires `carbonLabels`. It groups Mob Rewind's Mobs options by creature
   and shortens common spawn labels. Hover for the full name. These folders exist only in the menu.
 
+To add a tool to a mod we maintain, send one Forge IMC string message from its client
+init handler when both `adventuraarcanacore` and `carbonconfig` are loaded. Target
+`adventuraarcanacore`, use `carbonScreen.<translation key>` as the message key and pass
+`MyScreen.class.getName()` as the value. Use `carbonScreenInGame.<translation key>` for
+tools such as Server Cache that should stay visible but disabled outside a world.
+AAC uses the sending mod ID. The screen needs
+a public constructor taking the parent `GuiScreen`. Save edits in the tool and return to
+that parent on Done or Cancel. Keep the label in the mod's own language file. Neither
+Carbon nor AAC needs to be a build dependency of the mod.
+
+For settings stored outside Forge, send `carbonPage.<translation key>` instead. Supply
+the class name of a public `Configuration` subclass with a public no-argument constructor.
+Populate its properties from the current settings, return the source file from
+`getConfigFile()` and override `save()` to write and reload the mod's own format. Keep
+the Forge parser away from non-Forge files. AAC opens a single category directly.
+See Wawel Auth's `GuiFactory.LocalSettings` for an example.
+
 For a local mod with a named Done handler, listen for file-wide
 `ConfigChangedEvent.PostConfigChangedEvent` on the client FML bus. Match the mod ID and a
-null config ID. Reuse the existing Forge configuration so Carbon keeps editing the same
-object. Refresh any caches that the native Done button normally updates. Keep server overrides
-in effect on remote connections.
+null config ID. Share the same apply method between the native Done handler and this
+listener. Keep the registered Forge configuration instance in both paths. Replacing it on
+Done leaves Carbon editing a stale copy. Refresh caches and preserve server overrides
+on remote connections.
 
 Keep all translations for mods we maintain in each mod's own language files, including labels
 used only by AAC's menus. Mob Rewind supplies its compact labels under `mobrewind.config.mobgroup.*`.

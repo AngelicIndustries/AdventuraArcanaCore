@@ -32,6 +32,8 @@ public enum TargetMod implements ITargetMod {
     BIBLIOCRAFT(new TargetModBuilder().setModId("BiblioCraft")
         .setTargetClass("jds.bibliocraft.BiblioCraft")),
     BIOMES_O_PLENTY(new TargetModBuilder().setModId("BiomesOPlenty")),
+    CLEAR_MY_BACKGROUND(new TargetModBuilder().setModId("clearmybackground")
+        .setTargetClass("com.clear.clearmybackground.ClearMyBackground")),
     CARBON_CONFIG(new TargetModBuilder().setModId("carbonconfig")
         .setCoreModClass("carbonconfiglib.impl.internal.CarbonConfigHooks")),
     CHROMATIC_TOOLTIPS_COMPAT(new TargetModBuilder().setModId("chromatictooltipscompat")),
@@ -58,6 +60,7 @@ public enum TargetMod implements ITargetMod {
     HODGEPODGE(new TargetModBuilder().setModId("hodgepodge")
         .setTargetClass("com.mitchej123.hodgepodge.mixins.hooks.ChunkGenScheduler")),
     /** Natura builds whose classes the patches are written against. */
+    LWJGL3IFY(new TargetModBuilder().setModId("lwjgl3ify")),
     NATURA(new TargetModBuilder().setModId("Natura")
         .setTargetClass("mods.natura.Natura")
         .testModVersion("Natura", version -> "2.8.19".equals(version) || "2.8.24".equals(version))),
