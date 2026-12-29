@@ -7,6 +7,10 @@ import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 /** Patch registrations. See docs/MIXINS.md for early, late, sided and conditional examples. */
 public enum Mixins implements IMixins {
 
+    NEI_ITEM_ZOOM_HINT(new MixinBuilder("Highlight the Item Zoom shortcut until the first toggle").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiItemZoomHint"))
+        .addClientMixins("nei.MixinItemZoom")),
     NEI_POTION_IDS(new MixinBuilder("Keep full potion IDs in NEI's potion editor").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NEI)
         .setApplyIf(() -> PatchSwitches.enabled("neiPotionIds"))

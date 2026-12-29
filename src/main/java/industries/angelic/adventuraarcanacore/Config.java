@@ -281,6 +281,9 @@ public final class Config {
             "keepForgeSplash",
             "Forge no longer turns its splash screen off in config/splash.properties when the game crashes while loading. The crash is still reported, and the splash can still be turned off by hand. Client only.");
         patch(
+            "neiItemZoomHint",
+            "Highlight the Item Zoom shortcut and hide the hint after the first toggle. Re-enable Display Help Text in NEI to keep it visible. Client only.");
+        patch(
             "neiPotionIds",
             "Keep effect IDs above 255 in the NEI potion editor. Disable on client and server if NEI changes its packet format to skip both the patch and the startup check.");
         patch(

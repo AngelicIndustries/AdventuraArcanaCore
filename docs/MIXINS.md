@@ -68,6 +68,14 @@ Ordinary runtime settings can use `Config` and its GUI reload event.
 Keep the JSON mixin lists empty when registering through the builder; otherwise a class can be
 loaded twice or bypass its side/mod guards. All three configs share the generated refmap.
 
+## NEI Item Zoom
+
+The client patch `neiItemZoomHint` colors the current binding gold and the surrounding
+text light gray. NEI handles translation, line wrapping and the shadow. The first
+successful toggle turns off Display Help Text and records `inventory.itemzoom.aacToggled`
+in NEI's client config. Holding or resizing the preview leaves the hint alone.
+Players can turn Display Help Text back on in NEI's Item Zoom options.
+
 ## NEI potion editor
 
 Enable `neiPotionIds` on both sides for effect IDs above 255. NEI keeps its original packets for smaller IDs.
