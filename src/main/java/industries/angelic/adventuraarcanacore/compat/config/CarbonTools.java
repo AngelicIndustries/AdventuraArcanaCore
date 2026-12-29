@@ -42,6 +42,14 @@ public final class CarbonTools {
     }
 
     static {
+        if (PatchSwitches.enabled("carbonPlantMegaPack")) {
+            addScreen("plantmegapack", "gui.screen.configPlants", "plantmegapack.gui.PMPGuiConfigPlants", false);
+            addScreen(
+                "plantmegapack",
+                "gui.screen.configDecorators",
+                "plantmegapack.gui.PMPGuiConfigDecoratorSelect",
+                false);
+        }
         addScreen("dashboard", "dashboard.config.open_editor", "com.gtnewhorizons.dashboard.client.GuiHudEditor", true);
         addScreen(
             "Waila",

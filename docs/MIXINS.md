@@ -440,6 +440,11 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 
 * `catalogueDistantHorizons` enables the Config button for Distant Horizons in Catalogue Vintage.
   It opens the same screen as the Distant Horizons button in Options, even without Carbon.
+* `carbonPlantMegaPack` edits the 37 options in Plant Mega Pack 4.33's `settings.cfg`.
+  Content changes need a restart. The anvil opens the original menu. With `carbonTools`,
+  Customize Plants and Decorators open the native editors for their separate files.
+  `pmpOptionNames` also works without Carbon on clients and servers. It lets the loader
+  read the Sky rate and healing salve percentage under both the old and saved names.
 * `carbonDistantHorizons` opens that screen in Carbon. The quick settings and advanced categories
   share the same entries. Saving runs Distant Horizons' UI callbacks and writes its own TOML file.
   With `carbonOriginalSettings` enabled, the anvil opens the original Distant Horizons screen.

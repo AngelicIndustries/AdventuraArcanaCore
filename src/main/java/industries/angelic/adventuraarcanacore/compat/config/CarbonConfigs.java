@@ -29,6 +29,11 @@ public final class CarbonConfigs {
     public static void register(Map<ModContainer, List<Configuration>> registered, boolean fixFiles) {
         Map<String, ModContainer> mods = Loader.instance()
             .getIndexedModList();
+        ModContainer plants = mods.get("plantmegapack");
+        if (plants != null && PmpSettings.current() != null) {
+            registered.computeIfAbsent(plants, ignored -> new ArrayList<>())
+                .add(PmpSettings.current());
+        }
         if (mods.containsKey("gtnhlib")) includeEarlyConfigs(registered, mods);
         if (PatchSwitches.enabled("carbonReload") && PatchSwitches.enabled("carbonWaila")) {
             ModContainer waila = mods.get("Waila");

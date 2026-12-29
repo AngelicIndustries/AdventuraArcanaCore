@@ -377,6 +377,7 @@ public final class Config {
         patch(
             "wildCropsStay",
             "HarvestCraft's and Harvest the Nether's crops stay where they grow wild (grass, sand, netherrack); sowing still needs farmland.");
+        patch("pmpOptionNames", "Read Plant Mega Pack's saved Sky rate and healing salve percentage.");
         patch("pmpHarvestCraftBerries", "Plant Mega Pack's berry bushes give HarvestCraft's berries (with foodLinks).");
         patch(
             "realisticTorchesLighters",
@@ -410,6 +411,9 @@ public final class Config {
         patch("carbonReload", "Apply live settings when Carbon saves or restores a Forge config. Client only.");
         patch("carbonRestarts", "Honor category restart requirements in Carbon. Client only.");
         patch("catalogueDistantHorizons", "Open Distant Horizons settings from Catalogue Vintage. Client only.");
+        patch(
+            "carbonPlantMegaPack",
+            "Edit Plant Mega Pack settings in Carbon and open its plant and decorator editors. Client only.");
         patch("carbonDistantHorizons", "Use Carbon for the Distant Horizons settings screen. Client only.");
         patch("carbonOriginalSettings", "Show a Forge config button alongside Carbon. Client only.");
         patch(

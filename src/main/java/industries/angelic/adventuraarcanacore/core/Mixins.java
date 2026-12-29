@@ -169,6 +169,15 @@ public enum Mixins implements IMixins {
     WILD_CROPS_STAY(new MixinBuilder("Keep HarvestCraft's crops where they grow wild").setPhase(Phase.EARLY)
         .setApplyIf(() -> PatchSwitches.enabled("wildCropsStay"))
         .addCommonMixins("minecraft.MixinBlockBushWildCrops")),
+    PMP_OPTION_NAMES(new MixinBuilder("Read Plant Mega Pack's saved salve and Sky settings").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PLANTMEGAPACK)
+        .setApplyIf(() -> PatchSwitches.enabled("pmpOptionNames"))
+        .addCommonMixins("plantmegapack.MixinPmpOptionNames")),
+    CARBON_PLANT_MEGA_PACK(new MixinBuilder("Edit Plant Mega Pack options in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PLANTMEGAPACK)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonPlantMegaPack"))
+        .addClientMixins("plantmegapack.MixinPmpSettings")),
     PMP_HARVESTCRAFT_BERRIES(
         new MixinBuilder("Give HarvestCraft's berries from Plant Mega Pack's bushes").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.PLANTMEGAPACK)
