@@ -3,6 +3,7 @@ package industries.angelic.adventuraarcanacore.compat.controls;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import net.minecraft.client.Minecraft;
@@ -33,11 +34,18 @@ public enum ShortcutHint {
     FREE_MOVE("key.dashboard.free_move_modifier"),
     SNAP("key.dashboard.snap");
 
+    // Controlling's KeyEntry already implements this getter.
+    public interface Entry {
+
+        KeyBinding getKeybinding();
+    }
+
     public interface Host {
 
         void aac$hoverShortcut(ShortcutHint hint, String title, GuiButton button, int code);
     }
 
+    private static final String TRIPODS = "1-9";
     private static final Map<String, ShortcutHint> BY_ID = new HashMap<>();
     static {
         for (ShortcutHint hint : values()) BY_ID.put(hint.id, hint);
@@ -69,6 +77,56 @@ public enum ShortcutHint {
     public List<String> lines(String title, String button, int code) {
         List<String> lines = new ArrayList<>();
         lines.add(title);
+        for (Gesture gesture : gestures(button, code)) {
+            lines.add(EnumChatFormatting.WHITE + gesture.keys + "  " + EnumChatFormatting.GRAY + text(gesture.action));
+        }
+        return lines;
+    }
+
+    // For key searches use Controlling's resolved display name, even before the row has been drawn.
+    // For action searches only the descriptions matter.
+    public static boolean matches(KeyBinding binding, String query, String displayName) {
+        ShortcutHint hint = forBinding(binding);
+        if (hint == null) return false;
+        boolean byKey = displayName != null;
+        String needle = query.trim()
+            .toLowerCase(Locale.ROOT);
+        if (byKey) needle = needle.replace(" ", "");
+        if (needle.isEmpty()) return false;
+        for (Gesture gesture : hint.gestures(byKey ? displayName : "", binding.getKeyCode())) {
+            if (byKey) {
+                if (gesture.matchesKeys(needle)) return true;
+            } else if (text(gesture.action).toLowerCase(Locale.ROOT)
+                .contains(needle)) return true;
+        }
+        return false;
+    }
+
+    static final class Gesture {
+
+        final String keys;
+        final String action;
+
+        Gesture(String keys, String action) {
+            this.keys = keys;
+            this.action = action;
+        }
+
+        boolean matchesKeys(String needle) {
+            String compact = keys.toLowerCase(Locale.ROOT)
+                .replace(" ", "");
+            if (compact.contains(needle)) return true;
+            if (!"tripod".equals(action)) return false;
+            String prefix = compact.substring(0, compact.length() - TRIPODS.length());
+            for (int i = 1; i <= 9; i++) {
+                if ((prefix + i).contains(needle)) return true;
+            }
+            return false;
+        }
+    }
+
+    private List<Gesture> gestures(String button, int code) {
+        List<Gesture> lines = new ArrayList<>(3);
         String key = GameSettings.getKeyDisplayString(code);
         boolean mac = Minecraft.isRunningOnMac;
         String shift = code == Keyboard.KEY_LSHIFT || code == Keyboard.KEY_RSHIFT ? "" : "Shift + ";
@@ -78,7 +136,7 @@ public enum ShortcutHint {
                 // Freecam honors Controlling's extra modifier. NEI and the editor read raw codes.
                 String combo = EnumChatFormatting.getTextWithoutFormattingCodes(button);
                 if (combo.startsWith("[ ") && combo.endsWith(" ]")) combo = combo.substring(2, combo.length() - 2);
-                add(lines, "tripod", combo, "1-9");
+                add(lines, "tripod", combo, TRIPODS);
                 add(lines, "speed", text("wheel"));
                 break;
             case DROP:
@@ -138,8 +196,8 @@ public enum ShortcutHint {
         return I18n.format("adventuraarcanacore.controls.hint." + name);
     }
 
-    private static void add(List<String> lines, String action, String... parts) {
+    private static void add(List<Gesture> lines, String action, String... parts) {
         for (String part : parts) if (part == null) return;
-        lines.add(EnumChatFormatting.WHITE + String.join(" + ", parts) + "  " + EnumChatFormatting.GRAY + text(action));
+        lines.add(new Gesture(String.join(" + ", parts), action));
     }
 }

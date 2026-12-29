@@ -25,6 +25,11 @@ public final class ShortcutInfo {
         return registered && font.getStringWidth(SUFFIX) <= font.getStringWidth(" ") + 10 ? SUFFIX : "";
     }
 
+    public static int labelMatch(String text, int index, int length) {
+        if (index >= 0 && text.endsWith(SUFFIX) && index + length > text.length() - SUFFIX.length()) return -1;
+        return index;
+    }
+
     private static final class Registration {
 
         private static void register() {

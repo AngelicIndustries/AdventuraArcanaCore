@@ -79,7 +79,9 @@ loaded twice or bypass its side/mod guards. All three configs share the generate
 * `controlHints` marks Freecam, NEI and Dashboard shortcuts in Controlling.
   Hover over the action or key to see extra combinations with the current
   bindings in a standard tooltip. With Minemoticon, a hidden info emoji
-  follows the visible label. Search and the visual keyboard keep the plain name.
+  follows the visible label. Action search includes the localized hint text.
+  Key search includes the current combinations and individual tripod numbers.
+  Category search and the visual keyboard are unchanged.
 * `neiKeyModifiers` moves the required modifier from nine NEI action labels to
   their key buttons. Controlling's key search matches the same text. NEI reads
   the base code and checks its own modifiers, so the patch leaves saved combos

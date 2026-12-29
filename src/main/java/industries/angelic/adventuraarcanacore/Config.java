@@ -285,7 +285,7 @@ public final class Config {
             "Group Waila and miscellaneous controls, clarify Waila, Battlegear and Shoulder Surfing labels and hide Bogo Sorter's terminal search in Controlling when AE2 is absent. Client only.");
         patch(
             "controlHints",
-            "Mark controls with extra shortcuts. Hover over the action or key to see combinations for Freecam, NEI and the Dashboard editor. Client only.");
+            "Show extra Freecam, NEI and Dashboard shortcuts in Controls. Search their descriptions and key combinations or hover over the action or key. Client only.");
         patch(
             "neiKeyModifiers",
             "Show NEI's required Shift and Ctrl modifiers on the key buttons and in key searches in Controlling. Client only.");

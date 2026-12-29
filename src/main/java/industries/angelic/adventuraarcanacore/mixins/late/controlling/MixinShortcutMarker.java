@@ -24,7 +24,7 @@ import industries.angelic.adventuraarcanacore.compat.controls.ShortcutInfo;
 
 @Pseudo
 @Mixin(targets = "com.blamejared.controlling.client.gui.GuiNewKeyBindingList$KeyEntry", remap = false)
-public abstract class MixinShortcutMarker {
+public abstract class MixinShortcutMarker implements ShortcutHint.Entry {
 
     @Shadow
     @Final
