@@ -484,7 +484,8 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   This keeps internal data such as Dynamic Surroundings' sound lists out of the generic
   editor. Resetting a file also skips hidden settings.
 * `carbonValidation` keeps numeric bounds, allowed values, text patterns, sliders and
-  list length limits. Empty text is accepted where valid. A new blank placeholder that
+  list length limits. Decimal sliders display the closest tick to the stored value.
+  Empty text is accepted where valid. A new blank placeholder that
   fails validation is discarded on save. Existing values and mod defaults remain usable.
 * `carbonArrayIndex` saves the row being edited, including after moving it. When a row
   has no corresponding default, its reset button restores its starting value.
