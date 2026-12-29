@@ -14,6 +14,10 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CONTROLLING)
         .setApplyIf(() -> PatchSwitches.enabled("controlCategories"))
         .addClientMixins("controlling.MixinKeyLabel", "controlling.MixinActionLabel")),
+    CONTROL_HINTS(new MixinBuilder("Show extra shortcuts in Controls").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CONTROLLING)
+        .setApplyIf(() -> PatchSwitches.enabled("controlHints"))
+        .addClientMixins("controlling.MixinShortcutMarker", "controlling.MixinShortcutTooltip")),
     NEI_KEY_MODIFIERS(new MixinBuilder("Show NEI modifiers on shortcut buttons").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CONTROLLING)
         .addRequiredMod(TargetMod.NEI)

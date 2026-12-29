@@ -22,6 +22,7 @@ import industries.angelic.adventuraarcanacore.compat.angelica.AngelicaDSWeather;
 import industries.angelic.adventuraarcanacore.compat.angelica.ColoredLightDebug;
 import industries.angelic.adventuraarcanacore.compat.angelica.ShaderTuning;
 import industries.angelic.adventuraarcanacore.compat.bettersleeping.BetterSleepingDashboard;
+import industries.angelic.adventuraarcanacore.compat.controls.ShortcutInfo;
 import industries.angelic.adventuraarcanacore.compat.cookingforblockheads.ToasterBreadLook;
 import industries.angelic.adventuraarcanacore.compat.jars.BlockPixieJar;
 import industries.angelic.adventuraarcanacore.compat.jars.FireflyJarItemRenderer;
@@ -48,6 +49,8 @@ public class ClientProxy extends CommonProxy {
         // Its own class, so nothing of Salamander's is loaded when the giraffe is off or Salamander is missing
         if (industries.angelic.adventuraarcanacore.giraffe.Giraffes.enabled())
             industries.angelic.adventuraarcanacore.giraffe.client.GiraffeClient.preInit();
+        if (Loader.isModLoaded("minemoticon") && Loader.isModLoaded("controlling")
+            && PatchSwitches.enabled("controlHints")) ShortcutInfo.register();
         if (Config.enableCompartments) {
             CompartmentRenderer renderer = new CompartmentRenderer();
             ClientRegistry.bindTileEntitySpecialRenderer(TileCompartment.class, renderer);
