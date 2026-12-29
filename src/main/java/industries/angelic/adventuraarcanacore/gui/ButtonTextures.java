@@ -3,6 +3,7 @@ package industries.angelic.adventuraarcanacore.gui;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 
 import javax.imageio.ImageIO;
 
@@ -20,26 +21,56 @@ public final class ButtonTextures {
 
     private static final ResourceLocation WIDGETS = new ResourceLocation("minecraft", "textures/gui/widgets.png");
 
+    private static final ResourceLocation ORIGINAL = new ResourceLocation("adventuraarcanacore", "original_widgets");
+    private static final ResourceLocation WAYSTONES = new ResourceLocation("waystones", "textures/gui/menu.png");
+    private static final ResourceLocation PANORAMA = new ResourceLocation("panoramaxxing", "textures/config.png");
+    private static final ResourceLocation RESOURCIFY = new ResourceLocation("vintage-resourcify", "config.png");
+
     private ButtonTextures() {}
+
+    // Load the current resource pack's original widgets under a second key. TextureManager handles F3+T.
+    public static final class OriginalWidgets extends SimpleTexture {
+
+        private OriginalWidgets() {
+            super(WIDGETS);
+        }
+    }
+
+    public static ResourceLocation destination(ResourceLocation normal) {
+        if (!Config.buttons.enabled || !Config.buttons.stoneWaystoneEntries || !WIDGETS.equals(normal)) return normal;
+        TextureManager manager = Minecraft.getMinecraft()
+            .getTextureManager();
+        if (manager.getTexture(ORIGINAL) == null && !manager.loadTexture(ORIGINAL, new OriginalWidgets()))
+            return normal;
+        return ORIGINAL;
+    }
 
     public static void reload() {
         TextureManager manager = Minecraft.getMinecraft()
             .getTextureManager();
-        ITextureObject texture = manager.getTexture(WIDGETS);
-        if (texture instanceof SimpleTexture) manager.loadTexture(WIDGETS, texture);
+        for (ResourceLocation key : new ResourceLocation[] { WIDGETS, WAYSTONES, PANORAMA, RESOURCIFY }) {
+            ITextureObject texture = manager.getTexture(key);
+            if (texture instanceof SimpleTexture) manager.loadTexture(key, texture);
+        }
     }
 
     public static BufferedImage apply(ResourceLocation location, BufferedImage sheet, IResourceManager resources) {
-        if (!WIDGETS.equals(location)) return sheet;
+        boolean widgets = WIDGETS.equals(location);
+        boolean waystones = WAYSTONES.equals(location);
+        if (!widgets && !waystones && !PANORAMA.equals(location) && !RESOURCIFY.equals(location)) return sheet;
         ButtonStyle style = Config.buttons;
-        if (!style.enabled || sheet == null || sheet.getWidth() != sheet.getHeight() || sheet.getWidth() % 256 != 0)
+        if (!style.enabled || sheet == null) return sheet;
+        if (widgets) {
+            if (sheet.getWidth() != sheet.getHeight() || sheet.getWidth() % 256 != 0) return sheet;
+        } else if (sheet.getWidth() != (waystones ? 256 : 32) || sheet.getHeight() != (waystones ? 256 : 16)) {
             return sheet;
+        }
         try (InputStream stream = resources.getResource(new ResourceLocation(style.texture))
             .getInputStream()) {
             BufferedImage tile = ImageIO.read(stream);
             if (tile == null) throw new IOException("Not an image");
             try {
-                return render(sheet, tile, style);
+                return widgets ? render(sheet, tile, style) : icons(sheet, tile, style, waystones);
             } finally {
                 if (tile instanceof AutoCloseable closeable) closeable.close();
             }
@@ -52,36 +83,89 @@ public final class ButtonTextures {
 
     static BufferedImage render(BufferedImage sheet, BufferedImage tile, ButtonStyle style) {
         int size = sheet.getWidth(), scale = size / 256;
-        // The source may be indexed. Work in ARGB so the overlay is not quantized to the old palette.
-        BufferedImage out = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
-        int[] row = new int[size];
-        for (int y = 0; y < size; y++) {
-            sheet.getRGB(0, y, size, 1, row, 0, size);
-            out.setRGB(0, y, size, 1, row, 0, size);
-        }
-        int frame = Math.min(tile.getWidth(), tile.getHeight());
+        BufferedImage out = copy(sheet);
         for (int state = 0; state < 3; state++) {
             int top = (46 + state * 20) * scale;
-            for (int y = 0; y < 20 * scale; y++) {
-                for (int x = 0; x < 200 * scale; x++) {
-                    int u = x / scale, v = y / scale;
-                    int pixel = 0xFF0B0B0B;
-                    if (u > 0 && u < 199 && v > 0 && v < 19) {
-                        int sx = (x - scale) % (16 * scale) * frame / (16 * scale);
-                        int sy = (y - scale) % (16 * scale) * frame / (16 * scale);
-                        int wood = tile.getRGB(sx, sy);
-                        pixel = blend(pixel, wood, wood >>> 24);
-                        if (state == 0) pixel = blend(pixel, 0x121010, 156);
-                        if (state == 2) pixel = blend(pixel, style.hoverColor, (style.hoverOpacity * 255 + 50) / 100);
-                        if (v == 1 || u == 1) pixel = blend(pixel, 0xFFFFFF, state == 0 ? 28 : 85);
-                        if (v == 18 || u == 198 && v > 1) pixel = blend(pixel, 0, 119);
-                    }
-                    out.setRGB(x, top + y, pixel);
-                }
-            }
+            draw(out, tile, style, 0, top, 200, 20, scale, state, 0);
             if (state > 0) languageButton(sheet, out, top, scale);
         }
         return out;
+    }
+
+    private static BufferedImage copy(BufferedImage sheet) {
+        int size = sheet.getWidth();
+        // The source may be indexed. Work in ARGB so the overlay is not quantized to the old palette.
+        BufferedImage out = new BufferedImage(size, sheet.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        int[] row = new int[size];
+        for (int y = 0; y < sheet.getHeight(); y++) {
+            sheet.getRGB(0, y, size, 1, row, 0, size);
+            out.setRGB(0, y, size, 1, row, 0, size);
+        }
+        return out;
+    }
+
+    // Only match the shipped sprites. A resource pack can replace any button independently.
+    static BufferedImage icons(BufferedImage sheet, BufferedImage tile, ButtonStyle style, boolean waystones) {
+        BufferedImage out = copy(sheet);
+        if (!waystones) {
+            icon(out, tile, style, 0, 0, 16, false, 0x0149C714, 0);
+            icon(out, tile, style, 16, 0, 16, true, 0x905A0B8C, 0);
+            return out;
+        }
+        // Source coordinates in GuiWarpStone and GuiButtonWaystone. Modernity uses a white hover border.
+        pair(out, tile, style, 60, 140, 0, 20, 0xF8661009, 0x45E042AD, 0xDCCE7AC9, 0); // settings
+        pair(out, tile, style, 0, 20, 132, 20, 0x8C55C5D6, 0x0CB7C8D8, 0x70BE3096, 0); // help
+        pair(out, tile, style, 20, 80, 92, 20, 0x05BF8BDD, 0x86291915, 0xEA27F69D, 0); // sort by name
+        pair(out, tile, style, 40, 100, 92, 20, 0xC52F4114, 0xBA5AB672, 0xA997ABD4, 0); // sort by distance
+        pair(out, tile, style, 36, 52, 40, 16, 0xEDA90A3E, 0xD1F342A4, 0x455065FE, 0); // rename
+        pair(out, tile, style, 100, 116, 152, 16, 0x6F7D98B2, 0xD6A4C371, 0xC724F472, 0x009999); // pin
+        pair(out, tile, style, 132, 148, 152, 16, 0x9CD961E0, 0x877AAE95, 0xF480BDA0, 0xB02020); // unpin
+        pair(out, tile, style, 100, 116, 168, 16, 0x4A001170, 0x7EB049D8, 0xA1A76D30, 0xB02020); // remove
+        return out;
+    }
+
+    private static void pair(BufferedImage out, BufferedImage tile, ButtonStyle style, int x, int hoverX, int y,
+        int size, int normal, int hover, int modern, int tint) {
+        icon(out, tile, style, x, y, size, false, normal, tint);
+        icon(out, tile, style, hoverX, y, size, true, hover, tint, modern);
+    }
+
+    private static void icon(BufferedImage out, BufferedImage tile, ButtonStyle style, int x, int y, int size,
+        boolean hover, int expected, int tint, int... alternatives) {
+        int[] sprite = out.getRGB(x, y, size, size, null, 0, size);
+        int hash = Arrays.hashCode(sprite);
+        if (hash != expected && Arrays.stream(alternatives)
+            .noneMatch(other -> other == hash)) return;
+        draw(out, tile, style, x, y, size, size, 1, hover ? 2 : 1, tint);
+        for (int i = 0; i < sprite.length; i++) {
+            int color = sprite[i];
+            // The glyphs are white or yellow with a one-pixel shadow in the same hue.
+            if (color == 0xFFFFFFFF || color == 0xFFD0D0D0 || color == 0xFFFFFFA0 || color == 0xFFD1D183)
+                out.setRGB(x + i % size, y + i / size, color);
+        }
+    }
+
+    private static void draw(BufferedImage out, BufferedImage tile, ButtonStyle style, int left, int top, int width,
+        int height, int scale, int state, int tint) {
+        int frame = Math.min(tile.getWidth(), tile.getHeight());
+        for (int y = 0; y < height * scale; y++) {
+            for (int x = 0; x < width * scale; x++) {
+                int u = x / scale, v = y / scale;
+                int pixel = 0xFF0B0B0B;
+                if (u > 0 && u < width - 1 && v > 0 && v < height - 1) {
+                    int sx = (x - scale) % (16 * scale) * frame / (16 * scale);
+                    int sy = (y - scale) % (16 * scale) * frame / (16 * scale);
+                    int wood = tile.getRGB(sx, sy);
+                    pixel = blend(pixel, wood, wood >>> 24);
+                    if (tint != 0) pixel = blend(pixel, tint, 125);
+                    if (state == 0) pixel = blend(pixel, 0x121010, 156);
+                    if (state == 2) pixel = blend(pixel, style.hoverColor, (style.hoverOpacity * 255 + 50) / 100);
+                    if (v == 1 || u == 1) pixel = blend(pixel, 0xFFFFFF, state == 0 ? 28 : 85);
+                    if (v == height - 2 || u == width - 2 && v > 1) pixel = blend(pixel, 0, 119);
+                }
+                out.setRGB(left + x, top + y, pixel);
+            }
+        }
     }
 
     // The globe shares its sprite with the button face. Replace only pixels matching the original background.

@@ -75,7 +75,7 @@ public enum Mixins implements IMixins {
         .setApplyIf(() -> PatchSwitches.enabled("mobRewindSeaNaga"))
         .addClientMixins("minecraft.MixinSeaNagaNames")),
     BUTTON_TEXTURES(new MixinBuilder("Style buttons on the shared widget sheet").setPhase(Phase.EARLY)
-        .addClientMixins("minecraft.MixinButtonTextures")),
+        .addClientMixins("minecraft.MixinButtonTextures", "minecraft.MixinWaystoneEntryTexture")),
     PROJECT_ZULU_RIPPER_FIN(new MixinBuilder("Spawn RipperFins near the water surface").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.PROJECT_ZULU)
         .setApplyIf(() -> PatchSwitches.enabled("projectZuluRipperFinDepth"))

@@ -370,12 +370,17 @@ server picks each pair (`compat.chests.ChestPairs`) and sends it; mimics pair wi
 
 `minecraft.MixinButtonTextures` runs on the client when Minecraft uploads `minecraft:textures/gui/widgets.png`.
 It tiles a resource over the disabled, normal and hovered button rows. The two language sprites keep their globe.
-Vanilla, Forge and Custom Main Menu share this sheet. Other button sheets keep their own art.
+Vanilla, Forge and Custom Main Menu share this sheet. The same hook replaces the backgrounds baked
+into the Panoramaxxing and Vintage Resourcify gears and the Waystones menu controls. It checks the
+ARGB pixels of each shipped sprite before drawing so resource pack replacements stay intact.
+Pin and removal actions keep their colors. The floating pin and atlas markers are separate artwork.
 
 The `buttons` category of `config/adventuraarcanacore.cfg` controls this at runtime. Saving the AAC config
-reloads the sheet. Resource pack reloads also pick up changes to the source PNG.
+reloads the loaded sheets. Resource pack reloads also pick up changes to the source PNG.
 
 * `enabled` turns the style on or off. An unreadable texture also leaves the original sheet intact.
+* `stoneWaystoneEntries` defaults to true. For destination rows, `minecraft.MixinWaystoneEntryTexture`
+  binds an unmodified copy of the current resource pack's widget sheet. Turn this off to use the shared style.
 * `texture` defaults to `minecraft:textures/blocks/planks_spruce.png`. Use a full resource path including the extension.
 * `hoverColor` defaults to `#F5AB42`. `hoverOpacity` defaults to 30 percent and accepts 0 through 100.
 

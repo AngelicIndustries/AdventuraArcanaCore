@@ -31,6 +31,7 @@ public abstract class MixinButtonTextures {
         require = 1)
     private int adventuraarcanacore$buttons(int id, BufferedImage sheet, boolean blur, boolean clamp,
         Operation<Integer> upload, IResourceManager resources) {
+        if ((Object) this instanceof ButtonTextures.OriginalWidgets) return upload.call(id, sheet, blur, clamp);
         return upload.call(id, ButtonTextures.apply(textureLocation, sheet, resources), blur, clamp);
     }
 }

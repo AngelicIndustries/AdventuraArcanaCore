@@ -21,11 +21,17 @@ public final class ButtonStyle {
         30);
 
     final boolean enabled;
+    final boolean stoneWaystoneEntries;
     final String texture;
     final int hoverColor;
     final int hoverOpacity;
 
     ButtonStyle(boolean enabled, String texture, String color, int opacity) {
+        this(enabled, texture, color, opacity, true);
+    }
+
+    private ButtonStyle(boolean enabled, String texture, String color, int opacity, boolean stoneWaystoneEntries) {
+        this.stoneWaystoneEntries = stoneWaystoneEntries;
         this.enabled = enabled;
         this.texture = texture.trim();
         String hex = RGB.matcher(color.trim())
@@ -36,7 +42,7 @@ public final class ButtonStyle {
 
     public static ButtonStyle read(Configuration config) {
         config.setCategoryLanguageKey(CATEGORY, KEY);
-        config.setCategoryComment(CATEGORY, "Vanilla buttons and mods that share their texture. Client only.");
+        config.setCategoryComment(CATEGORY, "Vanilla and supported mod buttons. Client only.");
         return new ButtonStyle(
             config.getBoolean("enabled", CATEGORY, DEFAULT.enabled, "Use textured buttons.", KEY + ".enabled"),
             config.getString(
@@ -54,6 +60,12 @@ public final class ButtonStyle {
                 0,
                 100,
                 "Hover overlay opacity as a percentage. 0 keeps the texture unchanged, 100 hides it.",
-                KEY + ".hoverOpacity"));
+                KEY + ".hoverOpacity"),
+            config.getBoolean(
+                "stoneWaystoneEntries",
+                CATEGORY,
+                DEFAULT.stoneWaystoneEntries,
+                "Keep the original stone buttons for Waystones destinations. Turn off to use the configured texture.",
+                KEY + ".stoneWaystoneEntries"));
     }
 }

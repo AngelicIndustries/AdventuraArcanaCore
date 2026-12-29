@@ -1,9 +1,12 @@
 package industries.angelic.adventuraarcanacore.gui;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.awt.image.BufferedImage;
+
+import net.minecraftforge.common.config.Configuration;
 
 import org.junit.Test;
 
@@ -13,6 +16,7 @@ public class ButtonTexturesTest {
     public void spruceAndHoney() {
         ButtonStyle style = ButtonStyle.DEFAULT;
         assertTrue(style.enabled);
+        assertTrue(style.stoneWaystoneEntries);
         assertEquals("minecraft:textures/blocks/planks_spruce.png", style.texture);
         assertEquals(0xF5AB42, style.hoverColor);
         assertEquals(30, style.hoverOpacity);
@@ -47,6 +51,22 @@ public class ButtonTexturesTest {
             0xFF112233,
             ButtonTextures.render(sheet, tile, new ButtonStyle(true, "", "#FFFFFF", 0))
                 .getRGB(5, 272));
+    }
+
+    @Test
+    public void customIconArtworkAndRowPreference() {
+        BufferedImage custom = new BufferedImage(32, 16, BufferedImage.TYPE_INT_ARGB);
+        custom.setRGB(3, 5, 0xFF44CCFF);
+        BufferedImage tile = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage result = ButtonTextures.icons(custom, tile, ButtonStyle.DEFAULT, false);
+        assertEquals(0xFF44CCFF, result.getRGB(3, 5));
+        assertEquals(0, result.getRGB(23, 12));
+        Configuration config = new Configuration();
+        config.get("buttons", "stoneWaystoneEntries", true)
+            .set(false);
+        ButtonStyle style = ButtonStyle.read(config);
+        assertTrue(style.enabled);
+        assertFalse(style.stoneWaystoneEntries);
     }
 
     @Test
