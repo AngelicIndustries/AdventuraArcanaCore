@@ -438,6 +438,10 @@ public final class Config {
         patch("scrollAtlas", "Use Scrolling Extras in Antique Atlas marker lists. Client only.");
         patch("scrollWaila", "Use Scrolling Extras in Waila tables. Client only.");
         patch("scrollBattlegear", "Use Scrolling Extras in Battlegear lists. Client only.");
+        patch("scrollPlantMegaPack", "Scroll Plant Mega Pack lists with the mouse wheel. Client only.");
+        patch(
+            "pmpListBackground",
+            "Use Clear My Background in Plant Mega Pack lists and improve plant and decorator detail contrast. Client only.");
         patch("scrollProjectZulu", "Use Scrolling Extras in Project Zulu spawner lists. Client only.");
         patch("carbonFileIcons", "Keep Carbon file icons visible as they scroll under the toolbar. Client only.");
         patch("catalogueIcons", "Load Catalogue list images in the background. Client only.");

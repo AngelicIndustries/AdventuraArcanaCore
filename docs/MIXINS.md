@@ -440,6 +440,9 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 
 * `catalogueDistantHorizons` enables the Config button for Distant Horizons in Catalogue Vintage.
   It opens the same screen as the Distant Horizons button in Options, even without Carbon.
+* `scrollPlantMegaPack` adds wheel input to Plant Mega Pack's string lists, with easing
+  when Scrolling Extras is enabled. `pmpListBackground` clips the rows and uses Clear
+  My Background's list texture. Both also apply in the original menu without Carbon.
 * `carbonPlantMegaPack` edits the 37 options in Plant Mega Pack 4.33's `settings.cfg`.
   Content changes need a restart. The anvil opens the original menu. With `carbonTools`,
   Customize Plants and Decorators open the native editors for their separate files.

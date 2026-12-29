@@ -169,6 +169,21 @@ public enum Mixins implements IMixins {
     WILD_CROPS_STAY(new MixinBuilder("Keep HarvestCraft's crops where they grow wild").setPhase(Phase.EARLY)
         .setApplyIf(() -> PatchSwitches.enabled("wildCropsStay"))
         .addCommonMixins("minecraft.MixinBlockBushWildCrops")),
+    PMP_LIST_WHEEL(new MixinBuilder("Scroll Plant Mega Pack lists with the mouse wheel").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PLANTMEGAPACK)
+        .setApplyIf(() -> PatchSwitches.enabled("scrollPlantMegaPack"))
+        .addClientMixins(
+            "plantmegapack.AccessorPmpListState",
+            "plantmegapack.MixinPmpListScreen",
+            "plantmegapack.MixinPmpListWheel")),
+    PMP_LIST_BACKGROUND(new MixinBuilder("Use Clear My Background in Plant Mega Pack lists").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PLANTMEGAPACK)
+        .addRequiredMod(TargetMod.CLEAR_MY_BACKGROUND)
+        .setApplyIf(() -> PatchSwitches.enabled("pmpListBackground"))
+        .addClientMixins(
+            "plantmegapack.MixinPmpListBackground",
+            "plantmegapack.MixinPmpPlantDetails",
+            "plantmegapack.MixinPmpDecoratorDetails")),
     PMP_OPTION_NAMES(new MixinBuilder("Read Plant Mega Pack's saved salve and Sky settings").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.PLANTMEGAPACK)
         .setApplyIf(() -> PatchSwitches.enabled("pmpOptionNames"))
