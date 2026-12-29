@@ -7,6 +7,20 @@ import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 /** Patch registrations. See docs/MIXINS.md for early, late, sided and conditional examples. */
 public enum Mixins implements IMixins {
 
+    CONTROL_CATEGORIES(new MixinBuilder("Group related key bindings in Controls").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("controlCategories"))
+        .addClientMixins("minecraft.MixinControlCategories")),
+    CONTROL_LABELS(new MixinBuilder("Shorten Waila labels under their category").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CONTROLLING)
+        .setApplyIf(() -> PatchSwitches.enabled("controlCategories"))
+        .addClientMixins("controlling.MixinKeyLabel")),
+    CONTROL_CONFLICTS(new MixinBuilder("Check shortcut context in Controlling").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CONTROLLING)
+        .setApplyIf(() -> PatchSwitches.enabled("controlConflicts"))
+        .addClientMixins("controlling.MixinKeyConflicts", "controlling.MixinConflictFilter")),
+    CREATIVE_SEARCH_KEY(new MixinBuilder("Keep NEI shortcuts usable in Creative").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("creativeSearchKey"))
+        .addClientMixins("minecraft.MixinCreativeSearchKey")),
     NEI_ITEM_ZOOM_HINT(new MixinBuilder("Highlight the Item Zoom shortcut until the first toggle").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NEI)
         .setApplyIf(() -> PatchSwitches.enabled("neiItemZoomHint"))

@@ -68,6 +68,26 @@ Ordinary runtime settings can use `Config` and its GUI reload event.
 Keep the JSON mixin lists empty when registering through the builder; otherwise a class can be
 loaded twice or bypass its side/mod guards. All three configs share the generated refmap.
 
+## Controls
+
+* `controlCategories` groups Waila's enchanting shortcut with Waila and NoHotbarNeeded
+  with Miscellaneous. Controlling omits the repeated Waila prefix. Without AE2,
+  Bogo Sorter's terminal search uses Controlling's hidden category. Binding IDs
+  and saved assignments stay intact.
+* `controlConflicts` filters Controlling's row markers and Show Conflicts list
+  with the same rules. Only reviewed default pairs qualify. Other pairs and
+  reassigned keys retain Controlling's verdict. The Item Zoom exception depends
+  on `neiItemZoomKey`. Hidden terminal search never competes for input.
+  NEI uses T for crafting groups and FindIt uses T for item stacks. Shift+F
+  targets a cycling recipe ingredient or an item panel favorite. Focused
+  searches consume Up and Down before recipe machine navigation.
+  Dashboard uses Left Alt with the wheel to resize HUD elements. An Extra
+  Touch can still read Alt in an unpaused editor, but camera rotation needs
+  gameplay focus. Neither patch changes key dispatch.
+* `creativeSearchKey` lets FindIt handle the chat key over a stack and NEI
+  handle it over a crafting group in Creative. Elsewhere the key still opens
+  the search tab. Disabling this patch restores the chat conflict warnings.
+
 ## NEI Item Zoom
 
 The client patch `neiItemZoomHint` colors the current binding gold and the surrounding

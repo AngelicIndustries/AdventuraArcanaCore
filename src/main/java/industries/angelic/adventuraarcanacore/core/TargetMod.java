@@ -47,6 +47,7 @@ public enum TargetMod implements ITargetMod {
     ANTIQUE_ATLAS(new TargetModBuilder().setModId("antiqueatlas")),
     CARBON_CONFIG(new TargetModBuilder().setModId("carbonconfig")
         .setCoreModClass("carbonconfiglib.impl.internal.CarbonConfigHooks")),
+    CONTROLLING(new TargetModBuilder().setModId("controlling")),
     CHROMATIC_TOOLTIPS(new TargetModBuilder().setModId("chromatictooltips")),
     CHROMATIC_TOOLTIPS_COMPAT(new TargetModBuilder().setModId("chromatictooltipscompat")),
     COOKING_FOR_BLOCKHEADS(new TargetModBuilder().setModId("cookingforblockheads")

@@ -281,6 +281,15 @@ public final class Config {
             "keepForgeSplash",
             "Forge no longer turns its splash screen off in config/splash.properties when the game crashes while loading. The crash is still reported, and the splash can still be turned off by hand. Client only.");
         patch(
+            "controlCategories",
+            "Group Waila and miscellaneous controls, shorten Waila labels and hide Bogo Sorter's terminal search in Controlling when AE2 is absent. Client only.");
+        patch(
+            "controlConflicts",
+            "Skip conflict warnings for compatible shortcuts that use separate screens or built-in modifiers. Keep warnings for custom bindings. Client only.");
+        patch(
+            "creativeSearchKey",
+            "Use the chat key for FindIt on item stacks and NEI on crafting groups before opening Creative search. Client only.");
+        patch(
             "neiItemZoomHint",
             "Highlight the Item Zoom shortcut and hide the hint after the first toggle. Re-enable Display Help Text in NEI to keep it visible. Client only.");
         patch(
