@@ -190,13 +190,12 @@ public final class ConfigTree extends ForgeRoot {
         }
 
         private ForgeLeaf leaf(Property property) {
-            if (!labels) return new ForgeLeaf(property, original.append(property.getName()));
-            return new Leaf(
-                property,
-                original.append(property.getName()),
-                key + "/" + property.getName(),
-                nativeKey + "." + property.getName(),
-                group);
+            String raw = property.getName();
+            ConfigPath path = original.append(raw);
+            if (!labels) return new ForgeLeaf(property, path);
+            // A .lang key cannot contain '='. Shorten only the lookup key, never Forge's property or Carbon's path.
+            String biome = raw.indexOf('=') < 0 ? null : NetherColors.biome(path.toPath(), raw);
+            return new Leaf(property, path, key + "/" + (biome == null ? raw : biome), nativeKey + "." + raw, group);
         }
     }
 

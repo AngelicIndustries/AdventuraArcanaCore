@@ -25,9 +25,15 @@ public final class CarbonColors {
         if (property.getValidationPattern() == ARGB || LLibrarySettings.isAccent(property)
             || type.equals("industries.angelic.angellib.gui.ColorEntry")) return ColorFormat.ARGB;
 
+        if (property.getType() == Property.Type.STRING
+            && (path.equals("angelica.angelica-modules.cfg.general.menuBlurGradientTopColor")
+                || path.equals("angelica.angelica-modules.cfg.general.menuBlurGradientBottomColor")))
+            return ColorFormat.ARGB;
         if (path.startsWith("findit.") && path.endsWith(".general.ItemHighlightingColor")) return ColorFormat.ARGB;
         if (path.startsWith("bogosorter.") && path.endsWith(".general.buttonColor")) return ColorFormat.DECIMAL_ARGB;
         if (!AngelColorPicker.rgbAvailable()) return null;
+        if (property.getType() == Property.Type.INTEGER && NetherColors.biome(path, property.getName()) != null)
+            return ColorFormat.DECIMAL_RGB;
         if (path.equals("dashboard.editor.cfg.editor.hotbarNumberRGB") && PatchSwitches.enabled("dashboardHotbarRGB"))
             return ColorFormat.HOTBAR_RGB;
         if (path.startsWith("BetterAchievements.") && path.endsWith(".general." + property.getName())) {

@@ -632,6 +632,10 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   Waila and AET use decimal RGB, Bogo Sorter uses signed ARGB, and FindIt uses eight hex digits.
   Older Ping Display keeps the 0x prefix. BetterAchievements arrow colors show swatches for
   `#RRGGBB` values and leave the full field available for `rainbow` expressions.
+  Netherlicious fog and sky colors keep their decimal RGB values. The translation keys
+  use the biome name before the comma because the original keys include an equals sign.
+  Carbon shows the default in hex and decimal and marks these colors for a game restart.
+  Angelica menu blur gradients keep all eight ARGB digits, including opacity.
   Carbon still owns undo and saving.
 * `dashboardHotbarRGB` adds `hotbarNumberRGB` to Dashboard's editor.cfg. A blank value uses
   the existing chat color. Carbon and Dashboard's hotbar editor open AngelLib's RGB picker.

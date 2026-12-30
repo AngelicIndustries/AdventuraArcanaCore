@@ -9,6 +9,9 @@ final class ConfigScreenRestarts {
         // OpenModsConfigScreen and Wild Mobs' ModGuiConfig use GuiConfig's allRequireMcRestart flag.
         if ("OpenMods".equals(modId) || "OpenBlocks".equals(modId) || "wildmobsmod".equals(modId)) return true;
 
+        // Netherlicious copies the fog and sky color into each biome at construction.
+        if (NetherColors.category(modId, category)) return true;
+
         // RCConfigGuiFactory sets the flag on a dummy category entry.
         if ("reccomplex".equals(modId)) return "general".equals(category);
 

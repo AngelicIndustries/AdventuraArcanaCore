@@ -3,10 +3,12 @@ package industries.angelic.adventuraarcanacore.mixins.late.carbon;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.util.IChatComponent;
 
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -15,13 +17,19 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import carbonconfiglib.gui.api.IModConfig;
 import carbonconfiglib.gui.base.helpers.GuiUtils;
 import carbonconfiglib.gui.nodes.base.BaseElement;
 import carbonconfiglib.gui.screens.ConfigScreen;
 import industries.angelic.adventuraarcanacore.compat.config.CarbonDescription;
+import industries.angelic.adventuraarcanacore.compat.config.ColorFormat;
+import industries.angelic.adventuraarcanacore.compat.config.NetherColors;
 
 @Mixin(value = ConfigScreen.class, remap = false)
 public abstract class MixinCarbonTooltip extends GuiScreen {
+
+    @Shadow
+    IModConfig configs;
 
     @Unique
     private String aac$wrappedKey;
@@ -42,6 +50,16 @@ public abstract class MixinCarbonTooltip extends GuiScreen {
         String label = element.getName()
             .getUnformattedText();
         if (key == null || key.isEmpty() || key.equalsIgnoreCase(label)) return null;
+        if ("netherlicious".equals(configs.getModId())) {
+            String decimal = NetherColors.defaultColor(key);
+            if (decimal != null) {
+                aac$wrappedKey = I18n.format(
+                    "adventuraarcanacore.fog.default",
+                    ColorFormat.HASH_RGB.format(Integer.parseInt(decimal)),
+                    decimal);
+                return null;
+            }
+        }
         // The header never wraps. Carbon scales it in whole multiples of the font height.
         int scale = Math.max(1, (int) (height * 0.05F) / fontRendererObj.FONT_HEIGHT);
         if (key.indexOf(':') < 0 && fontRendererObj.getStringWidth(label + " (" + key + ")") * scale <= width - 4)
