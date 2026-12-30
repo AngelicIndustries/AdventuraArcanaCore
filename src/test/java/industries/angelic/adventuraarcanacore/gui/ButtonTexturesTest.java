@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.awt.image.BufferedImage;
 
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.config.Configuration;
 
 import org.junit.Test;
@@ -67,6 +68,42 @@ public class ButtonTexturesTest {
         ButtonStyle style = ButtonStyle.read(config);
         assertTrue(style.enabled);
         assertFalse(style.stoneWaystoneEntries);
+    }
+
+    @Test
+    public void leaveResourcePackButtonFacesAndOtherSpritesAlone() {
+        BufferedImage sheet = new BufferedImage(256, 256, BufferedImage.TYPE_INT_ARGB);
+        BufferedImage tile = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        tile.setRGB(0, 0, 0xFF123456);
+        for (int y : new int[] { 4, 24, 44, 64 }) sheet.setRGB(10, y, 0xFFCCCCCC);
+        BufferedImage styled = ButtonTextures.modButtons(
+            new ResourceLocation("serverutilities:textures/gui/widgets.png"),
+            sheet,
+            tile,
+            ButtonStyle.DEFAULT);
+        for (int y : new int[] { 4, 24, 44, 64 }) assertEquals(0xFFCCCCCC, styled.getRGB(10, y));
+        BufferedImage catalogue = sheet.getSubimage(0, 0, 200, 20);
+        for (String suffix : new String[] { "", "_highlighted", "_disabled" }) {
+            ResourceLocation key = new ResourceLocation(
+                "catalogue:textures/gui/sprites/widget/button" + suffix + ".png");
+            assertEquals(
+                0xFFCCCCCC,
+                ButtonTextures.modButtons(key, catalogue, tile, ButtonStyle.DEFAULT)
+                    .getRGB(10, 4));
+        }
+    }
+
+    @Test
+    public void modButtonSettingsAreIndependent() {
+        Configuration config = new Configuration();
+        assertTrue(ButtonStyle.read(config).catalogue);
+        assertTrue(ButtonStyle.read(config).serverUtilities);
+        config.get("buttons", "serverUtilities", true)
+            .set(false);
+        ButtonStyle style = ButtonStyle.read(config);
+        assertTrue(style.catalogue);
+        assertFalse(style.serverUtilities);
+        assertTrue(style.enabled);
     }
 
     @Test

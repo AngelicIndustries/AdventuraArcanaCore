@@ -26,6 +26,20 @@ public final class ButtonTextures {
     private static final ResourceLocation PANORAMA = new ResourceLocation("panoramaxxing", "textures/config.png");
     private static final ResourceLocation RESOURCIFY = new ResourceLocation("vintage-resourcify", "config.png");
 
+    private static final ResourceLocation SERVER_UTILITIES = new ResourceLocation(
+        "serverutilities",
+        "textures/gui/widgets.png");
+    private static final String CATALOGUE_WIDGET = "textures/gui/sprites/widget/";
+    private static final ResourceLocation CATALOGUE = new ResourceLocation(
+        "catalogue",
+        CATALOGUE_WIDGET + "button.png");
+    private static final ResourceLocation CATALOGUE_HOVER = new ResourceLocation(
+        "catalogue",
+        CATALOGUE_WIDGET + "button_highlighted.png");
+    private static final ResourceLocation CATALOGUE_DISABLED = new ResourceLocation(
+        "catalogue",
+        CATALOGUE_WIDGET + "button_disabled.png");
+
     private ButtonTextures() {}
 
     // Load the current resource pack's original widgets under a second key. TextureManager handles F3+T.
@@ -48,7 +62,8 @@ public final class ButtonTextures {
     public static void reload() {
         TextureManager manager = Minecraft.getMinecraft()
             .getTextureManager();
-        for (ResourceLocation key : new ResourceLocation[] { WIDGETS, WAYSTONES, PANORAMA, RESOURCIFY }) {
+        for (ResourceLocation key : new ResourceLocation[] { WIDGETS, WAYSTONES, PANORAMA, RESOURCIFY, SERVER_UTILITIES,
+            CATALOGUE, CATALOGUE_HOVER, CATALOGUE_DISABLED }) {
             ITextureObject texture = manager.getTexture(key);
             if (texture instanceof SimpleTexture) manager.loadTexture(key, texture);
         }
@@ -57,10 +72,21 @@ public final class ButtonTextures {
     public static BufferedImage apply(ResourceLocation location, BufferedImage sheet, IResourceManager resources) {
         boolean widgets = WIDGETS.equals(location);
         boolean waystones = WAYSTONES.equals(location);
-        if (!widgets && !waystones && !PANORAMA.equals(location) && !RESOURCIFY.equals(location)) return sheet;
+        boolean serverUtilities = SERVER_UTILITIES.equals(location);
+        boolean catalogue = CATALOGUE.equals(location) || CATALOGUE_HOVER.equals(location)
+            || CATALOGUE_DISABLED.equals(location);
+        if (!widgets && !waystones
+            && !serverUtilities
+            && !catalogue
+            && !PANORAMA.equals(location)
+            && !RESOURCIFY.equals(location)) return sheet;
         ButtonStyle style = Config.buttons;
         if (!style.enabled || sheet == null) return sheet;
-        if (widgets) {
+        if (catalogue) {
+            if (!style.catalogue || sheet.getWidth() != 200 || sheet.getHeight() != 20) return sheet;
+        } else if (serverUtilities) {
+            if (!style.serverUtilities || sheet.getWidth() != 256 || sheet.getHeight() != 256) return sheet;
+        } else if (widgets) {
             if (sheet.getWidth() != sheet.getHeight() || sheet.getWidth() % 256 != 0) return sheet;
         } else if (sheet.getWidth() != (waystones ? 256 : 32) || sheet.getHeight() != (waystones ? 256 : 16)) {
             return sheet;
@@ -70,6 +96,7 @@ public final class ButtonTextures {
             BufferedImage tile = ImageIO.read(stream);
             if (tile == null) throw new IOException("Not an image");
             try {
+                if (serverUtilities || catalogue) return modButtons(location, sheet, tile, style);
                 return widgets ? render(sheet, tile, style) : icons(sheet, tile, style, waystones);
             } finally {
                 if (tile instanceof AutoCloseable closeable) closeable.close();
@@ -90,6 +117,26 @@ public final class ButtonTextures {
             if (state > 0) languageButton(sheet, out, top, scale);
         }
         return out;
+    }
+
+    // Match just the button faces. ServerUtilities draws its icons and status tints separately.
+    static BufferedImage modButtons(ResourceLocation location, BufferedImage sheet, BufferedImage tile,
+        ButtonStyle style) {
+        BufferedImage out = copy(sheet);
+        if (SERVER_UTILITIES.equals(location)) {
+            button(out, tile, style, 0, 1, 0x99EB69B4);
+            button(out, tile, style, 20, 2, 0x111BC696);
+            button(out, tile, style, 40, 0, 0xA6FCC0EB);
+        } else if (CATALOGUE.equals(location)) button(out, tile, style, 0, 1, 0xFE1D1E36);
+        else if (CATALOGUE_HOVER.equals(location)) button(out, tile, style, 0, 2, 0xFD94614C);
+        else if (CATALOGUE_DISABLED.equals(location)) button(out, tile, style, 0, 0, 0xB4052EAB);
+        return out;
+    }
+
+    private static void button(BufferedImage out, BufferedImage tile, ButtonStyle style, int y, int state,
+        int expected) {
+        if (Arrays.hashCode(out.getRGB(0, y, 200, 20, null, 0, 200)) == expected)
+            draw(out, tile, style, 0, y, 200, 20, 1, state, 0);
     }
 
     private static BufferedImage copy(BufferedImage sheet) {

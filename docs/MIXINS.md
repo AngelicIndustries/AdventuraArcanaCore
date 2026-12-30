@@ -430,6 +430,9 @@ The `buttons` category of `config/adventuraarcanacore.cfg` controls this at runt
 reloads the loaded sheets. Resource pack reloads also pick up changes to the source PNG.
 
 * `enabled` turns the style on or off. An unreadable texture also leaves the original sheet intact.
+* `catalogue` and `serverUtilities` apply the same style to each mod's stock buttons.
+  ServerUtilities keeps the rest of its widget sheet, icons and colored status overlays.
+  Resource packs can replace individual faces. Both switches default to true.
 * `stoneWaystoneEntries` defaults to true. For destination rows, `minecraft.MixinWaystoneEntryTexture`
   binds an unmodified copy of the current resource pack's widget sheet. Turn this off to use the shared style.
 * `texture` defaults to `minecraft:textures/blocks/planks_spruce.png`. Use a full resource path including the extension.

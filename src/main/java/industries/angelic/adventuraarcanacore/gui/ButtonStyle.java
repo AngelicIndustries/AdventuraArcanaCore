@@ -22,15 +22,20 @@ public final class ButtonStyle {
 
     final boolean enabled;
     final boolean stoneWaystoneEntries;
+    final boolean catalogue;
+    final boolean serverUtilities;
     final String texture;
     final int hoverColor;
     final int hoverOpacity;
 
     ButtonStyle(boolean enabled, String texture, String color, int opacity) {
-        this(enabled, texture, color, opacity, true);
+        this(enabled, texture, color, opacity, true, true, true);
     }
 
-    private ButtonStyle(boolean enabled, String texture, String color, int opacity, boolean stoneWaystoneEntries) {
+    private ButtonStyle(boolean enabled, String texture, String color, int opacity, boolean stoneWaystoneEntries,
+        boolean catalogue, boolean serverUtilities) {
+        this.catalogue = catalogue;
+        this.serverUtilities = serverUtilities;
         this.stoneWaystoneEntries = stoneWaystoneEntries;
         this.enabled = enabled;
         this.texture = texture.trim();
@@ -66,6 +71,14 @@ public final class ButtonStyle {
                 CATEGORY,
                 DEFAULT.stoneWaystoneEntries,
                 "Keep the original stone buttons for Waystones destinations. Turn off to use the configured texture.",
-                KEY + ".stoneWaystoneEntries"));
+                KEY + ".stoneWaystoneEntries"),
+            config
+                .getBoolean("catalogue", CATEGORY, true, "Apply the button texture to Catalogue.", KEY + ".catalogue"),
+            config.getBoolean(
+                "serverUtilities",
+                CATEGORY,
+                true,
+                "Apply the button texture to ServerUtilities. Keep status colors.",
+                KEY + ".serverUtilities"));
     }
 }
