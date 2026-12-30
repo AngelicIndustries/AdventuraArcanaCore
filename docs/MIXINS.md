@@ -68,6 +68,20 @@ Ordinary runtime settings can use `Config` and its GUI reload event.
 Keep the JSON mixin lists empty when registering through the builder; otherwise a class can be
 loaded twice or bypass its side/mod guards. All three configs share the generated refmap.
 
+## HUD behind menus
+
+* `menuHud` hides the gameplay overlay behind Options, Controls, video and shader settings,
+  the mod list, Catalogue, Forge config screens and Carbon. It leaves chat, inventories,
+  HUD editors and the loading overlay alone. With this off, `carbonDashboardWidgets`
+  can still hide just the two Dashboard widgets in Carbon.
+* `creativeHotbar` skips only Forge's hotbar in Creative inventory. The inventory
+  slots and the rest of the HUD keep working.
+* `neiInventoryHud` hides the hotbar behind NEI's centered search field outside
+  Creative inventory. It lowers Forge's status bars by up to two GUI pixels, leaving
+  the XP bar above search. Hiding NEI or moving search to the side restores the HUD.
+* `neiInventoryWidgets` hides Uralte Zauber stats and the Better Sleeping bar through
+  Dashboard while NEI shows its item panel. The saved positions stay intact.
+
 ## Controls
 
 * `controlCategories` groups Waila's enchanting shortcut with Waila and NoHotbarNeeded

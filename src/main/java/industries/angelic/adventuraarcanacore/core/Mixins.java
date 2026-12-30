@@ -22,6 +22,14 @@ public enum Mixins implements IMixins {
             "controlling.MixinShortcutTooltip",
             "controlling.MixinShortcutHighlight",
             "controlling.MixinShortcutSearch")),
+    NEI_INVENTORY_HUD(new MixinBuilder("Fit the status bars above NEI search").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("neiInventoryHud"))
+        .addClientMixins("minecraft.MixinInventoryBars")),
+    NEI_INVENTORY_WIDGETS(new MixinBuilder("Hide Dashboard widgets behind the NEI item panel").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .addRequiredMod(TargetMod.DASHBOARD)
+        .setApplyIf(() -> PatchSwitches.enabled("neiInventoryWidgets"))
+        .addClientMixins("nei.MixinInventoryWidgets")),
     NEI_KEY_MODIFIERS(new MixinBuilder("Show NEI modifiers on shortcut buttons").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CONTROLLING)
         .addRequiredMod(TargetMod.NEI)

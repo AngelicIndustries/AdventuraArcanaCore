@@ -34,6 +34,7 @@ import industries.angelic.adventuraarcanacore.compat.twilightforest.FireflyGlow;
 import industries.angelic.adventuraarcanacore.core.AetherBuild;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.gui.ButtonTextures;
+import industries.angelic.adventuraarcanacore.gui.MenuHud;
 import industries.angelic.adventuraarcanacore.sounds.CaveMoodFilter;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
 import industries.angelic.adventuraarcanacore.worktable.client.GuiWorktable;
@@ -63,6 +64,7 @@ public class ClientProxy extends CommonProxy {
             RenderingRegistry.registerBlockHandler(BlockPixieJar.renderId, pixieJars);
             ClientRegistry.bindTileEntitySpecialRenderer(TilePixieJar.class, pixieJars);
         }
+        MenuHud.register();
         MinecraftForge.EVENT_BUS.register(new CaveMoodFilter());
         if (Loader.isModLoaded("cookingforblockheads") && Loader.isModLoaded("saltymod")
             && PatchSwitches.enabled("toasterSaltedBread")) MinecraftForge.EVENT_BUS.register(new ToasterBreadLook());

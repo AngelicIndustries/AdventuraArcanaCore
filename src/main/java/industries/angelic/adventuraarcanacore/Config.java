@@ -280,6 +280,16 @@ public final class Config {
         patch(
             "keepForgeSplash",
             "Forge no longer turns its splash screen off in config/splash.properties when the game crashes while loading. The crash is still reported, and the splash can still be turned off by hand. Client only.");
+        patch("menuHud", "Hide the gameplay HUD behind settings, Controls and the mod list. Client only.");
+        patch(
+            "creativeHotbar",
+            "Hide the extra HUD hotbar while the Creative inventory shows its own slots. Client only.");
+        patch(
+            "neiInventoryHud",
+            "Hide the HUD hotbar behind NEI's centered search field and lower the status bars to clear the inventory. Client only.");
+        patch(
+            "neiInventoryWidgets",
+            "Hide Uralte Zauber stats and the Better Sleeping bar behind NEI's item panel. Requires Dashboard. Client only.");
         patch(
             "controlCategories",
             "Group Waila and miscellaneous controls, clarify Waila, Battlegear and Shoulder Surfing labels and hide Bogo Sorter's terminal search in Controlling when AE2 is absent. Client only.");
