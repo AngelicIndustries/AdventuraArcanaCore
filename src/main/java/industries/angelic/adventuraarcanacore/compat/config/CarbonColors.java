@@ -8,6 +8,7 @@ import net.minecraftforge.common.config.Property;
 
 import carbonconfiglib.gui.api.node.INode;
 import carbonconfiglib.gui.base.widgets.CarbonEditBox;
+import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 
 /** Keep the original Forge representation when Carbon creates a temporary text editor. */
 public final class CarbonColors {
@@ -27,6 +28,14 @@ public final class CarbonColors {
         if (path.startsWith("findit.") && path.endsWith(".general.ItemHighlightingColor")) return ColorFormat.ARGB;
         if (path.startsWith("bogosorter.") && path.endsWith(".general.buttonColor")) return ColorFormat.DECIMAL_ARGB;
         if (!AngelColorPicker.rgbAvailable()) return null;
+        if (path.equals("dashboard.editor.cfg.editor.hotbarNumberRGB") && PatchSwitches.enabled("dashboardHotbarRGB"))
+            return ColorFormat.HOTBAR_RGB;
+        if (path.startsWith("BetterAchievements.") && path.endsWith(".general." + property.getName())) {
+            return switch (property.getName()) {
+                case "canUnlockArrowColour", "cantUnlockArrowColour", "completeArrowColour" -> ColorFormat.ARROW_RGB;
+                default -> null;
+            };
+        }
         if (type.equals("industries.angelic.angellib.gui.ColorEntry$BareRgb")
             || path.startsWith("duradisplay.") && path.endsWith(".color.Color")) return ColorFormat.BARE_RGB;
         if (type.equals("industries.angelic.angellib.gui.ColorEntry$Rgb")) {
@@ -52,13 +61,22 @@ public final class CarbonColors {
     }
 
     public static int color(CarbonEditBox field, ColorFormat format) {
-        return format.parse(
+        return preview(
+            format,
             field.getState()
                 .getValue());
     }
 
+    private static int preview(ColorFormat format, String value) {
+        if (format == ColorFormat.HOTBAR_RGB && value.isEmpty()) return 0xFF000000 | HotbarColor.legacy();
+        return format.parse(value);
+    }
+
     public static void edit(CarbonEditBox field, ColorFormat format, Runnable beginEdit) {
-        int original = color(field, format);
+        String current = field.getState()
+            .getValue();
+        if (!format.canPick(current)) return;
+        int original = preview(format, current);
         AngelColorPicker.open(original, format.alpha, value -> {
             if (value == original) return;
             if (!field.isActive()) beginEdit.run();

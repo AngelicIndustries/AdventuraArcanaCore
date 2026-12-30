@@ -1,10 +1,20 @@
 package industries.angelic.adventuraarcanacore.compat.config;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
 public class ColorFormatTest {
+
+    @Test
+    public void hotbarRgbKeepsColorsThatOverlapChatIndices() {
+        roundTrip(ColorFormat.HOTBAR_RGB, "#000000", 0xFF000000);
+        roundTrip(ColorFormat.HOTBAR_RGB, "#00000F", 0xFF00000F);
+        roundTrip(ColorFormat.HOTBAR_RGB, "#123ABC", 0xFF123ABC);
+        roundTrip(ColorFormat.HOTBAR_RGB, "#FFFFFF", 0xFFFFFFFF);
+    }
 
     @Test
     public void keepRgbPrefixesAndLeadingZeroes() {
@@ -13,6 +23,19 @@ public class ColorFormatTest {
         roundTrip(ColorFormat.DECIMAL_RGB, "4159204", 0xFF3F76E4);
         assertEquals("#112233", ColorFormat.HASH_RGB.format(0x80112233));
         assertEquals(0xFF112233, ColorFormat.HASH_RGB.parse("112233"));
+    }
+
+    @Test
+    public void onlyOfferTheArrowPickerForLiteralColors() {
+        ColorFormat arrow = ColorFormat.ARROW_RGB;
+        assertTrue(arrow.canPick("#00aB9F"));
+        roundTrip(arrow, "#0012AB", 0xFF0012AB);
+        assertFalse(arrow.canPick("rainbow"));
+        assertFalse(arrow.canPick("rainbow;0.5;0.3;0.1"));
+        assertFalse(arrow.canPick("#00ff"));
+        assertFalse(arrow.canPick("#ZZ1122"));
+        assertFalse(arrow.canPick("112233"));
+        assertFalse(arrow.canPick("#AA112233"));
     }
 
     @Test

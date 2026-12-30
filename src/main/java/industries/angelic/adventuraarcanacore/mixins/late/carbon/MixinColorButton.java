@@ -53,7 +53,7 @@ public abstract class MixinColorButton extends ValueElement {
 
     @Inject(method = "setRightComponentsVisible", at = @At("TAIL"))
     private void aac$visibility(boolean visible, CallbackInfo ci) {
-        if (aac$picker != null) aac$picker.visible = visible;
+        if (!visible && aac$picker != null) aac$picker.visible = false;
     }
 
     @ModifyArg(
@@ -61,7 +61,11 @@ public abstract class MixinColorButton extends ValueElement {
         at = @At(value = "INVOKE", target = "Lcarbonconfiglib/gui/base/widgets/CarbonEditBox;setWidth(I)V"),
         index = 0)
     private int aac$spaceForPicker(int width) {
-        return aac$picker == null ? width : width - 23;
+        if (aac$picker == null) return width;
+        aac$picker.visible = text.getVisible() && aac$format.canPick(
+            text.getState()
+                .getValue());
+        return aac$picker.visible ? width - 23 : width;
     }
 
     @Inject(method = "renderRightPart", at = @At("TAIL"))

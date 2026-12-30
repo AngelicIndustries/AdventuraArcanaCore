@@ -10,11 +10,11 @@ import java.util.Map;
 /** Both config screens group the same properties without changing their saved paths. */
 public enum PatchGroup {
 
-    HUD("menuHud", "creativeHotbar", "creativeClearInventory", "salutationSuggestions", "inventoryChat",
-        "inventoryVitals", "inventoryPotionIcons", "inventoryPotionSidebar", "neiBookmarkPanel", "neiRecipeCounter",
-        "neiSubsetMenu", "neiSearchHint", "neiItemPanel", "neiInventoryHud", "neiInventoryWidgets", "neiItemZoomHint",
-        "neiPotionIds", "projectZuluBossBarConfig", "betterSleepingDashboard", "wailaChromaticGlState",
-        "wailaHideLiving", "wailaModNameSneaking", "wawlaLightLevelSneaking"),
+    HUD("menuHud", "dashboardHotbarRGB", "creativeHotbar", "creativeClearInventory", "salutationSuggestions",
+        "inventoryChat", "inventoryVitals", "inventoryPotionIcons", "inventoryPotionSidebar", "neiBookmarkPanel",
+        "neiRecipeCounter", "neiSubsetMenu", "neiSearchHint", "neiItemPanel", "neiInventoryHud", "neiInventoryWidgets",
+        "neiItemZoomHint", "neiPotionIds", "projectZuluBossBarConfig", "betterSleepingDashboard",
+        "wailaChromaticGlState", "wailaHideLiving", "wailaModNameSneaking", "wawlaLightLevelSneaking"),
     CONTROLS("controlCategories", "controlHints", "neiKeyModifiers", "controlConflicts", "creativeSearchKey",
         "neiItemZoomKey", "structureMemoryUnbindMark", "gaiaUnbindAchievements"),
     MENUS("mainMenuInfo", "worldListScrollbar", "worldListText", "resourcePackHeader", "neiColorPicker",
@@ -31,7 +31,8 @@ public enum PatchGroup {
     CARBON("carbonConfig", "carbonConfigKeys", "carbonValidation", "carbonArrayIndex", "carbonReload", "carbonRestarts",
         "carbonOriginalSettings", "carbonBackupReturn", "carbonFileIcons", "carbonListHover", "carbonHideLogo",
         "carbonBackground", "carbonPrompts", "carbonColumns", "carbonTooltips", "configColorPicker",
-        "carbonColorPicker", "carbonWrapLabels", "carbonTools", "carbonVisibility", "carbonLabels", "carbonFiles"),
+        "carbonColorPicker", "carbonSlotGrids", "carbonWrapLabels", "carbonTools", "carbonVisibility", "carbonLabels",
+        "carbonFiles"),
     EDITORS("carbonOlderPing", "carbonVrap", "carbonExpressionFace", "carbonArchaicFix", "carbonLLibrary", "carbonNEI",
         "carbonWaila", "carbonBattlegear", "carbonPlantMegaPack", "carbonDistantHorizons", "carbonDashboardWidgets",
         "carbonMobGroups"),

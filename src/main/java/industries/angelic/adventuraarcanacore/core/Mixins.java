@@ -98,6 +98,14 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.DASHBOARD)
         .setApplyIf(() -> PatchSwitches.enabled("neiInventoryWidgets"))
         .addClientMixins("nei.MixinInventoryWidgets")),
+    DASHBOARD_HOTBAR_RGB(new MixinBuilder("Allow RGB hotbar keys in Dashboard").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.DASHBOARD)
+        .setApplyIf(() -> PatchSwitches.enabled("dashboardHotbarRGB"))
+        .addClientMixins(
+            "dashboard.MixinHotbarConfig",
+            "dashboard.AccessorHotbarConfig",
+            "dashboard.MixinHotbarNumbers",
+            "dashboard.MixinHotbarSection")),
     INVENTORY_LEVEL(new MixinBuilder("Move Dashboard level numbers with inventory XP").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.DASHBOARD)
         .setApplyIf(() -> PatchSwitches.enabled("inventoryVitals"))
@@ -935,6 +943,10 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonColorPicker"))
         .addClientMixins("carbon.MixinForgeColor", "carbon.MixinColorButton")),
+    CARBON_SLOT_GRIDS(new MixinBuilder("Pick slot positions in Carbon").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonSlotGrids"))
+        .addClientMixins("carbon.MixinSlotGrid")),
     CARBON_ROWS(new MixinBuilder("Wrap long Carbon setting names").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonWrapLabels"))

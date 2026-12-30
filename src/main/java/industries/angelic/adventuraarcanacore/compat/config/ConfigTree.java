@@ -46,6 +46,9 @@ public final class ConfigTree extends ForgeRoot {
             for (Property property : category.getOrderedValues()) {
                 if (!filter || property.showInGui()) keys.add(property.getName());
             }
+            if (mod.equals("dashboard") && name.equals("editor") && keys.contains("hotbarNumberRGB")) {
+                keys.remove(PatchSwitches.enabled("dashboardHotbarRGB") ? "hotbarNumberColor" : "hotbarNumberRGB");
+            }
             if (filter && keys.isEmpty() && !category.isEmpty()) continue;
             boolean group = labels && mod.equals("mobrewind")
                 && name.equals("mobs")

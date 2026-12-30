@@ -1,20 +1,31 @@
 package industries.angelic.adventuraarcanacore.compat.config;
 
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 public enum ColorFormat {
 
     ARGB(true),
     HASH_RGB(false),
+    ARROW_RGB(false),
+    HOTBAR_RGB(false),
     BARE_RGB(false),
     HEX_RGB(false),
     DECIMAL_RGB(false),
     DECIMAL_ARGB(true);
 
+    private static final Pattern RGB_LITERAL = Pattern.compile("#[0-9a-fA-F]{6}");
+
     public final boolean alpha;
 
     ColorFormat(boolean alpha) {
         this.alpha = alpha;
+    }
+
+    // BetterAchievements also accepts rainbow expressions in the same property.
+    public boolean canPick(String value) {
+        return this != ARROW_RGB || RGB_LITERAL.matcher(value)
+            .matches();
     }
 
     public int parse(String value) {
@@ -25,7 +36,8 @@ public enum ColorFormat {
                 case DECIMAL_ARGB -> Integer.parseInt(s);
                 case HEX_RGB -> rgb(Integer.decode(s));
                 case BARE_RGB -> rgb(Integer.parseInt(s, 16));
-                case HASH_RGB -> rgb(Integer.parseInt(s.startsWith("#") ? s.substring(1) : s, 16));
+                case HASH_RGB, ARROW_RGB, HOTBAR_RGB -> rgb(
+                    Integer.parseInt(s.startsWith("#") ? s.substring(1) : s, 16));
                 case ARGB -> {
                     String hex = s.replaceFirst("^(#|0[xX])", "");
                     yield hex.length() == 8 ? Integer.parseUnsignedInt(hex, 16) : 0xFF000000;
@@ -48,7 +60,7 @@ public enum ColorFormat {
             case DECIMAL_RGB -> Integer.toString(value & 0xFFFFFF);
             case HEX_RGB -> String.format(Locale.ROOT, "0x%06X", value & 0xFFFFFF);
             case BARE_RGB -> String.format(Locale.ROOT, "%06X", value & 0xFFFFFF);
-            case HASH_RGB -> String.format(Locale.ROOT, "#%06X", value & 0xFFFFFF);
+            case HASH_RGB, ARROW_RGB, HOTBAR_RGB -> String.format(Locale.ROOT, "#%06X", value & 0xFFFFFF);
         };
     }
 }

@@ -630,7 +630,16 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 * `carbonColorPicker` adds the AngelLib picker beside Forge fields registered with AngelLib ColorEntry.
   Clicking a swatch opens the picker directly. Accepting a changed colour enables that row for editing.
   Waila and AET use decimal RGB, Bogo Sorter uses signed ARGB, and FindIt uses eight hex digits.
-  Older Ping Display keeps the 0x prefix. Carbon still owns undo and saving.
+  Older Ping Display keeps the 0x prefix. BetterAchievements arrow colors show swatches for
+  `#RRGGBB` values and leave the full field available for `rainbow` expressions.
+  Carbon still owns undo and saving.
+* `dashboardHotbarRGB` adds `hotbarNumberRGB` to Dashboard's editor.cfg. A blank value uses
+  the existing chat color. Carbon and Dashboard's hotbar editor open AngelLib's RGB picker.
+  Shift-click the color in Dashboard to reset it. The preview and the HUD share the same draw call.
+* `carbonSlotGrids` opens a 3x3 grid for Dashboard hotbar keys and DuraDisplay text.
+  Dashboard counts from the top left at 0. DuraDisplay follows the number pad.
+  Escape or Cancel leaves the setting alone.
+  With `carbonLabels`, DuraDisplay text, bar and color folders include the module name.
 * `carbonFiles` selects one populated instance per file and owner, corrects known temporary
   readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.
 * `carbonOriginalSettings` keeps Forge's original settings screen available from the

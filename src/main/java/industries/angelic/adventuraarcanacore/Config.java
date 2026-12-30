@@ -303,6 +303,7 @@ public final class Config {
         patch(
             "inventoryPotionSidebar",
             "Move ServerUtilities buttons above the player inventory when they cover potion effects. Client only.");
+        patch("dashboardHotbarRGB", "Allow any RGB color for Dashboard hotbar keys. Client only.");
         patch("neiColorPicker", "Add AngelLib color swatches beside NEI color fields. Client only.");
         patch("neiOptionRows", "Fit NEI settings into narrow windows and align tooltips with their rows. Client only.");
         patch("neiOptionsBackground", "Use Clear My Background in NEI options and editors. Client only.");
@@ -534,6 +535,7 @@ public final class Config {
             "configColorPicker",
             "Show AngelLib color pickers for the button hover and loading bar colors. Client only.");
         patch("carbonColorPicker", "Show AngelLib colour pickers beside supported Carbon color settings. Client only.");
+        patch("carbonSlotGrids", "Pick Dashboard and DuraDisplay text positions from grids. Client only.");
         patch("carbonWrapLabels", "Wrap long setting names onto two lines in Carbon. Client only.");
         patch("carbonTools", "Open mod tools such as HUD, font and sound editors directly from Carbon. Client only.");
         patch("carbonVisibility", "Hide settings and categories that mods mark as hidden in Forge. Client only.");
