@@ -16,6 +16,14 @@ public class ColorFormatTest {
     }
 
     @Test
+    public void bareRgbUsesLiteralHexWithoutPrefixes() {
+        roundTrip(ColorFormat.BARE_RGB, "00FF00", 0xFF00FF00);
+        assertEquals(0xFF00FF00, ColorFormat.BARE_RGB.parse("ff00"));
+        assertEquals(0xFF000ABC, ColorFormat.BARE_RGB.parse("abc"));
+        assertEquals("001122", ColorFormat.BARE_RGB.format(0x80001122));
+    }
+
+    @Test
     public void preserveSignedAndTransparentColors() {
         roundTrip(ColorFormat.DECIMAL_ARGB, "-1", 0xFFFFFFFF);
         roundTrip(ColorFormat.DECIMAL_ARGB, "-2147483648", 0x80000000);

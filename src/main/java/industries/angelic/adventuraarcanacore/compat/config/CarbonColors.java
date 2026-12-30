@@ -27,6 +27,8 @@ public final class CarbonColors {
         if (path.startsWith("findit.") && path.endsWith(".general.ItemHighlightingColor")) return ColorFormat.ARGB;
         if (path.startsWith("bogosorter.") && path.endsWith(".general.buttonColor")) return ColorFormat.DECIMAL_ARGB;
         if (!AngelColorPicker.rgbAvailable()) return null;
+        if (type.equals("industries.angelic.angellib.gui.ColorEntry$BareRgb")
+            || path.startsWith("duradisplay.") && path.endsWith(".color.Color")) return ColorFormat.BARE_RGB;
         if (type.equals("industries.angelic.angellib.gui.ColorEntry$Rgb")) {
             if (property.getType() == Property.Type.INTEGER) return ColorFormat.DECIMAL_RGB;
             return property.getDefault()
