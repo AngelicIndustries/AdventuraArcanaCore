@@ -39,6 +39,10 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.SERVER_UTILITIES)
         .setApplyIf(() -> PatchSwitches.enabled("inventoryPotionSidebar"))
         .addClientMixins("serverutilities.AccessorSidebarButton", "serverutilities.MixinPotionSidebar")),
+    NEI_ITEM_PANEL(new MixinBuilder("Fit page counts and quantities in narrow NEI panels").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiItemPanel"))
+        .addClientMixins("nei.MixinItemPanel", "nei.MixinQuantityLayout", "nei.MixinQuantityHint")),
     NEI_INVENTORY_HUD(new MixinBuilder("Fit the status bars above NEI search").setPhase(Phase.EARLY)
         .setApplyIf(() -> PatchSwitches.enabled("neiInventoryHud") || PatchSwitches.enabled("inventoryVitals"))
         .addClientMixins("minecraft.MixinInventoryBars")),

@@ -297,6 +297,9 @@ public final class Config {
             "inventoryPotionSidebar",
             "Move ServerUtilities buttons above the player inventory when they cover potion effects. Client only.");
         patch(
+            "neiItemPanel",
+            "Keep NEI page counts clear of the grouping button and fit the quantity hint in narrow inventories. Client only.");
+        patch(
             "neiInventoryHud",
             "Hide the HUD hotbar behind NEI's centered search field and lower the status bars to clear the inventory. Client only.");
         patch(

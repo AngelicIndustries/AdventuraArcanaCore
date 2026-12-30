@@ -11,9 +11,9 @@ import java.util.Map;
 public enum PatchGroup {
 
     HUD("menuHud", "creativeHotbar", "creativeClearInventory", "inventoryChat", "inventoryVitals",
-        "inventoryPotionIcons", "inventoryPotionSidebar", "neiInventoryHud", "neiInventoryWidgets", "neiItemZoomHint",
-        "neiPotionIds", "projectZuluBossBarConfig", "betterSleepingDashboard", "wailaChromaticGlState",
-        "wailaHideLiving", "wailaModNameSneaking", "wawlaLightLevelSneaking"),
+        "inventoryPotionIcons", "inventoryPotionSidebar", "neiItemPanel", "neiInventoryHud", "neiInventoryWidgets",
+        "neiItemZoomHint", "neiPotionIds", "projectZuluBossBarConfig", "betterSleepingDashboard",
+        "wailaChromaticGlState", "wailaHideLiving", "wailaModNameSneaking", "wawlaLightLevelSneaking"),
     CONTROLS("controlCategories", "controlHints", "neiKeyModifiers", "controlConflicts", "creativeSearchKey",
         "neiItemZoomKey", "structureMemoryUnbindMark", "gaiaUnbindAchievements"),
     MENUS("mainMenuInfo", "worldListScrollbar", "worldListText", "resourcePackHeader", "pmpListBackground",

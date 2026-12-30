@@ -82,6 +82,11 @@ public class ButtonTexturesTest {
             tile,
             ButtonStyle.DEFAULT);
         for (int y : new int[] { 4, 24, 44, 64 }) assertEquals(0xFFCCCCCC, styled.getRGB(10, y));
+        sheet.setRGB(201, 47, 0xFF123456);
+        assertEquals(
+            0xFF123456,
+            ButtonTextures.cookingButtons(sheet, tile, ButtonStyle.DEFAULT)
+                .getRGB(201, 47));
         BufferedImage catalogue = sheet.getSubimage(0, 0, 200, 20);
         for (String suffix : new String[] { "", "_highlighted", "_disabled" }) {
             ResourceLocation key = new ResourceLocation(
@@ -98,11 +103,16 @@ public class ButtonTexturesTest {
         Configuration config = new Configuration();
         assertTrue(ButtonStyle.read(config).catalogue);
         assertTrue(ButtonStyle.read(config).serverUtilities);
+        assertTrue(ButtonStyle.read(config).cookingForBlockheads);
         config.get("buttons", "serverUtilities", true)
             .set(false);
         ButtonStyle style = ButtonStyle.read(config);
         assertTrue(style.catalogue);
         assertFalse(style.serverUtilities);
+        assertTrue(style.cookingForBlockheads);
+        config.get("buttons", "cookingForBlockheads", true)
+            .set(false);
+        assertFalse(ButtonStyle.read(config).cookingForBlockheads);
         assertTrue(style.enabled);
     }
 

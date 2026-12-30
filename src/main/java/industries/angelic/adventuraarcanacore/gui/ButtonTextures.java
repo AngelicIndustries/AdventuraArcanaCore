@@ -29,6 +29,9 @@ public final class ButtonTextures {
     private static final ResourceLocation SERVER_UTILITIES = new ResourceLocation(
         "serverutilities",
         "textures/gui/widgets.png");
+    private static final ResourceLocation COOKING = new ResourceLocation(
+        "cookingforblockheads",
+        "textures/gui/gui.png");
     private static final String CATALOGUE_WIDGET = "textures/gui/sprites/widget/";
     private static final ResourceLocation CATALOGUE = new ResourceLocation(
         "catalogue",
@@ -63,7 +66,7 @@ public final class ButtonTextures {
         TextureManager manager = Minecraft.getMinecraft()
             .getTextureManager();
         for (ResourceLocation key : new ResourceLocation[] { WIDGETS, WAYSTONES, PANORAMA, RESOURCIFY, SERVER_UTILITIES,
-            CATALOGUE, CATALOGUE_HOVER, CATALOGUE_DISABLED }) {
+            COOKING, CATALOGUE, CATALOGUE_HOVER, CATALOGUE_DISABLED }) {
             ITextureObject texture = manager.getTexture(key);
             if (texture instanceof SimpleTexture) manager.loadTexture(key, texture);
         }
@@ -73,10 +76,12 @@ public final class ButtonTextures {
         boolean widgets = WIDGETS.equals(location);
         boolean waystones = WAYSTONES.equals(location);
         boolean serverUtilities = SERVER_UTILITIES.equals(location);
+        boolean cooking = COOKING.equals(location);
         boolean catalogue = CATALOGUE.equals(location) || CATALOGUE_HOVER.equals(location)
             || CATALOGUE_DISABLED.equals(location);
         if (!widgets && !waystones
             && !serverUtilities
+            && !cooking
             && !catalogue
             && !PANORAMA.equals(location)
             && !RESOURCIFY.equals(location)) return sheet;
@@ -84,6 +89,8 @@ public final class ButtonTextures {
         if (!style.enabled || sheet == null) return sheet;
         if (catalogue) {
             if (!style.catalogue || sheet.getWidth() != 200 || sheet.getHeight() != 20) return sheet;
+        } else if (cooking) {
+            if (!style.cookingForBlockheads || sheet.getWidth() != 256 || sheet.getHeight() != 256) return sheet;
         } else if (serverUtilities) {
             if (!style.serverUtilities || sheet.getWidth() != 256 || sheet.getHeight() != 256) return sheet;
         } else if (widgets) {
@@ -96,6 +103,7 @@ public final class ButtonTextures {
             BufferedImage tile = ImageIO.read(stream);
             if (tile == null) throw new IOException("Not an image");
             try {
+                if (cooking) return cookingButtons(sheet, tile, style);
                 if (serverUtilities || catalogue) return modButtons(location, sheet, tile, style);
                 return widgets ? render(sheet, tile, style) : icons(sheet, tile, style, waystones);
             } finally {
@@ -137,6 +145,42 @@ public final class ButtonTextures {
         int expected) {
         if (Arrays.hashCode(out.getRGB(0, y, 200, 20, null, 0, 200)) == expected)
             draw(out, tile, style, 0, y, 200, 20, 1, state, 0);
+    }
+
+    // Each row has a blank face matching the background behind each baked sorting glyph.
+    static BufferedImage cookingButtons(BufferedImage sheet, BufferedImage tile, ButtonStyle style) {
+        BufferedImage out = copy(sheet);
+        int[][] hashes = { { 0x7100E0CF, 0x3220D63D, 0x81F60057 }, // blank, normal / hovered / disabled
+            { 0x3AE02DBF, 0xED3B6610, 0xDEB4F94D }, // name
+            { 0x9406278D, 0x855A244C, 0x3C6FCC6A }, // hunger
+            { 0x379924CB, 0x28ED218A, 0x6C0B54A8 }, // saturation
+            { 0x7E6FF9A7, 0x22EC69D6, 0x8C89EE1B } // Spice of Life
+        };
+        for (int row = 0; row < 3; row++) {
+            int state = (row + 1) % 3;
+            int ink = row == 0 ? 0xFFFFFF : row == 1 ? 0xFFFFA0 : 0xB0B0B0;
+            int[] blank = sheet.getRGB(176, row * 20, 20, 20, null, 0, 20);
+            if (Arrays.hashCode(blank) != hashes[0][row]) continue;
+            for (int icon = 1; icon < hashes.length; icon++) {
+                int x = icon == 4 ? 176 : 176 + icon * 20;
+                int y = row * 20 + (icon == 4 ? 60 : 0);
+                int[] sprite = sheet.getRGB(x, y, 20, 20, null, 0, 20);
+                if (Arrays.hashCode(sprite) != hashes[icon][row]) continue;
+                draw(out, tile, style, x, y, 20, 20, 1, state, 0);
+                for (int i = 0; i < sprite.length; i++) {
+                    int pixel = sprite[i];
+                    if (pixel == blank[i]) continue;
+                    int u = x + i % 20, v = y + i / 20;
+                    if (icon == 1) {
+                        // Recover the coverage of the antialiased black A from the matching blue channel.
+                        int alpha = 255 - (pixel & 255) * 255 / (blank[i] & 255);
+                        pixel = blend(out.getRGB(u, v), ink, alpha);
+                    } else if (icon == 4 && pixel == 0xFF424242) pixel = 0xFF000000 | ink;
+                    out.setRGB(u, v, pixel);
+                }
+            }
+        }
+        return out;
     }
 
     private static BufferedImage copy(BufferedImage sheet) {

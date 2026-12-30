@@ -24,16 +24,18 @@ public final class ButtonStyle {
     final boolean stoneWaystoneEntries;
     final boolean catalogue;
     final boolean serverUtilities;
+    final boolean cookingForBlockheads;
     final String texture;
     final int hoverColor;
     final int hoverOpacity;
 
     ButtonStyle(boolean enabled, String texture, String color, int opacity) {
-        this(enabled, texture, color, opacity, true, true, true);
+        this(enabled, texture, color, opacity, true, true, true, true);
     }
 
     private ButtonStyle(boolean enabled, String texture, String color, int opacity, boolean stoneWaystoneEntries,
-        boolean catalogue, boolean serverUtilities) {
+        boolean catalogue, boolean serverUtilities, boolean cookingForBlockheads) {
+        this.cookingForBlockheads = cookingForBlockheads;
         this.catalogue = catalogue;
         this.serverUtilities = serverUtilities;
         this.stoneWaystoneEntries = stoneWaystoneEntries;
@@ -79,6 +81,12 @@ public final class ButtonStyle {
                 CATEGORY,
                 true,
                 "Apply the button texture to ServerUtilities. Keep status colors.",
-                KEY + ".serverUtilities"));
+                KEY + ".serverUtilities"),
+            config.getBoolean(
+                "cookingForBlockheads",
+                CATEGORY,
+                true,
+                "Apply the button texture to Cooking for Blockheads sorting controls and brighten dark icons.",
+                KEY + ".cookingForBlockheads"));
     }
 }
