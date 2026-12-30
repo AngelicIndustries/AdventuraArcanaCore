@@ -55,6 +55,22 @@ public class ColorFormatTest {
     }
 
     @Test
+    public void matchModularUiDebugColorParsing() {
+        ColorFormat debug = ColorFormat.MODULAR_ARGB;
+        assertTrue(debug.alpha);
+        assertTrue(debug.canPick("#00ffaa"));
+        assertFalse(debug.canPick("red"));
+        assertFalse(debug.canPick("#1234567"));
+        assertFalse(debug.canPick("12345678"));
+        roundTrip(debug, "#DCB42873", 0xDCB42873);
+        roundTrip(debug, "#010002FF", 0x010002FF);
+        roundTrip(debug, "#00000000", 0);
+        assertEquals(0xFF00FFAA, debug.parse("#00ffaa"));
+        assertEquals(0xFF112233, debug.parse("#00112233"));
+        assertEquals("#00000000", debug.format(0x00112233));
+    }
+
+    @Test
     public void incompleteEditsHaveASafePreview() {
         for (ColorFormat format : ColorFormat.values()) {
             assertEquals(0xFF000000, format.parse(""));

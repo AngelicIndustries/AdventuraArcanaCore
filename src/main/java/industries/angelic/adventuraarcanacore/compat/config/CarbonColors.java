@@ -29,10 +29,16 @@ public final class CarbonColors {
             && (path.equals("angelica.angelica-modules.cfg.general.menuBlurGradientTopColor")
                 || path.equals("angelica.angelica-modules.cfg.general.menuBlurGradientBottomColor")))
             return ColorFormat.ARGB;
+        if (property.getType() == Property.Type.STRING
+            && (path.equals("modularui2.modularui2.cfg.general.debugOutlineColor")
+                || path.equals("modularui2.modularui2.cfg.general.debugTextColor")))
+            return ColorFormat.MODULAR_ARGB;
         if (path.startsWith("findit.") && path.endsWith(".general.ItemHighlightingColor")) return ColorFormat.ARGB;
         if (path.startsWith("bogosorter.") && path.endsWith(".general.buttonColor")) return ColorFormat.DECIMAL_ARGB;
         if (!AngelColorPicker.rgbAvailable()) return null;
-        if (property.getType() == Property.Type.INTEGER && NetherColors.biome(path, property.getName()) != null)
+        if (property.getType() == Property.Type.INTEGER
+            && (path.equals("BiblioCraft.BiblioCraft.cfg.text colors.ReadingGlassesTextColor")
+                || NetherColors.biome(path, property.getName()) != null))
             return ColorFormat.DECIMAL_RGB;
         if (path.equals("dashboard.editor.cfg.editor.hotbarNumberRGB") && PatchSwitches.enabled("dashboardHotbarRGB"))
             return ColorFormat.HOTBAR_RGB;

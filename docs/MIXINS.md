@@ -636,6 +636,9 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   use the biome name before the comma because the original keys include an equals sign.
   Carbon shows the default in hex and decimal and marks these colors for a game restart.
   Angelica menu blur gradients keep all eight ARGB digits, including opacity.
+  BiblioCraft reading glasses use decimal RGB. Modular UI debug colors accept #RRGGBB and
+  #AARRGGBB. Named colors keep the text editor. Fully transparent picks save as #00000000
+  because Modular UI treats other zero-alpha values as opaque.
   Carbon still owns undo and saving.
 * `dashboardHotbarRGB` adds `hotbarNumberRGB` to Dashboard's editor.cfg. A blank value uses
   the existing chat color. Carbon and Dashboard's hotbar editor open AngelLib's RGB picker.
