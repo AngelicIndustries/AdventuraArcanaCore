@@ -748,8 +748,8 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CARBON_CONFIG)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonValidation"))
         .addClientMixins(
-            "carbon.MixinCarbonDoubleSlider",
             "carbon.MixinForgeConstraints",
+            "carbon.MixinCarbonDoubleSlider",
             "carbon.MixinForgeEmptyString",
             "carbon.MixinForgeArrayControls",
             "carbon.MixinForgeBlankRows",
