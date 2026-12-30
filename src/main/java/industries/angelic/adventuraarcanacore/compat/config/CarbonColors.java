@@ -1,50 +1,67 @@
 package industries.angelic.adventuraarcanacore.compat.config;
 
-import java.util.Collections;
-import java.util.Locale;
-import java.util.Set;
+import java.util.Map;
 import java.util.WeakHashMap;
-import java.util.function.IntConsumer;
 import java.util.regex.Pattern;
+
+import net.minecraftforge.common.config.Property;
 
 import carbonconfiglib.gui.api.node.INode;
 import carbonconfiglib.gui.base.widgets.CarbonEditBox;
 
-/** Carbon strips the Forge entry class when creating its text widgets. Track just those nodes. */
+/** Keep the original Forge representation when Carbon creates a temporary text editor. */
 public final class CarbonColors {
 
-    // Virtual Forge properties can opt into a swatch even without an entry class.
     public static final Pattern ARGB = Pattern.compile("[0-9A-Fa-f]{8}");
-
-    private static final Set<INode> colors = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Map<INode, ColorFormat> colors = new WeakHashMap<>();
 
     private CarbonColors() {}
 
-    public static void register(INode node) {
-        if (AngelColorPicker.available()) colors.add(node);
+    public static ColorFormat format(Property property, String path) {
+        if (property.isList() || !AngelColorPicker.available()) return null;
+        Class<?> entry = property.getConfigEntryClass();
+        String type = entry == null ? "" : entry.getName();
+        if (property.getValidationPattern() == ARGB || LLibrarySettings.isAccent(property)
+            || type.equals("industries.angelic.angellib.gui.ColorEntry")) return ColorFormat.ARGB;
+
+        if (path.startsWith("findit.") && path.endsWith(".general.ItemHighlightingColor")) return ColorFormat.ARGB;
+        if (path.startsWith("bogosorter.") && path.endsWith(".general.buttonColor")) return ColorFormat.DECIMAL_ARGB;
+        if (!AngelColorPicker.rgbAvailable()) return null;
+        if (type.equals("industries.angelic.angellib.gui.ColorEntry$Rgb")) {
+            if (property.getType() == Property.Type.INTEGER) return ColorFormat.DECIMAL_RGB;
+            return property.getDefault()
+                .startsWith("0x") ? ColorFormat.HEX_RGB : ColorFormat.HASH_RGB;
+        }
+        if (path.startsWith("Waila.") && path.contains(".general.waila.cfg.")) {
+            return switch (property.getName()) {
+                case "waila.cfg.bgcolor", "waila.cfg.fontcolor", "waila.cfg.gradient1", "waila.cfg.gradient2" -> ColorFormat.DECIMAL_RGB;
+                default -> null;
+            };
+        }
+        return null;
     }
 
-    public static boolean supports(INode node) {
-        return colors.contains(node);
+    public static void register(INode node, ColorFormat format) {
+        if (format != null) colors.put(node, format);
     }
 
-    public static int color(CarbonEditBox field) {
-        String hex = field.getState()
-            .getValue()
-            .trim()
-            .replaceFirst("^(#|0[xX])", "");
-        return hex.matches("[a-fA-F0-9]{8}") ? (int) Long.parseLong(hex, 16) : 0xFF000000;
+    public static ColorFormat format(INode node) {
+        return colors.get(node);
     }
 
-    public static void edit(CarbonEditBox field, Runnable beginEdit) {
-        int original = color(field);
-        IntConsumer apply = value -> {
+    public static int color(CarbonEditBox field, ColorFormat format) {
+        return format.parse(
+            field.getState()
+                .getValue());
+    }
+
+    public static void edit(CarbonEditBox field, ColorFormat format, Runnable beginEdit) {
+        int original = color(field, format);
+        AngelColorPicker.open(original, format.alpha, value -> {
             if (value == original) return;
-            // Carbon stores edits in a temporary node. Leave the row untouched on Cancel.
             if (!field.isActive()) beginEdit.run();
             field.getState()
-                .setValue(String.format(Locale.ROOT, "%08X", value));
-        };
-        AngelColorPicker.open(original, apply);
+                .setValue(format.format(value));
+        });
     }
 }

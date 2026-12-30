@@ -527,7 +527,10 @@ public final class Config {
         patch(
             "carbonTooltips",
             "Hide redundant keys and fit descriptions to the footer at normal text size or smaller. Client only.");
-        patch("carbonColorPicker", "Show AngelLib colour pickers beside supported Carbon text fields. Client only.");
+        patch(
+            "configColorPicker",
+            "Show AngelLib color pickers for the button hover and loading bar colors. Client only.");
+        patch("carbonColorPicker", "Show AngelLib colour pickers beside supported Carbon color settings. Client only.");
         patch("carbonWrapLabels", "Wrap long setting names onto two lines in Carbon. Client only.");
         patch("carbonTools", "Open mod tools such as HUD, font and sound editors directly from Carbon. Client only.");
         patch("carbonVisibility", "Hide settings and categories that mods mark as hidden in Forge. Client only.");

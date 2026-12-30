@@ -623,9 +623,12 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   share the same entries. Saving runs Distant Horizons' UI callbacks and writes its own TOML file.
   With `carbonOriginalSettings` enabled, the anvil opens the original Distant Horizons screen.
 * `carbonFileIcons` clears the previous tint before Carbon draws a file icon at the top of a scrolled list.
+* `configColorPicker` adds RGB swatches for the hover and loading bar colors in the Forge settings.
+  Both keep their six-digit hex format. Hover opacity stays separate.
 * `carbonColorPicker` adds the AngelLib picker beside Forge fields registered with AngelLib ColorEntry.
   Clicking a swatch opens the picker directly. Accepting a changed colour enables that row for editing.
-  Carbon still owns undo and saving.
+  Waila and AET use decimal RGB, Bogo Sorter uses signed ARGB, and FindIt uses eight hex digits.
+  Older Ping Display keeps the 0x prefix. Carbon still owns undo and saving.
 * `carbonFiles` selects one populated instance per file and owner, corrects known temporary
   readers, and includes early Et Futurum, Gaia Blossom and lwjgl3ify settings.
 * `carbonOriginalSettings` keeps Forge's original settings screen available from the

@@ -5,6 +5,7 @@ import net.minecraft.item.Item;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
+import cpw.mods.fml.client.config.GuiConfigEntries;
 import cpw.mods.fml.client.event.ConfigChangedEvent;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -46,9 +47,29 @@ public class ClientProxy extends CommonProxy {
 
     private PixieJarRenderer pixieJars;
 
+    private static void registerColorPickers() {
+        if (!PatchSwitches.enabled("configColorPicker") || !Loader.isModLoaded("angellib")) return;
+        try {
+            Class<? extends GuiConfigEntries.IConfigEntry> entry = Class
+                .forName("industries.angelic.angellib.gui.ColorEntry$Rgb")
+                .asSubclass(GuiConfigEntries.IConfigEntry.class);
+            Config.getRawConfig()
+                .getCategory(Config.Categories.BUTTONS)
+                .get("hoverColor")
+                .setConfigEntryClass(entry);
+            Config.getRawConfig()
+                .getCategory(Config.Categories.LOADING_WIDGET)
+                .get("barColor")
+                .setConfigEntryClass(entry);
+        } catch (ClassNotFoundException | LinkageError unavailable) {
+            // Older AngelLib versions keep the original hex fields.
+        }
+    }
+
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        registerColorPickers();
         if (Loader.isModLoaded("catalogue") && PatchSwitches.enabled("catalogueMetadata")) LicenseIcons.register();
         // Its own class, so nothing of Salamander's is loaded when the giraffe is off or Salamander is missing
         if (industries.angelic.adventuraarcanacore.giraffe.Giraffes.enabled())

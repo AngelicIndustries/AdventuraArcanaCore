@@ -717,6 +717,7 @@ adventuraarcanacore.config.carbonColumns=Fit columns to the screen
 adventuraarcanacore.config.carbonBackground=Use Clear My Background in Carbon
 adventuraarcanacore.config.carbonDashboardWidgets=Hide UZ stats and the sleep bar in Carbon
 adventuraarcanacore.config.carbonTooltips=Simplify Carbon tooltips
+adventuraarcanacore.config.configColorPicker=Pick button and loading bar colors with AngelLib
 adventuraarcanacore.config.carbonColorPicker=Show AngelLib colour pickers in Carbon
 adventuraarcanacore.config.carbonWrapLabels=Wrap long Carbon labels
 adventuraarcanacore.config.carbonTools=Show mod tools in Carbon

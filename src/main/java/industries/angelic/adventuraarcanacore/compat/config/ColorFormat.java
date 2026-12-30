@@ -1,0 +1,51 @@
+package industries.angelic.adventuraarcanacore.compat.config;
+
+import java.util.Locale;
+
+public enum ColorFormat {
+
+    ARGB(true),
+    HASH_RGB(false),
+    HEX_RGB(false),
+    DECIMAL_RGB(false),
+    DECIMAL_ARGB(true);
+
+    public final boolean alpha;
+
+    ColorFormat(boolean alpha) {
+        this.alpha = alpha;
+    }
+
+    public int parse(String value) {
+        String s = value.trim();
+        try {
+            return switch (this) {
+                case DECIMAL_RGB -> rgb(Integer.parseInt(s));
+                case DECIMAL_ARGB -> Integer.parseInt(s);
+                case HEX_RGB -> rgb(Integer.decode(s));
+                case HASH_RGB -> rgb(Integer.parseInt(s.startsWith("#") ? s.substring(1) : s, 16));
+                case ARGB -> {
+                    String hex = s.replaceFirst("^(#|0[xX])", "");
+                    yield hex.length() == 8 ? Integer.parseUnsignedInt(hex, 16) : 0xFF000000;
+                }
+            };
+        } catch (NumberFormatException incomplete) {
+            // The swatch is also drawn while a number is being typed.
+            return 0xFF000000;
+        }
+    }
+
+    private static int rgb(int value) {
+        return value < 0 || value > 0xFFFFFF ? 0xFF000000 : value | 0xFF000000;
+    }
+
+    public String format(int value) {
+        return switch (this) {
+            case ARGB -> String.format(Locale.ROOT, "%08X", value);
+            case DECIMAL_ARGB -> Integer.toString(value);
+            case DECIMAL_RGB -> Integer.toString(value & 0xFFFFFF);
+            case HEX_RGB -> String.format(Locale.ROOT, "0x%06X", value & 0xFFFFFF);
+            case HASH_RGB -> String.format(Locale.ROOT, "#%06X", value & 0xFFFFFF);
+        };
+    }
+}
