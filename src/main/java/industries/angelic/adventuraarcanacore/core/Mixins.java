@@ -835,6 +835,14 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CLEAR_MY_BACKGROUND)
         .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonBackground"))
         .addClientMixins("carbon.MixinCarbonBackground")),
+    CARBON_PROMPTS(new MixinBuilder("Make Carbon confirmations legible").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonPrompts"))
+        .addClientMixins("carbon.MixinCarbonPrompt")),
+    CARBON_COLUMNS(new MixinBuilder("Fit nested Carbon categories to the screen").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CARBON_CONFIG)
+        .setApplyIf(() -> PatchSwitches.enabled("carbonConfig") && PatchSwitches.enabled("carbonColumns"))
+        .addClientMixins("carbon.MixinCarbonColumns")),
     CARBON_DASHBOARD_WIDGETS(
         new MixinBuilder("Hide UZ stats and the sleep bar behind Carbon settings").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.CARBON_CONFIG)

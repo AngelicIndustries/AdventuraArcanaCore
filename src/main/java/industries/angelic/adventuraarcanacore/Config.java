@@ -491,7 +491,11 @@ public final class Config {
         patch("carbonWheel", "Use lwjgl3ify wheel units on Carbon screens. Client only.");
         patch("carbonListHover", "Check only the hovered Carbon row for tooltips and wheel input. Client only.");
         patch("carbonHideLogo", "Remove the top left Carbon mod page button. Client only.");
-        patch("carbonBackground", "Use Clear My Background behind Carbon settings. Client only.");
+        patch("carbonBackground", "Use Clear My Background behind Carbon settings and dropdowns. Client only.");
+        patch("carbonPrompts", "Use white shadowed text on Carbon restart and confirmation screens. Client only.");
+        patch(
+            "carbonColumns",
+            "Give Carbon labels more room. Show at most two columns on narrow screens. Client only.");
         patch(
             "carbonDashboardWidgets",
             "Hide Uralte Zauber stats and the Better Sleeping bar while a Carbon Config screen is open. Requires Dashboard. Client only.");

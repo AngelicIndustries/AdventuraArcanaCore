@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import carbonconfiglib.gui.api.background.BackgroundTexture;
 import carbonconfiglib.gui.base.helpers.GuiUtils;
 import carbonconfiglib.gui.base.screen.BaseCarbonScreen;
+import carbonconfiglib.gui.base.screen.LayeredScreen;
 
 @Mixin(value = GuiUtils.class, remap = false)
 public abstract class MixinCarbonBackground {
@@ -24,7 +25,7 @@ public abstract class MixinCarbonBackground {
     private static void aac$keepBackground(int left, int right, int top, int bottom, float scroll,
         BackgroundTexture texture, CallbackInfo ci) {
         GuiScreen screen = Minecraft.getMinecraft().currentScreen;
-        if (screen instanceof BaseCarbonScreen && left == 0
+        if ((screen instanceof BaseCarbonScreen || screen instanceof LayeredScreen) && left == 0
             && right == screen.width
             && top == 0
             && bottom == screen.height) ci.cancel();
@@ -33,7 +34,8 @@ public abstract class MixinCarbonBackground {
     @Inject(method = "renderListOverlay", at = @At("HEAD"), cancellable = true)
     private static void aac$shadeList(int left, int right, int top, int bottom, int width, int height,
         BackgroundTexture texture, CallbackInfo ci) {
-        if (!(Minecraft.getMinecraft().currentScreen instanceof BaseCarbonScreen)) return;
+        GuiScreen screen = Minecraft.getMinecraft().currentScreen;
+        if (!(screen instanceof BaseCarbonScreen || screen instanceof LayeredScreen)) return;
         Gui.drawRect(left, top, right, bottom, 0x60000000);
         ci.cancel();
     }

@@ -560,8 +560,12 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   the current pointer position to find its target. Both avoid asking every row to scan
   the preceding rows to figure out whether it is under the cursor.
 * `carbonHideLogo` removes the top left Carbon mod page button and its click target.
-* `carbonBackground` keeps Clear My Background visible under the settings list and toolbar
+* `carbonBackground` keeps Clear My Background visible under the settings list, toolbar and dropdowns
   when both mods are loaded. Carbon still draws its list shadows and controls.
+* `carbonPrompts` uses white text with a shadow for restart and confirmation messages.
+* `carbonColumns` gives nested folders more room while reserving space for value editors.
+  Below 660 scaled pixels it uses Carbon's two-column navigation. Wider screens
+  keep the user's layout preference.
 * `carbonDashboardWidgets` hides Dashboard's `uraltezauber:magic_stats` and
   `bettersleeping:sleep_bar` on Carbon screens. Closing settings restores their usual
   visibility without changing the HUD layout. The sleep bar uses `betterSleepingDashboard`.
