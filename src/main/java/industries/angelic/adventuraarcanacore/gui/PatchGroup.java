@@ -10,11 +10,11 @@ import java.util.Map;
 /** Both config screens group the same properties without changing their saved paths. */
 public enum PatchGroup {
 
-    HUD("menuHud", "creativeHotbar", "creativeClearInventory", "inventoryChat", "inventoryVitals",
-        "inventoryPotionIcons", "inventoryPotionSidebar", "neiBookmarkPanel", "neiRecipeCounter", "neiSubsetMenu",
-        "neiSearchHint", "neiItemPanel", "neiInventoryHud", "neiInventoryWidgets", "neiItemZoomHint", "neiPotionIds",
-        "projectZuluBossBarConfig", "betterSleepingDashboard", "wailaChromaticGlState", "wailaHideLiving",
-        "wailaModNameSneaking", "wawlaLightLevelSneaking"),
+    HUD("menuHud", "creativeHotbar", "creativeClearInventory", "salutationSuggestions", "inventoryChat",
+        "inventoryVitals", "inventoryPotionIcons", "inventoryPotionSidebar", "neiBookmarkPanel", "neiRecipeCounter",
+        "neiSubsetMenu", "neiSearchHint", "neiItemPanel", "neiInventoryHud", "neiInventoryWidgets", "neiItemZoomHint",
+        "neiPotionIds", "projectZuluBossBarConfig", "betterSleepingDashboard", "wailaChromaticGlState",
+        "wailaHideLiving", "wailaModNameSneaking", "wawlaLightLevelSneaking"),
     CONTROLS("controlCategories", "controlHints", "neiKeyModifiers", "controlConflicts", "creativeSearchKey",
         "neiItemZoomKey", "structureMemoryUnbindMark", "gaiaUnbindAchievements"),
     MENUS("mainMenuInfo", "worldListScrollbar", "worldListText", "resourcePackHeader", "neiColorPicker",

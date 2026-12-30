@@ -43,6 +43,7 @@ public enum TargetMod implements ITargetMod {
     SCROLLING_EXTRAS(new TargetModBuilder().setModId("scrollingextras")),
     CODE_CHICKEN_CORE(new TargetModBuilder().setModId("CodeChickenCore")),
     CATALOGUE(new TargetModBuilder().setModId("catalogue")),
+    SALUTATION(new TargetModBuilder().setModId("salutation")),
     SERVER_UTILITIES(new TargetModBuilder().setModId("serverutilities")),
     ANTIQUE_ATLAS(new TargetModBuilder().setModId("antiqueatlas")),
     CARBON_CONFIG(new TargetModBuilder().setModId("carbonconfig")

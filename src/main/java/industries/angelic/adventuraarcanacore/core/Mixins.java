@@ -22,6 +22,13 @@ public enum Mixins implements IMixins {
             "controlling.MixinShortcutTooltip",
             "controlling.MixinShortcutHighlight",
             "controlling.MixinShortcutSearch")),
+    CHAT_SCROLL_OFFSET(new MixinBuilder("Read the visible chat input range").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("salutationSuggestions"))
+        .addClientMixins("minecraft.AccessorTextScroll")),
+    SALUTATION_SUGGESTIONS(new MixinBuilder("Complete commands at the caret").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.SALUTATION)
+        .setApplyIf(() -> PatchSwitches.enabled("salutationSuggestions"))
+        .addClientMixins("salutation.MixinCommandSuggestions")),
     INVENTORY_CHAT(new MixinBuilder("Fit chat beside inventories").setPhase(Phase.EARLY)
         .setApplyIf(() -> PatchSwitches.enabled("inventoryChat"))
         .addClientMixins("minecraft.AccessorChatLines", "minecraft.MixinInventoryChat")),

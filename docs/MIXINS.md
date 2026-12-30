@@ -88,6 +88,8 @@ is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
   can still hide just the two Dashboard widgets in Carbon.
 * `creativeHotbar` skips only Forge's hotbar in Creative inventory. The inventory
   slots and the rest of the HUD keep working.
+* `salutationSuggestions` positions Salutation's list over the current argument in the visible
+  part of the input. Tab and mouse clicks leave the cursor after the completed word.
 * Patches > HUD and inventory > Inventory chat uses `S:inventoryChat=wrap` by default.
   Wrap fits messages beside the inventory, below any potion cards. Fade keeps the original
   line breaks and fades the right edge. Off skips both chat mixins. The previous boolean

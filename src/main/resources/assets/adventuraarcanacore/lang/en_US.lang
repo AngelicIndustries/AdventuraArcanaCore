@@ -338,6 +338,7 @@ adventuraarcanacore.controls.battlegearSpecial=Shield Bash / Cycle Arrows
 adventuraarcanacore.controls.shoulderView=Toggle Shoulder View
 adventuraarcanacore.config.menuHud=Hide the HUD behind settings and the mod list
 adventuraarcanacore.config.creativeHotbar=Hide the duplicate Creative hotbar
+adventuraarcanacore.config.salutationSuggestions=Show command suggestions at the cursor
 adventuraarcanacore.config.inventoryChat=Inventory chat
 adventuraarcanacore.config.inventoryChat.off=Off
 adventuraarcanacore.config.inventoryChat.wrap=Wrap
