@@ -103,6 +103,8 @@ is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
 * `inventoryPotionSidebar` places ServerUtilities shortcuts above the player
   inventory if they would cover an effect card. Hit testing uses the same positions.
   ServerUtilities restores the usual layout when the effects are gone.
+* `neiOptionRows` gives NEI settings more room on narrow screens so labels and utility
+  buttons fit. Long labels wrap to two lines. Tooltips use the same scroll offset as clicks.
 * `neiOptionsBackground` replaces the dirt strips in NEI settings, sorting and presets with
   translucent shading when Clear My Background is present. Scrolled rows stay inside the list.
 * `neiPresetControls` reserves space for the Enabled label and gives the mode buttons a

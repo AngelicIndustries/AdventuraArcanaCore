@@ -345,6 +345,7 @@ adventuraarcanacore.config.inventoryChat.fade=Fade
 adventuraarcanacore.config.inventoryVitals=Fit the HUD below tall inventories
 adventuraarcanacore.config.inventoryPotionIcons=Hide duplicate potion icons in inventories
 adventuraarcanacore.config.inventoryPotionSidebar=Keep sidebar buttons off potion effects
+adventuraarcanacore.config.neiOptionRows=Fit NEI settings in narrow windows
 adventuraarcanacore.config.neiOptionsBackground=Clear My Background in NEI options
 adventuraarcanacore.config.neiPresetControls=Fit NEI preset buttons
 adventuraarcanacore.config.neiBookmarkPanel=Fit NEI bookmark controls
