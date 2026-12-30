@@ -938,6 +938,22 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CUSTOM_MAIN_MENU)
         .setApplyIf(() -> PatchSwitches.enabled("mainMenuInfo"))
         .addClientMixins("custommainmenu.MixinInfoButton")),
+    FLUX_LOADING_PAUSE(new MixinBuilder("Hold controls until FluxLoading fades out").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .setApplyIf(() -> PatchSwitches.enabled("fluxLoadingPause"))
+        .addClientMixins("fluxloading.MixinLoadingPause")),
+    FLUX_LOADING_GAME_PAUSE(new MixinBuilder("Pause private worlds during FluxLoading").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.FLUX_LOADING)
+        .setApplyIf(() -> PatchSwitches.enabled("fluxLoadingPause"))
+        .addClientMixins(
+            "minecraft.MixinLoadingClient",
+            "minecraft.MixinLoadingCamera",
+            "minecraft.MixinLoadingPlayer",
+            "minecraft.MixinLoadingWorld",
+            "minecraft.MixinLoadingWorldClient",
+            "minecraft.MixinLoadingServerTick",
+            "minecraft.MixinLoadingEntities",
+            "minecraft.MixinLoadingDamage")),
     FLUX_LOADING_PROGRESS(new MixinBuilder("Draw Et Futurum's loading bar over FluxLoading").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.FLUX_LOADING)
         .addRequiredMod(TargetMod.ET_FUTURUM)

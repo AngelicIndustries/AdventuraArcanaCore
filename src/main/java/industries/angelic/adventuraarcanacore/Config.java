@@ -557,6 +557,12 @@ public final class Config {
             "panoramaFrameRate",
             "Animate Panoramaxxing's FluxLoading background at up to 60 FPS while waiting for the integrated server. Client only.");
         patch(
+            "fluxLoadingPause",
+            "Hold the camera until FluxLoading fades out. Pause gameplay in private single-player worlds while terrain loads.");
+        patch(
+            "fluxLoadingAudio",
+            "Fade sound in with FluxLoading in private single-player worlds. Requires fluxLoadingPause.");
+        patch(
             "fluxLoadingTerrain",
             "Keep the FluxLoading screenshot until Angelica draws terrain. Allow up to 1.5 seconds for Distant Horizons and at most five seconds in total before the usual fade delay. Client only.");
         patch(

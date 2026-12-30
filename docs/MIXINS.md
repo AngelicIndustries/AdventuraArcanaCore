@@ -762,6 +762,23 @@ If its list is empty, it gets up to 1.5 seconds after nearby terrain appears. A 
 render pass skips that wait. The whole check times out five seconds after the first in-world HUD frame, then
 FluxLoading applies its usual delay and fade. Switch: `fluxLoadingTerrain`.
 
+With `fluxLoadingPause`, AAC holds the camera from texture installation until FluxLoading disposes
+the overlay. Without a screenshot or panorama, there is no pause. F1 still allows the loading HUD
+to draw. Disconnecting or losing HUD callbacks for ten seconds releases the controls.
+
+In private single-player, AAC discards gameplay input and protects the host from damage.
+`minecraft.MixinLoadingWorld` and `minecraft.MixinLoadingWorldClient` hold both clocks. Scheduled
+block updates stay in the queue. The server skips random ticks, weather and entity and tile updates.
+It still prepares queued chunks for delivery and runs PlayerManager and Supernova lighting.
+Once terrain is ready, the integrated server pauses through the extra wait and fade.
+
+With `fluxLoadingAudio` enabled, private worlds fade in at the same rate as the picture.
+The live mixer stays just above zero under the opaque overlay so Minecraft keeps its ambient
+loops. The saved sound settings stay unchanged. This option requires `fluxLoadingPause`.
+
+On dedicated servers and in LAN worlds, only the camera is held. Gameplay input, sound and the
+server simulation continue. These mixins load on the client only.
+
 FluxLoading starts its fade after chunks render, but only finishes it if a screenshot exists. On the first
 visit to a save this can lock the mouse indefinitely. `fluxloading.MixinLoadingTransition` (client) checks
 that the current save supplied a texture before starting the fade. It keeps hotbar items hidden while the
