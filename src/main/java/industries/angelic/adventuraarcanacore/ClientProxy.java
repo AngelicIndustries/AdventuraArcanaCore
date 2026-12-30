@@ -20,6 +20,7 @@ import industries.angelic.adventuraarcanacore.compartment.client.GuiCompartment;
 import industries.angelic.adventuraarcanacore.compat.aether.AetherSkyrootDoor;
 import industries.angelic.adventuraarcanacore.compat.angelica.AngelicaDSWeather;
 import industries.angelic.adventuraarcanacore.compat.angelica.ColoredLightDebug;
+import industries.angelic.adventuraarcanacore.compat.angelica.ShaderPackLogo;
 import industries.angelic.adventuraarcanacore.compat.angelica.ShaderTuning;
 import industries.angelic.adventuraarcanacore.compat.bettersleeping.BetterSleepingDashboard;
 import industries.angelic.adventuraarcanacore.compat.controls.ShortcutInfo;
@@ -52,6 +53,8 @@ public class ClientProxy extends CommonProxy {
             industries.angelic.adventuraarcanacore.giraffe.client.GiraffeClient.preInit();
         if (Loader.isModLoaded("minemoticon") && Loader.isModLoaded("controlling")
             && PatchSwitches.enabled("controlHints")) ShortcutInfo.register();
+        if (Loader.isModLoaded("minemoticon") && Loader.isModLoaded("angelica")
+            && PatchSwitches.enabled("angelicaShaderLogo")) ShaderPackLogo.register();
         if (Config.enableCompartments) {
             CompartmentRenderer renderer = new CompartmentRenderer();
             ClientRegistry.bindTileEntitySpecialRenderer(TileCompartment.class, renderer);

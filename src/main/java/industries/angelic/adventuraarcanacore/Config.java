@@ -289,7 +289,7 @@ public final class Config {
         inventoryChat = readInventoryChat(configuration);
         patch(
             "inventoryVitals",
-            "Show armor, health, absorption and mount health as points when stacked rows would clip behind an inventory. Client only.");
+            "Compact health and armor into points when space is tight. Hide the extra hotbar, then XP, then status bars if they do not fit below an inventory. Client only.");
         patch(
             "inventoryPotionIcons",
             "Hide Adventure Backpack's potion icons in inventories with effect cards. Requires Dashboard. Client only.");
@@ -499,7 +499,9 @@ public final class Config {
         patch(
             "carbonDashboardWidgets",
             "Hide Uralte Zauber stats and the Better Sleeping bar while a Carbon Config screen is open. Requires Dashboard. Client only.");
-        patch("carbonTooltips", "Separate setting names from keys and hide redundant keys. Client only.");
+        patch(
+            "carbonTooltips",
+            "Hide redundant keys and fit descriptions to the footer at normal text size or smaller. Client only.");
         patch("carbonColorPicker", "Show AngelLib colour pickers beside supported Carbon text fields. Client only.");
         patch("carbonWrapLabels", "Wrap long setting names onto two lines in Carbon. Client only.");
         patch("carbonTools", "Open mod tools such as HUD, font and sound editors directly from Carbon. Client only.");
@@ -704,6 +706,9 @@ public final class Config {
         patch(
             "villageNamesFlatLookup",
             "Village Names finds a village's name horizontally, so its sign, Antique Atlas marker and waystones agree in tall worlds; it used to name a village twice, at vanilla's height and at its real one.");
+        patch(
+            "angelicaShaderLogo",
+            "Show the Angelica logo on the shader pack screen. Hover for the name and version. Requires Minemoticon. Client only.");
         patch(
             "angelicaDimensionShaderOptions",
             "Shader packs use a dimension's own option values there, from config/adventuraarcanacore/shader_dimensions/DIMENSION/PACK.txt (for Limbo: no clouds or stars, a darker atmosphere), instead of drawing every modded dimension like the overworld.");

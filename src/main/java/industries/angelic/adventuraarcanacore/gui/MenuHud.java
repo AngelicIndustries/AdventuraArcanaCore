@@ -10,6 +10,7 @@ import net.minecraft.client.gui.GuiScreenResourcePacks;
 import net.minecraft.client.gui.GuiSnooper;
 import net.minecraft.client.gui.GuiVideoSettings;
 import net.minecraft.client.gui.ScreenChatOptions;
+import net.minecraft.client.gui.inventory.GuiChest;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.gui.stream.GuiStreamOptions;
@@ -37,16 +38,14 @@ public final class MenuHud {
 
     private final boolean inventory = PatchSwitches.enabled("neiInventoryHud") && Loader.isModLoaded("NotEnoughItems");
     private final boolean vitals = PatchSwitches.enabled("inventoryVitals");
-    private static int barOffset;
-    private static int xpOffset;
-    private boolean searchOverHotbar;
+    private static final InventoryLayout layout = new InventoryLayout();
 
     public static int inventoryBarOffset() {
-        return barOffset;
+        return layout.bars;
     }
 
     public static int inventoryXpOffset() {
-        return xpOffset;
+        return layout.xp;
     }
 
     // At 240 GUI pixels high the inventory ends at 203. Forge starts hearts at 201 and ends XP at 216.
@@ -57,33 +56,48 @@ public final class MenuHud {
 
     public static void register() {
         MenuHud hud = new MenuHud();
-        if (hud.vitals) MinecraftForge.EVENT_BUS.register(new InventoryVitals());
         if (hud.settings || hud.creative || hud.inventory || hud.vitals) MinecraftForge.EVENT_BUS.register(hud);
+        if (hud.vitals) MinecraftForge.EVENT_BUS.register(new InventoryVitals());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void beforeOverlay(RenderGameOverlayEvent.Pre event) {
-        if (event.type != ElementType.ALL && event.type != ElementType.HOTBAR) return;
-        Minecraft mc = Minecraft.getMinecraft();
-        GuiScreen screen = mc.currentScreen;
-        if (event.type == ElementType.HOTBAR) {
-            if (searchOverHotbar || creative && screen instanceof GuiContainerCreative) event.setCanceled(true);
+        if (event.type != ElementType.ALL) {
+            boolean hidden = switch (event.type) {
+                case HOTBAR -> layout.hideHotbar;
+                case EXPERIENCE, JUMPBAR -> layout.hideXp;
+                case HEALTH, ARMOR, FOOD, HEALTHMOUNT, AIR -> layout.hideBars;
+                default -> false;
+            };
+            if (hidden) event.setCanceled(true);
             return;
         }
 
-        int searchTop = inventory && screen != null ? InventoryHud.searchTop() : -1;
-        searchOverHotbar = searchTop >= 0;
-        int height = event.resolution.getScaledHeight();
-        barOffset = xpOffset = searchOverHotbar ? offset(height, searchTop) : 0;
-        if (!searchOverHotbar && vitals
-            && screen instanceof GuiContainer
-            && !(screen instanceof GuiContainerCreative)) {
-            AccessorInventoryBounds gui = (AccessorInventoryBounds) screen;
-            // A visible hotbar selection starts one pixel above the usual NEI search field.
-            barOffset = Math.max(0, Math.min(2, gui.aac$top() + gui.aac$height() - (height - 39)));
-            xpOffset = Math.min(1, barOffset);
-        }
+        layout.reset();
+        Minecraft mc = Minecraft.getMinecraft();
+        GuiScreen screen = mc.currentScreen;
         if (screen == null) return;
+        if (screen instanceof GuiContainerCreative) {
+            layout.hideHotbar = creative;
+        } else if (screen instanceof GuiContainer) {
+            int searchTop = inventory ? InventoryHud.searchTop() : -1;
+            int height = event.resolution.getScaledHeight();
+            if (vitals) {
+                AccessorInventoryBounds gui = (AccessorInventoryBounds) screen;
+                int bottom = gui.aac$top() + gui.aac$height();
+                // Vanilla draws the chest one pixel shorter than ySize. The market draws 21 extra
+                // pixels starting ten higher, without changing ySize. Keep NEI's bounds untouched.
+                if (screen.getClass() == GuiChest.class) bottom--;
+                if ("com.pam.harvestcraft.GuiMarket".equals(
+                    screen.getClass()
+                        .getName()))
+                    bottom += 11;
+                layout.fit(height, bottom, searchTop);
+            } else if (searchTop >= 0) {
+                layout.hideHotbar = true;
+                layout.bars = layout.xp = offset(height, searchTop);
+            }
+        }
 
         // FluxLoading needs Post(ALL) until the fade ends. Forge normally sets up the menu projection after Pre(ALL).
         if (settings && !WorldProgress.active() && isSettings(screen.getClass())) {

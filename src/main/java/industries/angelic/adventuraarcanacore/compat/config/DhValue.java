@@ -61,6 +61,9 @@ final class DhValue<T> extends ForgeValue implements IConfigNode {
         return new ChatComponentText(
             text == null ? ""
                 : text.replace("\\n", "\n")
+                    // DH hard-wraps prose for its native tooltip. Keep paragraph and list breaks.
+                    .replaceAll(" +\n(?=\\p{Ll})", " ")
+                    .replaceAll("(?<=\u00a7r) *\n(?=\\S)", "  ")
                     .trim());
     }
 

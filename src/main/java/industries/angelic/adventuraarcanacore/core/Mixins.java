@@ -47,6 +47,15 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.DASHBOARD)
         .setApplyIf(() -> PatchSwitches.enabled("neiInventoryWidgets"))
         .addClientMixins("nei.MixinInventoryWidgets")),
+    INVENTORY_LEVEL(new MixinBuilder("Move Dashboard level numbers with inventory XP").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.DASHBOARD)
+        .setApplyIf(() -> PatchSwitches.enabled("inventoryVitals"))
+        .addClientMixins("dashboard.MixinInventoryLevel")),
+    NEI_MAGIC_NUMBERS(new MixinBuilder("Keep debug numbers off NEI items").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .addRequiredMod(TargetMod.URALTE_ZAUBER)
+        .setApplyIf(() -> PatchSwitches.enabled("neiInventoryWidgets"))
+        .addClientMixins("nei.MixinMagicNumbers")),
     NEI_KEY_MODIFIERS(new MixinBuilder("Show NEI modifiers on shortcut buttons").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CONTROLLING)
         .addRequiredMod(TargetMod.NEI)
@@ -307,6 +316,10 @@ public enum Mixins implements IMixins {
             .addRequiredMod(TargetMod.DYNAMIC_SURROUNDINGS)
             .setApplyIf(() -> PatchSwitches.enabled("angelicaDsWeather"))
             .addClientMixins("angelica.MixinWeatherRenderer")),
+    ANGELICA_SHADER_LOGO(new MixinBuilder("Show Angelica's logo on the shader pack screen").setPhase(Phase.EARLY)
+        .addRequiredMod(TargetMod.ANGELICA)
+        .setApplyIf(() -> PatchSwitches.enabled("angelicaShaderLogo"))
+        .addClientMixins("angelica.MixinShaderPackLogo")),
     ANGELICA_DIMENSION_SHADER_OPTIONS(
         new MixinBuilder("Compile shader packs with a dimension's own option values there").setPhase(Phase.LATE)
             .addRequiredMod(TargetMod.ANGELICA)

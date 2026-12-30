@@ -71,6 +71,14 @@ Ordinary runtime settings can use `Config` and its GUI reload event.
 Keep the JSON mixin lists empty when registering through the builder; otherwise a class can be
 loaded twice or bypass its side/mod guards. All three configs share the generated refmap.
 
+## Shader pack screen
+
+With Angelica and Minemoticon, `angelicaShaderLogo` replaces the shader screen footer
+with a hidden `:aacui/angelica:` emoji. Hover for the name and running version.
+If emoji rendering is unavailable, the original text stays in place.
+The [Angelica logo](https://github.com/GTNewHorizons/Angelica/blob/91120d335435141796bc23bffb8ebba038c40075/img/logo-1x.png)
+is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
+
 ## HUD behind menus
 
 * `menuHud` hides the gameplay overlay behind Options, Controls, video and shader settings,
@@ -86,16 +94,18 @@ loaded twice or bypass its side/mod guards. All three configs share the generate
   history, scroll position and message timers alone.
 * `inventoryVitals` shows health, absorption and armor points on one line when
   the inventory would cover extra rows. A mount's health switches to current and
-  maximum points independently. Larger screens keep the usual icons.
+  maximum points independently. If the inventory leaves less than 37 pixels below it,
+  hide the extra hotbar. Keep health and hunger ahead of XP when fewer than 15 pixels
+  remain above search or the screen edge. Hide the row if fewer than 10 pixels remain.
 * `inventoryPotionIcons` hides Adventure Backpack's Dashboard row on screens
   with detailed potion cards. The gameplay row keeps its saved position.
 * `inventoryPotionSidebar` places ServerUtilities shortcuts above the player
   inventory if they would cover an effect card. Hit testing uses the same positions.
   ServerUtilities restores the usual layout when the effects are gone.
 * `neiInventoryHud` hides the hotbar behind NEI's centered search field outside
-  Creative inventory. It lowers Forge's status bars by up to two GUI pixels, leaving
-  the XP bar above search. Hiding NEI or moving search to the side restores the HUD.
-* `neiInventoryWidgets` hides Uralte Zauber stats and the Better Sleeping bar through
+  Creative inventory. It reserves room for search when fitting the bars. Hiding
+  NEI or moving search to the side frees that space.
+* `neiInventoryWidgets` hides Uralte Zauber debug numbers, the stats panel and the Better Sleeping bar through
   Dashboard while NEI shows its item panel. The saved positions stay intact.
 
 ## Controls
@@ -572,7 +582,9 @@ The client patches live in `compat/config`. Each has its own restart switch unde
 * `carbonWrapLabels` wraps long setting and folder labels across two lines, with an
   ellipsis for longer names. Search and tooltips still use the complete label.
 * `carbonTooltips` puts a space before a different raw key, hides case-only repeats and
-  moves long keys and resource IDs to the wrapped description.
+  moves long keys and resource IDs to the wrapped description. Descriptions start at
+  normal font size. Long text loses blank lines before shrinking in whole screen pixels.
+  Extra pages appear every seven seconds when even the smaller text would overflow.
 * `carbonTools` adds direct shortcuts beside Back. VDI supplies HUD positioning, mob
   overrides and logo previews. Minemoticon supplies fonts, emoji packs and server cache.
   Wawel Auth supplies a Carbon page for its local JSON settings. AAC displays Dynamic
