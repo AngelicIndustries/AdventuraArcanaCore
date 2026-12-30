@@ -332,6 +332,12 @@ the pharaoh raises mummies Project Zulu's way. The wand needs `createModularWand
 apprentice pyromancer's wand, and Life Drain needs `castNpcSpellTick`, without which it drains in single hits. All
 three are reached by reflection until an Uralte Zauber with them is released. Switch: `projectZuluPharaohWizard`.
 
+## Barako attack sound
+
+Mowzie's Mobs 1.2.99 requests `barakoAttack2` but ships `BarakoAttack2.ogg`.
+`minecraft.MixinBarakoAttackSound` tries the capitalized filename only when the requested file
+is missing from the client resources for `mowziesmobs:barakoAttack`. Switch: `barakoAttackSound`.
+
 ## Project Zulu lizard sounds
 
 `projectzulu.MixinLizardSounds` gives the lizard AAC's `mob.lizard.hurt`, `mob.lizard.death` and `mob.lizard.idle`

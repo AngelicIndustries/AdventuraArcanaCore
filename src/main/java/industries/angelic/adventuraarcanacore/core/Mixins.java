@@ -155,6 +155,9 @@ public enum Mixins implements IMixins {
             .setApplyIf(() -> PatchSwitches.enabled("recipeListScroll"))
             .addClientMixins("cookingforblockheads.MixinRecipeListScroll")),
 
+    BARAKO_ATTACK_SOUND(new MixinBuilder("Restore Barako's second attack sound").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("barakoAttackSound"))
+        .addClientMixins("minecraft.MixinBarakoAttackSound")),
     RESUME_PAUSED_SOUNDS(
         new MixinBuilder("Resume only paused sounds, without replaying menu clicks").setPhase(Phase.EARLY)
             .setApplyIf(() -> PatchSwitches.enabled("resumePausedSounds"))
