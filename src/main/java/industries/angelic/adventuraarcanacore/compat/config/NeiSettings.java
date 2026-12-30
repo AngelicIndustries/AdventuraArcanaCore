@@ -22,6 +22,7 @@ import codechicken.nei.SearchField;
 import codechicken.nei.config.GuiOptionList;
 import codechicken.nei.config.OptionList;
 import codechicken.nei.config.OptionOpenGui;
+import industries.angelic.adventuraarcanacore.compat.nei.NeiColor;
 
 /** A view of NEI's global client tags. World data, shortcuts and custom editors stay with NEI. */
 final class NeiSettings extends Configuration {
@@ -37,6 +38,10 @@ final class NeiSettings extends Configuration {
         toggle("inventory", "disableMouseScrollTransfer", false);
         toggle("inventory", "invertMouseScrollTransfer", false);
         bind("itempanelScale", get("inventory", "itempanelScale", 100, "", 1, 1000));
+
+        color("inventory", "craftablesColor", NeiColor.CRAFTABLES);
+        color("inventory", "expandedColor", NeiColor.EXPANDED);
+        color("inventory", "collapsedColor", NeiColor.COLLAPSED);
 
         toggle("search", "search.widgetPosition", true);
         toggle("search", "search.hideUntilSearching", false);
@@ -55,6 +60,7 @@ final class NeiSettings extends Configuration {
         toggle("itemzoom", "itemzoom.neiOnly", false);
         toggle("itemzoom", "itemzoom.onlySolid", false);
         toggle("itemzoom", "itemzoom.showName", true);
+        color("itemzoom", "nameColor", NeiColor.NAME);
         toggle("itemzoom", "itemzoom.helpText", true);
         choice("itemzoom", "itemzoom.preferredSide", 0, "Auto", "Left", "Right");
         bind("itemzoom.zoom", get("itemzoom", "zoom", 500, "", ItemZoom.MIN_ZOOM, ItemZoom.MAX_ZOOM));
@@ -65,7 +71,7 @@ final class NeiSettings extends Configuration {
         choice("bookmarks", "bookmarks.recipeTooltipsMode", 1, "Never", "Horizontal", "Vertical", "Always");
         choice("bookmarks", "bookmarks.showRecipeMarkerMode", 0, "None", "Text", "Background");
         bind("bookmarks.maxVerticalTooltipRows", get("bookmarks", "maxVerticalTooltipRows", 12, "", 0, 50));
-        color("bookmarks", "recipeMarkerColor", "FFADADAD");
+        color("bookmarks", "recipeMarkerColor", NeiColor.MARKER);
         toggle("bookmarks", "bookmarks.showRecipeHandlerIcon", false);
         toggle("bookmarks", "bookmarks.ignorePotionOverlap", false);
         toggle("bookmarks", "bookmarks.bookmarkItemsWithRecipe", true);
@@ -73,7 +79,7 @@ final class NeiSettings extends Configuration {
         toggle("bookmarks", "bookmarks.craftingTreeZoomWithoutModifier", false);
 
         toggle("history", "history.enabled", true);
-        color("history", "color", "EE555555");
+        color("history", "color", NeiColor.HISTORY);
         bind("history.useRows", get("history", "useRows", 2, "", 1, 5));
         toggle("history", "history.worldSpecific", false);
         toggle("history", "history.save", false);
@@ -90,8 +96,8 @@ final class NeiSettings extends Configuration {
         bind(path, get(category, path.substring(path.lastIndexOf('.') + 1), values[index]).setValidValues(values));
     }
 
-    private void color(String category, String name, String value) {
-        bind(category + "." + name, get(category, name, value).setValidationPattern(CarbonColors.ARGB));
+    private void color(String category, String name, NeiColor color) {
+        bind(color.path, get(category, name, color.defaultValue).setValidationPattern(CarbonColors.ARGB));
     }
 
     private void bind(String path, Property property) {
@@ -144,17 +150,16 @@ final class NeiSettings extends Configuration {
     // Hotkeys and NEI's own options screen can change tags between visits.
     void refresh() {
         options.forEach((key, property) -> {
-            read(property, NEIClientConfig.getSetting(key));
+            read(key, property, NEIClientConfig.getSetting(key));
             previous.put(key, property.getString());
         });
     }
 
-    private static void read(Property property, ConfigTag tag) {
+    private static void read(String key, Property property, ConfigTag tag) {
         String[] values = property.getValidValues();
         if (property.getValidationPattern() == CarbonColors.ARGB) {
-            int argb = tag.getHexValue();
-            // NEI draws six-digit marker text as opaque. History uses the actual alpha byte.
-            if ("recipeMarkerColor".equals(property.getName()) && (argb >>> 24) == 0) argb |= 0xFF000000;
+            int argb = NeiColor.find(key)
+                .argb(tag.getHexValue());
             property.set(String.format(Locale.ROOT, "%08X", argb));
         } else if (values == null || values.length == 0) property.set(tag.getValue());
         else {
@@ -170,7 +175,7 @@ final class NeiSettings extends Configuration {
         refresh();
         options.forEach((key, property) -> {
             ConfigTag tag = backup.getTag(key, false);
-            if (tag != null && tag.value != null) read(property, tag);
+            if (tag != null && tag.value != null) read(key, property, tag);
         });
         apply(true);
     }
@@ -194,9 +199,8 @@ final class NeiSettings extends Configuration {
             if (property.getValidationPattern() == CarbonColors.ARGB) {
                 if (!CarbonColors.ARGB.matcher(value)
                     .matches()) continue;
-                if (key.equals("inventory.bookmarks.recipeMarkerColor") && value.startsWith("FF"))
-                    value = value.substring(2);
-                value = "0x" + value.toLowerCase(Locale.ROOT);
+                value = NeiColor.find(key)
+                    .encode(Integer.parseUnsignedInt(value, 16));
             } else if (choices != null && choices.length > 0) {
                 int index = Arrays.asList(choices)
                     .indexOf(value);

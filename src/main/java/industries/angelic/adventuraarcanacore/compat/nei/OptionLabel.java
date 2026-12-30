@@ -4,8 +4,6 @@ import java.util.List;
 
 import net.minecraft.client.gui.FontRenderer;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-
 import codechicken.lib.gui.GuiDraw;
 import codechicken.nei.NEIClientUtils;
 
@@ -13,7 +11,13 @@ public final class OptionLabel {
 
     private OptionLabel() {}
 
-    public static void draw(String label, int x, int y, int color, int right, Operation<Void> draw) {
+    @FunctionalInterface
+    public interface Drawer {
+
+        void call(String text, int x, int y, int color);
+    }
+
+    public static void draw(String label, int x, int y, int color, int right, Drawer draw) {
         int width = right - x - 6;
         FontRenderer font = GuiDraw.fontRenderer;
         if (font.getStringWidth(label) <= width) {

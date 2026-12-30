@@ -83,7 +83,7 @@ is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
 
 * `menuHud` hides the gameplay overlay behind Options, Controls, video and shader settings,
   the mod list, Catalogue, NEI options and editors, Salamander's expression editor, Forge config screens
-  and Carbon. It leaves chat, inventories,
+  Carbon and the AngelLib color picker. It leaves chat, inventories,
   HUD editors and the loading overlay alone. With this off, `carbonDashboardWidgets`
   can still hide just the two Dashboard widgets in Carbon.
 * `creativeHotbar` skips only Forge's hotbar in Creative inventory. The inventory
@@ -103,6 +103,8 @@ is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
 * `inventoryPotionSidebar` places ServerUtilities shortcuts above the player
   inventory if they would cover an effect card. Hit testing uses the same positions.
   ServerUtilities restores the usual layout when the effects are gone.
+* `neiColorPicker` adds AngelLib swatches beside the six NEI color fields. Hex input stays
+  available. Only Done writes a changed color. Without AngelLib, NEI keeps its original fields.
 * `neiOptionRows` gives NEI settings more room on narrow screens so labels and utility
   buttons fit. Long labels wrap to two lines. Tooltips use the same scroll offset as clicks.
 * `neiOptionsBackground` replaces the dirt strips in NEI settings, sorting and presets with
@@ -602,8 +604,8 @@ The client patches live in `compat/config`. Each has its own restart switch unde
   With `carbonReload`, its native listener updates fields after saves and restores.
   Restart requirements and limits come from the original configuration.
 * `carbonNEI` exposes inventory, search, tooltips, Item Zoom, bookmarks and history from GTNH NEI's
-  `config/NEI/client.cfg`. With `carbonColorPicker`, the recipe marker and history divider have AngelLib
-  color swatches. Carbon backups restore the exposed preferences. NEI owns the bookmark and history
+  `config/NEI/client.cfg`. With `carbonColorPicker`, AngelLib swatches cover the recipe marker,
+  Item Zoom name, history and craftables dividers and both item group states. Carbon backups restore the exposed preferences. NEI owns the bookmark and history
   files. Changing storage in a world saves and reloads the affected panel through NEI. From the main
   menu, NEI picks up the setting when a world opens.
   With `carbonTools`, the in-game footer opens panel layout, item sorting, presets or the full NEI

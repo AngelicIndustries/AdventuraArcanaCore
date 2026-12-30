@@ -1,17 +1,11 @@
 package industries.angelic.adventuraarcanacore.compat.config;
 
-import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.IntConsumer;
 import java.util.regex.Pattern;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiScreen;
-
-import org.apache.logging.log4j.LogManager;
 
 import carbonconfiglib.gui.api.node.INode;
 import carbonconfiglib.gui.base.widgets.CarbonEditBox;
@@ -23,20 +17,11 @@ public final class CarbonColors {
     public static final Pattern ARGB = Pattern.compile("[0-9A-Fa-f]{8}");
 
     private static final Set<INode> colors = Collections.newSetFromMap(new WeakHashMap<>());
-    private static Method open;
 
     private CarbonColors() {}
 
     public static void register(INode node) {
-        if (open == null) {
-            try {
-                open = Class.forName("industries.angelic.angellib.gui.ColorPicker")
-                    .getMethod("open", GuiScreen.class, int.class, boolean.class, IntConsumer.class);
-            } catch (ReflectiveOperationException | LinkageError unavailable) {
-                return;
-            }
-        }
-        colors.add(node);
+        if (AngelColorPicker.available()) colors.add(node);
     }
 
     public static boolean supports(INode node) {
@@ -60,11 +45,6 @@ public final class CarbonColors {
             field.getState()
                 .setValue(String.format(Locale.ROOT, "%08X", value));
         };
-        try {
-            open.invoke(null, Minecraft.getMinecraft().currentScreen, original, true, apply);
-        } catch (ReflectiveOperationException | LinkageError error) {
-            LogManager.getLogger("AdventuraArcanaCore")
-                .warn("Could not open the AngelLib colour picker", error);
-        }
+        AngelColorPicker.open(original, apply);
     }
 }

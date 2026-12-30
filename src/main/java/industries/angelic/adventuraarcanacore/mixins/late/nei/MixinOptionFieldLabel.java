@@ -26,6 +26,6 @@ public abstract class MixinOptionFieldLabel {
             color,
             field.getSlot()
                 .slotWidth() - 60,
-            draw);
+            draw::call);
     }
 }

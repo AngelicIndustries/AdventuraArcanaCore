@@ -27,6 +27,6 @@ public abstract class MixinOptionLabels {
         } else {
             right = ((OptionStringSet) option).buttonX();
         }
-        OptionLabel.draw(label, x, y, color, right, draw);
+        OptionLabel.draw(label, x, y, color, right, draw::call);
     }
 }
