@@ -10,11 +10,13 @@ import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 
 import industries.angelic.adventuraarcanacore.compat.loading.LoadingWidget;
+import industries.angelic.adventuraarcanacore.core.InventoryChatMode;
 import industries.angelic.adventuraarcanacore.gui.ButtonStyle;
 
 public final class Config {
 
     private static Configuration configuration;
+    public static InventoryChatMode inventoryChat = InventoryChatMode.WRAP;
     public static LoadingWidget loadingWidget = LoadingWidget.DEFAULT;
     public static ButtonStyle buttons = ButtonStyle.DEFAULT;
     public static boolean debugMode;
@@ -284,6 +286,16 @@ public final class Config {
         patch(
             "creativeHotbar",
             "Hide the extra HUD hotbar while the Creative inventory shows its own slots. Client only.");
+        inventoryChat = readInventoryChat(configuration);
+        patch(
+            "inventoryVitals",
+            "Show armor, health, absorption and mount health as points when stacked rows would clip behind an inventory. Client only.");
+        patch(
+            "inventoryPotionIcons",
+            "Hide Adventure Backpack's potion icons in inventories with effect cards. Requires Dashboard. Client only.");
+        patch(
+            "inventoryPotionSidebar",
+            "Move ServerUtilities buttons above the player inventory when they cover potion effects. Client only.");
         patch(
             "neiInventoryHud",
             "Hide the HUD hotbar behind NEI's centered search field and lower the status bars to clear the inventory. Client only.");
@@ -910,6 +922,26 @@ public final class Config {
         configuration.save();
         itemLightColors = entries;
         industries.angelic.adventuraarcanacore.compat.ItemLightColors.load(entries);
+    }
+
+    static InventoryChatMode readInventoryChat(Configuration config) {
+        ConfigCategory patches = config.getCategory(Categories.PATCHES);
+        Property previous = patches.get(InventoryChatMode.KEY);
+        InventoryChatMode mode = InventoryChatMode.parse(previous == null ? null : previous.getString());
+        // Forge keeps an existing property's type even when a string is requested.
+        if (previous != null && previous.getType() != Property.Type.STRING) patches.remove(InventoryChatMode.KEY);
+        Property property = config.get(
+            Categories.PATCHES,
+            InventoryChatMode.KEY,
+            "wrap",
+            "Off leaves chat unchanged. Wrap fits messages beside inventories. Fade softens the right edge without rewrapping. Client only. Restart Minecraft to apply.",
+            new String[] { "off", "wrap", "fade" })
+            .setLanguageKey(AdventuraArcanaCore.MODID + ".config.inventoryChat")
+            .setRequiresMcRestart(true);
+        String value = mode.name()
+            .toLowerCase(java.util.Locale.ROOT);
+        if (!value.equals(property.getString())) property.set(value);
+        return mode;
     }
 
     private static void patch(String key, String comment) {

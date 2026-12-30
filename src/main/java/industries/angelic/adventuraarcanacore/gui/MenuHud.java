@@ -10,6 +10,7 @@ import net.minecraft.client.gui.GuiScreenResourcePacks;
 import net.minecraft.client.gui.GuiSnooper;
 import net.minecraft.client.gui.GuiVideoSettings;
 import net.minecraft.client.gui.ScreenChatOptions;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.gui.stream.GuiStreamOptions;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
@@ -27,6 +28,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import industries.angelic.adventuraarcanacore.compat.loading.WorldProgress;
 import industries.angelic.adventuraarcanacore.compat.nei.InventoryHud;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
+import industries.angelic.adventuraarcanacore.mixins.early.minecraft.AccessorInventoryBounds;
 
 public final class MenuHud {
 
@@ -34,11 +36,17 @@ public final class MenuHud {
     private final boolean creative = PatchSwitches.enabled("creativeHotbar");
 
     private final boolean inventory = PatchSwitches.enabled("neiInventoryHud") && Loader.isModLoaded("NotEnoughItems");
+    private final boolean vitals = PatchSwitches.enabled("inventoryVitals");
     private static int barOffset;
+    private static int xpOffset;
     private boolean searchOverHotbar;
 
     public static int inventoryBarOffset() {
         return barOffset;
+    }
+
+    public static int inventoryXpOffset() {
+        return xpOffset;
     }
 
     // At 240 GUI pixels high the inventory ends at 203. Forge starts hearts at 201 and ends XP at 216.
@@ -49,7 +57,8 @@ public final class MenuHud {
 
     public static void register() {
         MenuHud hud = new MenuHud();
-        if (hud.settings || hud.creative || hud.inventory) MinecraftForge.EVENT_BUS.register(hud);
+        if (hud.vitals) MinecraftForge.EVENT_BUS.register(new InventoryVitals());
+        if (hud.settings || hud.creative || hud.inventory || hud.vitals) MinecraftForge.EVENT_BUS.register(hud);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -64,7 +73,16 @@ public final class MenuHud {
 
         int searchTop = inventory && screen != null ? InventoryHud.searchTop() : -1;
         searchOverHotbar = searchTop >= 0;
-        barOffset = searchOverHotbar ? offset(event.resolution.getScaledHeight(), searchTop) : 0;
+        int height = event.resolution.getScaledHeight();
+        barOffset = xpOffset = searchOverHotbar ? offset(height, searchTop) : 0;
+        if (!searchOverHotbar && vitals
+            && screen instanceof GuiContainer
+            && !(screen instanceof GuiContainerCreative)) {
+            AccessorInventoryBounds gui = (AccessorInventoryBounds) screen;
+            // A visible hotbar selection starts one pixel above the usual NEI search field.
+            barOffset = Math.max(0, Math.min(2, gui.aac$top() + gui.aac$height() - (height - 39)));
+            xpOffset = Math.min(1, barOffset);
+        }
         if (screen == null) return;
 
         // FluxLoading needs Post(ALL) until the fade ends. Forge normally sets up the menu projection after Pre(ALL).

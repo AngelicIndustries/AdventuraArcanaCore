@@ -41,7 +41,7 @@ public final class PatchSwitches {
         return parse(lines);
     }
 
-    /** The {@code B:key=value} entries directly inside the {@code patches} category. */
+    /** Boolean switches and the inventory chat mode directly inside the {@code patches} category. */
     static Map<String, Boolean> parse(List<String> lines) {
         Map<String, Boolean> values = new HashMap<>();
         int depth = 0;
@@ -62,17 +62,19 @@ public final class PatchSwitches {
                 depth = Math.max(0, depth - 1);
                 continue;
             }
-            if (!inside || depth != 1 || !line.startsWith("B:")) continue;
+            if (!inside || depth != 1 || !(line.startsWith("B:") || line.startsWith("S:"))) continue;
             int equals = line.indexOf('=');
             if (equals < 0) continue;
             String key = line.substring(2, equals)
                 .trim()
                 .replace("\"", "");
-            values.put(
-                key,
-                Boolean.parseBoolean(
-                    line.substring(equals + 1)
-                        .trim()));
+            String value = line.substring(equals + 1)
+                .trim();
+            if (key.equals(InventoryChatMode.KEY)) {
+                values.put(key, InventoryChatMode.parse(value) != InventoryChatMode.OFF);
+            } else if (line.startsWith("B:")) {
+                values.put(key, Boolean.parseBoolean(value));
+            }
         }
         return values;
     }

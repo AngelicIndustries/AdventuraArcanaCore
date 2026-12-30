@@ -23,6 +23,7 @@ import carbonconfiglib.gui.impl.forge.ForgeLeaf;
 import carbonconfiglib.gui.impl.forge.ForgeRoot;
 import cpw.mods.fml.common.Loader;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
+import industries.angelic.adventuraarcanacore.gui.PatchGroup;
 
 /** Keep Carbon's original paths, property editors and save callbacks, including for virtual folders. */
 public final class ConfigTree extends ForgeRoot {
@@ -36,6 +37,8 @@ public final class ConfigTree extends ForgeRoot {
         String prefix = "adventuraarcanacore.settings/" + mod + "/" + relativeFile(config.getConfigFile()) + "/";
         boolean filter = PatchSwitches.enabled("carbonVisibility");
         boolean labels = PatchSwitches.enabled("carbonLabels");
+        Folder torches = null;
+        List<IConfigNode> torchKinds = new ArrayList<>();
         for (String name : config.getCategoryNames()) {
             ConfigCategory category = config.getCategory(name);
             if (filter && !visible(category)) continue;
@@ -47,9 +50,27 @@ public final class ConfigTree extends ForgeRoot {
             boolean group = labels && mod.equals("mobrewind")
                 && name.equals("mobs")
                 && PatchSwitches.enabled("carbonMobGroups");
-            folders.add(
-                new Folder(category, root.append(name), prefix + name, mod + ".config." + name, group, keys, labels));
+            Folder folder = new Folder(
+                category,
+                root.append(name),
+                prefix + name,
+                mod + ".config." + name,
+                group,
+                keys,
+                labels);
+            if ("adventuraarcanacore".equals(mod)) {
+                if ("torches".equals(name)) torches = folder;
+                if (name.startsWith("torches.")) {
+                    torchKinds.add(folder);
+                    continue;
+                }
+            }
+            folders.add(folder);
         }
+        // Match the nested Forge page while keeping the original paths for saves and backups.
+        if (torches == null) folders.addAll(torchKinds);
+        else torches.getChildren()
+            .addAll(torchKinds);
     }
 
     public static void resetVisible(Configuration config, String mod) {
@@ -142,12 +163,20 @@ public final class ConfigTree extends ForgeRoot {
         public List<IConfigNode> getChildren() {
             if (entries != null) return entries;
             entries = new ArrayList<>();
-            if (group) {
+            if ("adventuraarcanacore.config.patches".equals(nativeKey)) {
+                for (Map.Entry<PatchGroup, List<String>> entry : PatchGroup.group(keys)
+                    .entrySet()) {
+                    List<IConfigNode> leaves = new ArrayList<>();
+                    for (String raw : entry.getValue()) leaves.add(leaf(source.get(raw)));
+                    PatchGroup page = entry.getKey();
+                    entries.add(new GroupFolder(page.id(), page.languageKey(), leaves));
+                }
+            } else if (group) {
                 for (Map.Entry<String, List<String>> entry : MobGroups.byCreature(keys)
                     .entrySet()) {
                     List<IConfigNode> leaves = new ArrayList<>();
                     for (String raw : entry.getValue()) leaves.add(leaf(source.get(raw)));
-                    entries.add(new CreatureFolder(entry.getKey(), leaves));
+                    entries.add(new GroupFolder(entry.getKey(), null, leaves));
                 }
             } else {
                 for (String raw : keys) entries.add(leaf(source.get(raw)));
@@ -168,12 +197,15 @@ public final class ConfigTree extends ForgeRoot {
         }
     }
 
-    private static final class CreatureFolder implements carbonconfiglib.gui.api.node.IConfigFolderNode {
+    private static final class GroupFolder implements carbonconfiglib.gui.api.node.IConfigFolderNode {
 
         private final String name;
         private final List<IConfigNode> leaves;
 
-        CreatureFolder(String name, List<IConfigNode> leaves) {
+        private final String languageKey;
+
+        GroupFolder(String name, String languageKey, List<IConfigNode> leaves) {
+            this.languageKey = languageKey;
             this.name = name;
             this.leaves = leaves;
         }
@@ -186,6 +218,7 @@ public final class ConfigTree extends ForgeRoot {
 
         @Override
         public IChatComponent getName() {
+            if (languageKey != null) return new net.minecraft.util.ChatComponentTranslation(languageKey);
             String id = getNodeName();
             return new ChatComponentText(
                 ConfigLabels.current()

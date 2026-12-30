@@ -57,6 +57,9 @@ Every patch has a switch in the `patches` category of `config/adventuraarcanacor
 is written to the file and shown in the config screen), and `core.PatchSwitches` reads it before `preInit`, when the
 mixins are chosen: add `.setApplyIf(() -> PatchSwitches.enabled("someKey"))` to the builder and a `patch("someKey",
 "...")` line to `Config.sync`. A missing file or key means on. Mixin selection requires a restart.
+Add the key to the appropriate group in `gui.PatchGroup` and give it an English label.
+The Forge and Carbon screens use those groups without changing file or backup paths. Keys
+without a group appear under Other patches.
 Ordinary runtime settings can use `Config` and its GUI reload event.
 
 ## Config files
@@ -76,6 +79,19 @@ loaded twice or bypass its side/mod guards. All three configs share the generate
   can still hide just the two Dashboard widgets in Carbon.
 * `creativeHotbar` skips only Forge's hotbar in Creative inventory. The inventory
   slots and the rest of the HUD keep working.
+* Patches > HUD and inventory > Inventory chat uses `S:inventoryChat=wrap` by default.
+  Wrap fits messages beside the inventory, below any potion cards. Fade keeps the original
+  line breaks and fades the right edge. Off skips both chat mixins. The previous boolean
+  values true and false migrate to wrap and off. All three modes leave open chat and its
+  history, scroll position and message timers alone.
+* `inventoryVitals` shows health, absorption and armor points on one line when
+  the inventory would cover extra rows. A mount's health switches to current and
+  maximum points independently. Larger screens keep the usual icons.
+* `inventoryPotionIcons` hides Adventure Backpack's Dashboard row on screens
+  with detailed potion cards. The gameplay row keeps its saved position.
+* `inventoryPotionSidebar` places ServerUtilities shortcuts above the player
+  inventory if they would cover an effect card. Hit testing uses the same positions.
+  ServerUtilities restores the usual layout when the effects are gone.
 * `neiInventoryHud` hides the hotbar behind NEI's centered search field outside
   Creative inventory. It lowers Forge's status bars by up to two GUI pixels, leaving
   the XP bar above search. Hiding NEI or moving search to the side restores the HUD.

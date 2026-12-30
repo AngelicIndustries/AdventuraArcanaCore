@@ -31,4 +31,25 @@ public class PatchSwitchesTest {
         assertFalse(values.get("noNaturaClouds"));
         assertTrue(values.get("saltyModDedicatedServer"));
     }
+
+    @Test
+    public void chatModeControlsEarlyMixinSelection() {
+        for (String entry : Arrays.asList("B:inventoryChat=false", "S:inventoryChat=off")) {
+            assertFalse(
+                PatchSwitches.parse(Arrays.asList("patches {", entry, "}"))
+                    .get("inventoryChat"));
+        }
+        for (String entry : Arrays.asList(
+            "B:inventoryChat=true",
+            "S:inventoryChat=wrap",
+            "S:inventoryChat=fade",
+            "S:inventoryChat=unknown")) {
+            assertTrue(
+                PatchSwitches.parse(Arrays.asList("patches {", entry, "}"))
+                    .get("inventoryChat"));
+        }
+        assertTrue(
+            PatchSwitches.parse(Arrays.asList("patches {", "S:unrelated=off", "}"))
+                .isEmpty());
+    }
 }

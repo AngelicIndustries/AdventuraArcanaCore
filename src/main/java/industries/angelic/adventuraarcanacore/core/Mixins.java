@@ -22,8 +22,25 @@ public enum Mixins implements IMixins {
             "controlling.MixinShortcutTooltip",
             "controlling.MixinShortcutHighlight",
             "controlling.MixinShortcutSearch")),
+    INVENTORY_CHAT(new MixinBuilder("Fit chat beside inventories").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("inventoryChat"))
+        .addClientMixins("minecraft.AccessorChatLines", "minecraft.MixinInventoryChat")),
+    INVENTORY_BOUNDS(new MixinBuilder("Read inventory bounds for HUD elements").setPhase(Phase.EARLY)
+        .setApplyIf(
+            () -> PatchSwitches.enabled("inventoryChat") || PatchSwitches.enabled("inventoryVitals")
+                || PatchSwitches.enabled("inventoryPotionSidebar"))
+        .addClientMixins("minecraft.AccessorInventoryBounds")),
+    INVENTORY_POTIONS(new MixinBuilder("Prefer the inventory's detailed potion effects").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.ADVENTURE_BACKPACK)
+        .addRequiredMod(TargetMod.DASHBOARD)
+        .setApplyIf(() -> PatchSwitches.enabled("inventoryPotionIcons"))
+        .addClientMixins("adventurebackpack.MixinInventoryPotions")),
+    INVENTORY_POTION_SIDEBAR(new MixinBuilder("Keep sidebar buttons off inventory effects").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.SERVER_UTILITIES)
+        .setApplyIf(() -> PatchSwitches.enabled("inventoryPotionSidebar"))
+        .addClientMixins("serverutilities.AccessorSidebarButton", "serverutilities.MixinPotionSidebar")),
     NEI_INVENTORY_HUD(new MixinBuilder("Fit the status bars above NEI search").setPhase(Phase.EARLY)
-        .setApplyIf(() -> PatchSwitches.enabled("neiInventoryHud"))
+        .setApplyIf(() -> PatchSwitches.enabled("neiInventoryHud") || PatchSwitches.enabled("inventoryVitals"))
         .addClientMixins("minecraft.MixinInventoryBars")),
     NEI_INVENTORY_WIDGETS(new MixinBuilder("Hide Dashboard widgets behind the NEI item panel").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NEI)
