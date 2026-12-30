@@ -296,6 +296,10 @@ public final class Config {
         patch(
             "inventoryPotionSidebar",
             "Move ServerUtilities buttons above the player inventory when they cover potion effects. Client only.");
+        patch("neiOptionsBackground", "Use Clear My Background in NEI options and editors. Client only.");
+        patch(
+            "neiPresetControls",
+            "Fit NEI preset buttons to their labels and wrap them on narrow screens. Client only.");
         patch(
             "neiBookmarkPanel",
             "Keep NEI bookmark arrows, list counts and the pull button inside the panel. Client only.");

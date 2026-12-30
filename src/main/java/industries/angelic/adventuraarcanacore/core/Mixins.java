@@ -39,6 +39,15 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.SERVER_UTILITIES)
         .setApplyIf(() -> PatchSwitches.enabled("inventoryPotionSidebar"))
         .addClientMixins("serverutilities.AccessorSidebarButton", "serverutilities.MixinPotionSidebar")),
+    NEI_OPTIONS_BACKGROUND(new MixinBuilder("Use Clear My Background in NEI options").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .addRequiredMod(TargetMod.CLEAR_MY_BACKGROUND)
+        .setApplyIf(() -> PatchSwitches.enabled("neiOptionsBackground"))
+        .addClientMixins("nei.MixinOptionBackdrop", "nei.MixinOptionClip")),
+    NEI_PRESET_CONTROLS(new MixinBuilder("Fit the NEI preset editor controls").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiPresetControls"))
+        .addClientMixins("nei.MixinPresetControls")),
     NEI_CONTROL_LABELS(new MixinBuilder("Center NEI quantity and pull labels").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NEI)
         .setApplyIf(() -> PatchSwitches.enabled("neiItemPanel") || PatchSwitches.enabled("neiBookmarkPanel"))

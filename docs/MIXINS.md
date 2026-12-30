@@ -82,7 +82,7 @@ is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
 ## HUD behind menus
 
 * `menuHud` hides the gameplay overlay behind Options, Controls, video and shader settings,
-  the mod list, Catalogue, Forge config screens and Carbon. It leaves chat, inventories,
+  the mod list, Catalogue, NEI options and editors, Forge config screens and Carbon. It leaves chat, inventories,
   HUD editors and the loading overlay alone. With this off, `carbonDashboardWidgets`
   can still hide just the two Dashboard widgets in Carbon.
 * `creativeHotbar` skips only Forge's hotbar in Creative inventory. The inventory
@@ -102,6 +102,10 @@ is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
 * `inventoryPotionSidebar` places ServerUtilities shortcuts above the player
   inventory if they would cover an effect card. Hit testing uses the same positions.
   ServerUtilities restores the usual layout when the effects are gone.
+* `neiOptionsBackground` replaces the dirt strips in NEI settings, sorting and presets with
+  translucent shading when Clear My Background is present. Scrolled rows stay inside the list.
+* `neiPresetControls` reserves space for the Enabled label and gives the mode buttons a
+  second row if the localized labels would overlap. The item grid starts below the last row.
 * `neiBookmarkPanel` fits the page count and list controls inside the bookmark panel. The pull button
   stays with the list controls on inventories that support it.
 * `neiRecipeCounter` reserves space for three-digit page numbers during recipe and usage searches.

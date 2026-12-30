@@ -125,6 +125,10 @@ public final class MenuHud {
 
             // Match optional screens without loading their mods.
             switch (type.getName()) {
+                case "codechicken.nei.config.GuiOptionList":
+                case "codechicken.nei.config.GuiOptionPane":
+                case "codechicken.nei.config.GuiPanelSettings":
+                case "codechicken.nei.config.preset.GuiPresetSettings":
                 case "com.cleanroommc.catalogue.client.screen.CatalogueModListScreen":
                 case "carbonconfiglib.gui.base.screen.BaseCarbonScreen":
                 case "carbonconfiglib.gui.base.screen.LayeredScreen":
