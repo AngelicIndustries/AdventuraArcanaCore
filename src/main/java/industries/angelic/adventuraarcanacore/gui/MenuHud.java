@@ -132,6 +132,7 @@ public final class MenuHud {
                 case "com.cleanroommc.catalogue.client.screen.CatalogueModListScreen":
                 case "carbonconfiglib.gui.base.screen.BaseCarbonScreen":
                 case "carbonconfiglib.gui.base.screen.LayeredScreen":
+                case "industries.angelic.salamander.skin.expression.ExpressionEditorScreen":
                 case "industries.angelic.wawelauth.client.gui.GuiSkinCustomization":
                 case "me.flashyreese.mods.reeses_sodium_options.client.gui.ReeseSodiumVideoOptionsScreen":
                 case "net.coderbot.iris.gui.screen.ShaderPackScreen":

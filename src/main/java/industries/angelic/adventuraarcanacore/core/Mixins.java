@@ -48,6 +48,9 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.NEI)
         .setApplyIf(() -> PatchSwitches.enabled("neiPresetControls"))
         .addClientMixins("nei.MixinPresetControls")),
+    NEI_DISABLED_COLORS(new MixinBuilder("Improve disabled NEI button contrast").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .addClientMixins("nei.MixinDisabledColors")),
     NEI_CONTROL_LABELS(new MixinBuilder("Center NEI quantity and pull labels").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NEI)
         .setApplyIf(() -> PatchSwitches.enabled("neiItemPanel") || PatchSwitches.enabled("neiBookmarkPanel"))

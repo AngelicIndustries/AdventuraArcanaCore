@@ -14,6 +14,21 @@ import org.junit.Test;
 public class ButtonTexturesTest {
 
     @Test
+    public void disabledNeiColorsFollowButtonSettings() {
+        for (String key : new String[] { "enabled", "nei", "neiDisabledContrast" }) {
+            Configuration config = new Configuration();
+            assertTrue(
+                ButtonStyle.read(config)
+                    .improveNeiContrast());
+            config.get("buttons", key, true)
+                .set(false);
+            assertFalse(
+                ButtonStyle.read(config)
+                    .improveNeiContrast());
+        }
+    }
+
+    @Test
     public void spruceAndHoney() {
         ButtonStyle style = ButtonStyle.DEFAULT;
         assertTrue(style.enabled);

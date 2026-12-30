@@ -26,16 +26,19 @@ public final class ButtonStyle {
     final boolean serverUtilities;
     final boolean cookingForBlockheads;
     final boolean nei;
+    private final boolean neiDisabledContrast;
     final String texture;
     final int hoverColor;
     final int hoverOpacity;
 
     ButtonStyle(boolean enabled, String texture, String color, int opacity) {
-        this(enabled, texture, color, opacity, true, true, true, true, true);
+        this(enabled, texture, color, opacity, true, true, true, true, true, true);
     }
 
     private ButtonStyle(boolean enabled, String texture, String color, int opacity, boolean stoneWaystoneEntries,
-        boolean catalogue, boolean serverUtilities, boolean cookingForBlockheads, boolean nei) {
+        boolean catalogue, boolean serverUtilities, boolean cookingForBlockheads, boolean nei,
+        boolean neiDisabledContrast) {
+        this.neiDisabledContrast = neiDisabledContrast;
         this.nei = nei;
         this.cookingForBlockheads = cookingForBlockheads;
         this.catalogue = catalogue;
@@ -47,6 +50,10 @@ public final class ButtonStyle {
             .matches() ? color.trim() : HONEY;
         hoverColor = Integer.parseInt(hex.startsWith("#") ? hex.substring(1) : hex, 16);
         hoverOpacity = Math.max(0, Math.min(100, opacity));
+    }
+
+    public boolean improveNeiContrast() {
+        return enabled && nei && neiDisabledContrast;
     }
 
     public static ButtonStyle read(Configuration config) {
@@ -95,6 +102,12 @@ public final class ButtonStyle {
                 CATEGORY,
                 true,
                 "Apply the button texture to NEI navigation and recipe actions.",
-                KEY + ".nei"));
+                KEY + ".nei"),
+            config.getBoolean(
+                "neiDisabledContrast",
+                CATEGORY,
+                true,
+                "Brighten NEI's default disabled labels and recipe icons on textured buttons. Keep custom theme colors.",
+                KEY + ".neiDisabledContrast"));
     }
 }

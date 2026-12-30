@@ -103,6 +103,7 @@ adventuraarcanacore.config.buttons.enabled=Use textured buttons
 adventuraarcanacore.config.buttons.stoneWaystoneEntries=Stone Waystones destinations
 adventuraarcanacore.config.buttons.stoneWaystoneEntries.tooltip=Keep the original buttons for destinations. Turn this off to use the pack button texture for them too.
 adventuraarcanacore.config.buttons.catalogue=Style Catalogue buttons
+adventuraarcanacore.config.buttons.neiDisabledContrast=Improve disabled NEI button contrast
 adventuraarcanacore.config.buttons.nei=Style NEI navigation and recipe buttons
 adventuraarcanacore.config.buttons.cookingForBlockheads=Style Cooking for Blockheads sorting buttons
 adventuraarcanacore.config.buttons.serverUtilities=Style ServerUtilities buttons

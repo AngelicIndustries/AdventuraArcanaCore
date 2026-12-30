@@ -82,7 +82,8 @@ is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
 ## HUD behind menus
 
 * `menuHud` hides the gameplay overlay behind Options, Controls, video and shader settings,
-  the mod list, Catalogue, NEI options and editors, Forge config screens and Carbon. It leaves chat, inventories,
+  the mod list, Catalogue, NEI options and editors, Salamander's expression editor, Forge config screens
+  and Carbon. It leaves chat, inventories,
   HUD editors and the loading overlay alone. With this off, `carbonDashboardWidgets`
   can still hide just the two Dashboard widgets in Carbon.
 * `creativeHotbar` skips only Forge's hotbar in Creative inventory. The inventory
@@ -478,6 +479,8 @@ reloads the loaded sheets. Resource pack reloads also pick up changes to the sou
   ServerUtilities keeps the rest of its widget sheet, icons and colored status overlays.
   Resource packs can replace individual faces. Both switches default to true.
 * `nei` applies the selected texture to NEI navigation and recipe buttons, keeping NEI icons and custom faces.
+* `neiDisabledContrast` matches disabled NEI labels and neutral icons to vanilla's gray and lightens
+  the disabled favorite and error icons. It requires `enabled` and `nei` and only changes NEI's stock colors.
 * `cookingForBlockheads` styles the four stock cookbook sorting buttons and brightens the
   letter and graph axes. Custom sprites keep their own artwork. Defaults to true.
 * `stoneWaystoneEntries` defaults to true. For destination rows, `minecraft.MixinWaystoneEntryTexture`
