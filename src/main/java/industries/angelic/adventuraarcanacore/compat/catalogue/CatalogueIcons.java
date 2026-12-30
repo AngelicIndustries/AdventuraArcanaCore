@@ -28,6 +28,7 @@ import com.cleanroommc.catalogue.client.data.IModData;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.ModContainer;
+import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 
 /** Only a visible row starts a read or uploads a finished thumbnail. Catalogue owns the resulting texture. */
 public final class CatalogueIcons {
@@ -61,12 +62,17 @@ public final class CatalogueIcons {
     private static final AtomicInteger queued = new AtomicInteger();
     private static final Map<String, CatalogueIcons> loading = new HashMap<>();
     private final ArrayDeque<String> paths = new ArrayDeque<>();
+    private final String fallback;
     private CompletableFuture<BufferedImage> pending;
 
     private CatalogueIcons(IModData data) {
         String icon = data.getImageIcon();
         String banner = data.getBanner();
+        fallback = PatchSwitches.enabled("catalogueMetadata") && StringUtils.isBlank(data.getItemIcon())
+            ? CatalogueMetadata.get(data.getModId(), "imageIcon")
+            : null;
         add(icon);
+        add(fallback);
         add(banner);
     }
 
@@ -103,11 +109,12 @@ public final class CatalogueIcons {
                 .get(id);
             try {
                 CatalogueImages.Reader reader = CatalogueImages.prepare(owner, path);
+                boolean fit = path.equals(job.fallback);
                 queued.incrementAndGet();
                 job.pending = CompletableFuture.supplyAsync(() -> {
                     try {
                         BufferedImage image = reader.read();
-                        if (image == null || image.getWidth() != image.getHeight()) return null;
+                        if (image == null || (!fit && image.getWidth() != image.getHeight())) return null;
                         return CatalogueImages.fit(image, true);
                     } catch (IOException | RuntimeException | LinkageError e) {
                         Catalogue.LOG.debug("Could not decode Catalogue icon for " + id, e);

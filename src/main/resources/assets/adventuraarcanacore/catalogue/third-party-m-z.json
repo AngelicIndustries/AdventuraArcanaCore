@@ -1,0 +1,240 @@
+{
+  "Mantle": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/Mantle"
+  },
+  "mcpatcherforge": {
+    "license": "Mixed",
+    "website": "https://github.com/mist475/MCPatcherForge",
+    "issues": "https://github.com/GTNewHorizons/Angelica/issues"
+  },
+  "mixinbooterlegacy": {
+    "license": "LGPL-2.1-only",
+    "website": "https://github.com/LegacyModdingMC/UniMixins",
+    "issues": "https://github.com/LegacyModdingMC/UniMixins/issues"
+  },
+  "mixinextras": {
+    "license": "MIT",
+    "website": "https://github.com/LegacyModdingMC/UniMixins",
+    "issues": "https://github.com/LegacyModdingMC/UniMixins/issues"
+  },
+  "mixingasm": {
+    "license": "Unlicense",
+    "website": "https://github.com/LegacyModdingMC/UniMixins",
+    "issues": "https://github.com/LegacyModdingMC/UniMixins/issues"
+  },
+  "MobiusCore": {
+    "license": "CC-BY-NC-SA-4.0",
+    "website": "https://github.com/GTNewHorizons/Opis"
+  },
+  "modularui2": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/ModularUI2",
+    "issues": "https://github.com/CleanroomMC/ModularUI/issues"
+  },
+  "MouseTweaks": {
+    "license": "BSD-3-Clause",
+    "website": "https://github.com/GTNewHorizons/MouseTweaks"
+  },
+  "mowziesmobs": {
+    "license": "All Rights Reserved",
+    "website": "https://github.com/BobMowzie/MowziesMobs-Public",
+    "issues": "https://github.com/BobMowzie/MowziesMobs-Public/issues"
+  },
+  "Natura": {
+    "license": "Mixed",
+    "website": "https://github.com/GTNewHorizons/Natura"
+  },
+  "netherlicious": {
+    "license": "All Rights Reserved",
+    "website": "https://www.curseforge.com/minecraft/mc-mods/netherlicious",
+    "issues": "https://legacy.curseforge.com/minecraft/mc-mods/netherlicious/issues"
+  },
+  "netherportalfix": {
+    "license": "All Rights Reserved",
+    "website": "https://github.com/GTNewHorizons/NetherPortalFix"
+  },
+  "nohotbarneeded": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/NoHotbarNeeded"
+  },
+  "NotEnoughItems": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/NotEnoughItems",
+    "issues": "https://github.com/GTNewHorizons/NotEnoughItems/issues"
+  },
+  "notfine": {
+    "license": "Mixed",
+    "website": "https://github.com/jss2a98aj/NotFine",
+    "issues": "https://github.com/GTNewHorizons/Angelica/issues"
+  },
+  "OpenBlocks": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/OpenBlocks"
+  },
+  "OpenMods": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/OpenModsLib"
+  },
+  "OpenModsCore": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/OpenModsLib"
+  },
+  "Opis": {
+    "license": "CC-BY-NC-SA-4.0",
+    "website": "https://github.com/GTNewHorizons/Opis"
+  },
+  "overloadedarmorbar": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/OverloadedArmorBar"
+  },
+  "plantmegapack": {
+    "license": "All Rights Reserved",
+    "website": "https://web.archive.org/web/20180427172405/http://10paksmods.net/"
+  },
+  "ProjectZulu|Core": {
+    "website": "https://github.com/soultek101/projectzulu1.7.10",
+    "issues": "https://github.com/soultek101/projectzulu1.7.10/issues"
+  },
+  "RealisticTorches": {
+    "license": "CC-BY-NC-SA-4.0",
+    "website": "https://github.com/MattCzyr/RealisticTorches",
+    "issues": "https://github.com/MattCzyr/RealisticTorches/issues"
+  },
+  "reccomplex": {
+    "license": "All Rights Reserved",
+    "website": "https://github.com/Miradae/Recurrent-Complex-Unofficial",
+    "issues": "https://github.com/Miradae/Recurrent-Complex-Unofficial/issues"
+  },
+  "saltymod": {
+    "license": "Artistic-2.0",
+    "website": "https://github.com/DarkBumus/SaltyMod-Expanded",
+    "issues": "https://github.com/DarkBumus/SaltyMod-Expanded/issues"
+  },
+  "salutation": {
+    "version": "1.0.2",
+    "license": "Apache-2.0",
+    "website": "https://github.com/Speiger/Salutation",
+    "issues": "https://github.com/Speiger/Salutation/issues"
+  },
+  "Schematica": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/Schematica"
+  },
+  "serverutilities": {
+    "license": "LGPL-3.0-or-later",
+    "website": "https://github.com/GTNewHorizons/ServerUtilities",
+    "issues": "https://github.com/GTNewHorizons/ServerUtilities/issues"
+  },
+  "shaderfixer": {
+    "website": "https://github.com/kotmatross28729/Shader-fixer",
+    "issues": "https://github.com/kotmatross28729/Shader-fixer/issues"
+  },
+  "shouldersurfing": {
+    "license": "MIT",
+    "website": "https://github.com/Exopandora/ShoulderSurfing",
+    "issues": "https://github.com/Exopandora/ShoulderSurfing/issues"
+  },
+  "SpecialMobs": {
+    "license": "GPL-3.0-only",
+    "website": "https://github.com/FatherToast/SpecialMobs",
+    "issues": "https://github.com/FatherToast/SpecialMobs/issues"
+  },
+  "SpiceOfLife": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/SpiceOfLife",
+    "issues": "https://github.com/GTNewHorizons/SpiceOfLife/issues"
+  },
+  "spongemixins": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/LegacyModdingMC/UniMixins",
+    "issues": "https://github.com/LegacyModdingMC/UniMixins/issues"
+  },
+  "StorageDrawers": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/StorageDrawers"
+  },
+  "StorageDrawersBop": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/StorageDrawers"
+  },
+  "StorageDrawersErebus": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/StorageDrawers"
+  },
+  "StorageDrawersForestry": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/StorageDrawers"
+  },
+  "StorageDrawersMisc": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/StorageDrawers"
+  },
+  "StorageDrawersNatura": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/StorageDrawers"
+  },
+  "structurememory": {
+    "license": "Apache-2.0",
+    "website": "https://modrinth.com/mod/strm"
+  },
+  "supernova": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/supernova",
+    "issues": "https://github.com/GTNewHorizons/supernova/issues"
+  },
+  "TML": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/TooMuchLoot"
+  },
+  "TwilightForest": {
+    "license": "LGPL-2.1-or-later",
+    "website": "https://github.com/GTNewHorizons/twilightforest",
+    "issues": "https://github.com/GTNewHorizons/twilightforest/issues"
+  },
+  "txloader": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/TX-Loader",
+    "issues": "https://github.com/GTNewHorizons/TX-Loader/issues"
+  },
+  "unimixins": {
+    "license": "Mixed",
+    "website": "https://github.com/LegacyModdingMC/UniMixins",
+    "issues": "https://github.com/LegacyModdingMC/UniMixins/issues"
+  },
+  "unimixins-compat": {
+    "license": "Unlicense",
+    "website": "https://github.com/LegacyModdingMC/UniMixins",
+    "issues": "https://github.com/LegacyModdingMC/UniMixins/issues"
+  },
+  "unimixins-mixin": {
+    "license": "MIT AND Unlicense",
+    "website": "https://github.com/LegacyModdingMC/UniMixins",
+    "issues": "https://github.com/LegacyModdingMC/UniMixins/issues"
+  },
+  "VillageNames": {
+    "license": "GPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/VillageNames"
+  },
+  "Waila": {
+    "license": "CC-BY-NC-SA-4.0",
+    "website": "https://github.com/GTNewHorizons/waila"
+  },
+  "WailaHarvestability": {
+    "license": "Unlicense",
+    "website": "https://github.com/GTNewHorizons/WailaHarvestability"
+  },
+  "wailaplugins": {
+    "license": "CC-BY-NC-SA-4.0",
+    "website": "https://github.com/GTNewHorizons/WAILAPlugins"
+  },
+  "wawla": {
+    "license": "LGPL-2.1-only",
+    "website": "https://github.com/GTNewHorizons/WAWLA"
+  },
+  "wildmobsmod": {
+    "license": "CC-BY-NC-3.0",
+    "website": "https://github.com/teamhollow/wildmobs",
+    "issues": "https://github.com/teamhollow/wildmobs/issues"
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "adventurebackpack": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/adventurebackpack.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/adventurebackpack.png"
+  },
+  "amazingtrophies": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/amazingtrophies.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/amazingtrophies.png"
+  },
+  "angelica": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/angelica.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/angelica.png"
+  },
+  "antiidconflict": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/antiidconflict.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/antiidconflict.png"
+  },
+  "antiquities": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/antiquities.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/antiquities.png"
+  },
+  "AppleCore": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/applecore.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/applecore.png"
+  },
+  "archaicfix": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/archaicfix.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/archaicfix.png"
+  },
+  "battlegear2": {
+    "imageIcon": "battlegear2:textures/items/bg-icon.png"
+  },
+  "BattleTowers": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/atomicstrykers-battle-towers.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/atomicstrykers-battle-towers.png"
+  },
+  "Baubles": {
+    "logo": "/BLogo.png"
+  },
+  "BetterAchievements": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/betterachievements.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/betterachievements.png"
+  },
+  "BetterFoliage": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/better-foliage.jpg"
+  },
+  "bettersleeping": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/bettersleeping.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/bettersleeping.png"
+  },
+  "bettersleepingcore": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/bettersleeping.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/bettersleeping.png"
+  },
+  "BiblioCraft": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/bibliocraft.png"
+  },
+  "BiblioWoodsBoP": {
+    "imageIcon": "/curseForge_small.png"
+  },
+  "BiblioWoodsNatura": {
+    "imageIcon": "/curseForge_small.png"
+  },
+  "BiomesOPlenty": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/biomes-o-plenty.png"
+  },
+  "bogosorter": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/bogosorter.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/bogosorter.png"
+  },
+  "bugtorch": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/bugtorch.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/bugtorch.png"
+  },
+  "chunkapicore": {
+    "logo": "@chunkapi/chunkapi.png",
+    "imageIcon": "@chunkapi/chunkapi.png"
+  },
+  "CodeChickenCore": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/codechickencore.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/codechickencore.png"
+  },
+  "controlling": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/controlling.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/controlling.png"
+  },
+  "cookingforblockheads": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/cookingforblockheads.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/cookingforblockheads.png"
+  },
+  "custommainmenu": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/custommainmenu.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/custommainmenu.png"
+  },
+  "darkerer": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/darkerer.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/darkerer.png"
+  },
+  "defaultkeys": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/defaultkeys.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/defaultkeys.png"
+  },
+  "defaultserverlist": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/defaultserverlist.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/defaultserverlist.png"
+  },
+  "defaultworldgenerator": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/defaultworldgenerator.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/defaultworldgenerator.png"
+  },
+  "dimdoors": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/dimensionaldoors.png"
+  },
+  "Ding": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/ding.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/ding.png"
+  },
+  "dmod": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/dmod.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/dmod.png"
+  },
+  "endercore": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/endercore.jpg",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/endercore.jpg"
+  },
+  "endlessids_biome": {
+    "logo": "@endlessids/endlessids.png",
+    "imageIcon": "@endlessids/endlessids.png"
+  },
+  "endlessids_blockitem": {
+    "logo": "@endlessids/endlessids.png",
+    "imageIcon": "@endlessids/endlessids.png"
+  },
+  "endlessids_datawatcher": {
+    "logo": "@endlessids/endlessids.png",
+    "imageIcon": "@endlessids/endlessids.png"
+  },
+  "endlessids_enchantment": {
+    "logo": "@endlessids/endlessids.png",
+    "imageIcon": "@endlessids/endlessids.png"
+  },
+  "endlessids_potion": {
+    "logo": "@endlessids/endlessids.png",
+    "imageIcon": "@endlessids/endlessids.png"
+  },
+  "euphoria_patcher": {
+    "logo": "/icon.png",
+    "imageIcon": "/icon.png"
+  },
+  "excore": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/excore.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/excore.png"
+  },
+  "exoticbirds": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/exoticbirds.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/exoticbirds.png"
+  },
+  "explosiveenhancement": {
+    "imageIcon": "explosiveenhancement:icon.png"
+  },
+  "extremesoundmuffler": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/extreme-sound-muffler.png"
+  },
+  "falsepatternlib": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/falsepatternlib.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/falsepatternlib.png"
+  },
+  "fluxloading": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/fluxloading.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/fluxloading.png"
+  },
+  "gaiablossom": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gaiablossom.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gaiablossom.png"
+  },
+  "GolemTweaks": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/golemtweaks.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/golemtweaks.png"
+  },
+  "Growthcraft": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Apples": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Bamboo": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Bees": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Cellar": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Fishtrap": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Grapes": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Hops": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Milk": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "Growthcraft|Rice": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/growthcraft-community-edition.png"
+  },
+  "gtnhlib": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhlib.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhlib.png"
+  },
+  "GTNHLib Core": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhlib.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhlib.png"
+  },
+  "gtnhmixins": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png"
+  },
+  "harvestcraft": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/harvestcraft.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/harvestcraft.png"
+  },
+  "hodgepodge": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/hodgepodge.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/hodgepodge.png"
+  },
+  "HungerOverhaul": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/hungeroverhaul.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/hungeroverhaul.png"
+  },
+  "itlt": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/itlt.jpg",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/itlt.jpg"
+  },
+  "ivtoolkit": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/ivtoolkit.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/ivtoolkit.png"
+  },
+  "JustAnotherSpawner": {
+    "logo": "jas:logo.png"
+  },
+  "llibrary": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/llibrary.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/llibrary.png"
+  },
+  "LunatriusCore": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/lunatriuscore.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/lunatriuscore.png"
+  },
+  "lwjgl3ify": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/lwjgl3ify.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/lwjgl3ify.png"
+  },
+  "mcpatcherforge": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/angelica.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/angelica.png"
+  },
+  "mixinbooterlegacy": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png"
+  },
+  "mixinextras": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png"
+  },
+  "mixingasm": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png"
+  },
+  "MoCreatures": {
+    "imageIcon": "mocreatures:logo.png"
+  },
+  "MouseTweaks": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/mouse-tweaks.png"
+  },
+  "mowziesmobs": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/mowzies-mobs.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/mowzies-mobs.png"
+  },
+  "Natura": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/natura.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/natura.png"
+  },
+  "netherlicious": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/netherlicious.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/netherlicious.png"
+  },
+  "netherportalfix": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/netherportalfix.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/netherportalfix.png"
+  },
+  "NotEnoughItems": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/notenoughitems-unofficial.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/notenoughitems-unofficial.png"
+  },
+  "notfine": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/angelica.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/angelica.png"
+  },
+  "OpenBlocks": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/openblocks.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/openblocks.png"
+  },
+  "OpenMods": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/openblocks.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/openblocks.png"
+  },
+  "OpenModsCore": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/openblocks.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/openblocks.png"
+  },
+  "overloadedarmorbar": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/overloaded-armor-bar.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/overloaded-armor-bar.png"
+  },
+  "ProjectZulu|Core": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/project-zulu.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/project-zulu.png"
+  },
+  "RealisticTorches": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/realistic-torches.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/realistic-torches.png"
+  },
+  "Roguelike": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/roguelike.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/roguelike.png"
+  },
+  "saltymod": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/saltymod-expanded.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/saltymod-expanded.png"
+  },
+  "salutation": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/salutation.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/salutation.png"
+  },
+  "serverutilities": {
+    "logo": "serverutilities:textures/logo_small.png",
+    "imageIcon": "serverutilities:textures/logo_small.png"
+  },
+  "sonicvisuals": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/sonicvisuals.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/sonicvisuals.png"
+  },
+  "SpecialMobs": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/special-mobs.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/special-mobs.png"
+  },
+  "SpiceOfLife": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/spice-of-life-carrot-edition-unofficial.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/spice-of-life-carrot-edition-unofficial.png"
+  },
+  "spongemixins": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png"
+  },
+  "StorageDrawers": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png"
+  },
+  "StorageDrawersBop": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png"
+  },
+  "StorageDrawersErebus": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png"
+  },
+  "StorageDrawersForestry": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png"
+  },
+  "StorageDrawersMisc": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png"
+  },
+  "StorageDrawersNatura": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/storage-drawers-unofficial.png"
+  },
+  "TML": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/toomuchloot.jpg",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/toomuchloot.jpg"
+  },
+  "TwilightForest": {
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/the-twilight-forest.png"
+  },
+  "unimixins": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png"
+  },
+  "unimixins-compat": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png"
+  },
+  "unimixins-mixin": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/gtnhmixins.png"
+  },
+  "VillageNames": {
+    "imageIcon": "villagenames:vn_logo.png"
+  },
+  "Waila": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/waila.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/waila.png"
+  },
+  "WailaHarvestability": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/waila-harvestability.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/waila-harvestability.png"
+  },
+  "wailaplugins": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/waila-plugins.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/waila-plugins.png"
+  },
+  "wawla": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/wawla.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/wawla.png"
+  },
+  "wildmobsmod": {
+    "logo": "adventuraarcanacore:textures/catalogue/logos/wild-mobs-mod.png",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/logos/wild-mobs-mod.png"
+  }
+}

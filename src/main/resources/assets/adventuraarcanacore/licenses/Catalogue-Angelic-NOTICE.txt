@@ -1,0 +1,27 @@
+Angelic Industries Catalogue artwork
+=====================================
+
+These PNGs are unmodified. The license pictures come from README footers.
+Projects that share a picture use a single copy. LGPLv3 uses Minemoticon's
+built-in :minemoticon/license: resource directly.
+
+angelic_mit.png
+https://github.com/AngelicIndustries/Biomic/blob/27a8d165de4dd007e134f2cd18a0baf34b38ae70/images/license_small.png
+
+angelic_gpl.png
+https://github.com/AngelicIndustries/uralte-zauber/blob/672504d09a602a50cfb3a53947cf038765df1117/images/license_small.png
+
+angelic_wtfpl.png
+https://github.com/AngelicIndustries/vrap/blob/ebdb116f7dd09434dd00cb42ead6a60c4230640a/images/WTFPL_badge.png
+
+java4shellfix.png
+https://github.com/AngelicIndustries/Java4ShellFix/blob/29f8d0da5d14c52c7dc27e5e132cd91eab0af1d6/images/logo.png
+
+cmotd.png
+https://github.com/AngelicIndustries/CustomMOTD/blob/341782f935b4bd0554713c44620890eb964c6cdc/images/logo_small.png
+
+Other image paths refer to the assets of the installed mod.
+
+License labels follow the mods' own declarations and their project licenses.
+Dimensional Doors and Even Mo' Bends use the terms for the combined binaries.
+See the projects for separate terms covering upstream code and assets.

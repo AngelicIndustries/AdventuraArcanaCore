@@ -1,0 +1,291 @@
+Catalogue project artwork
+=========================
+
+Angelica and lwjgl3ify use unmodified project logos
+from the following LGPL-3.0 repositories. The license texts are included
+in Binnie-LGPL-3.0.txt and GPL-3.0.txt in this directory.
+
+angelica.png - Angelica contributors
+https://github.com/GTNewHorizons/Angelica/blob/91120d335435141796bc23bffb8ebba038c40075/img/logo-1x.png
+https://github.com/GTNewHorizons/Angelica/blob/91120d335435141796bc23bffb8ebba038c40075/LICENSE
+
+lwjgl3ify.png - lwjgl3ify contributors
+https://github.com/GTNewHorizons/lwjgl3ify/blob/15732c7bdd0f2cee6842f04f067e2f82391cec5d/logo.png
+https://github.com/GTNewHorizons/lwjgl3ify/blob/15732c7bdd0f2cee6842f04f067e2f82391cec5d/logo.svg
+https://github.com/GTNewHorizons/lwjgl3ify/blob/15732c7bdd0f2cee6842f04f067e2f82391cec5d/LICENSE
+
+Publisher artwork
+=================
+
+The following are unmodified project images from CurseForge and Modrinth.
+They identify the listed projects or their upstreams in Catalogue Vintage.
+Each remains the work of its respective authors. Shared components can
+reuse the same file. Other paths reference artwork in the installed mods.
+
+adventurebackpack.png - adventurebackpack
+https://www.curseforge.com/minecraft/mc-mods/adventure-backpack
+https://media.forgecdn.net/avatars/11/578/635495399213671511.png
+
+amazingtrophies.png - amazingtrophies
+https://www.curseforge.com/minecraft/mc-mods/amazing-trophies
+https://media.forgecdn.net/avatars/914/426/638371518919101938.png
+
+antiidconflict.png - antiidconflict
+https://www.curseforge.com/minecraft/mc-mods/anti-id-conflict
+https://media.forgecdn.net/avatars/43/59/636016824766912331.png
+
+antiquities.png - antiquities
+https://modrinth.com/mod/antiquities
+https://cdn.modrinth.com/data/mLlXOiWT/19fa17725ea6a8c4799a0e30079437cbfe0bd048.png
+
+applecore.png - AppleCore
+https://www.curseforge.com/minecraft/mc-mods/applecore
+https://media.forgecdn.net/avatars/10/890/635470227462201468.png
+
+archaicfix.png - archaicfix
+https://www.curseforge.com/minecraft/mc-mods/archaicfix
+https://media.forgecdn.net/avatars/609/929/637991283977604833.png
+
+atomicstrykers-battle-towers.png - BattleTowers
+https://www.curseforge.com/minecraft/mc-mods/atomicstrykers-battle-towers
+https://media.forgecdn.net/avatars/14/507/635597663808453635.png
+
+better-foliage.jpg - BetterFoliage
+https://www.curseforge.com/minecraft/mc-mods/better-foliage
+https://media.forgecdn.net/avatars/15/183/635617738158724007.jpeg
+
+betterachievements.png - BetterAchievements
+https://www.curseforge.com/minecraft/mc-mods/betterachievements
+https://media.forgecdn.net/avatars/25/178/635768875530335165.png
+
+bettersleeping.png - bettersleeping, bettersleepingcore
+https://www.curseforge.com/minecraft/mc-mods/better-sleeping
+https://media.forgecdn.net/avatars/14/51/635583690672126754.png
+
+bibliocraft.png - BiblioCraft
+https://www.curseforge.com/minecraft/mc-mods/bibliocraft
+https://media.forgecdn.net/avatars/15/21/635611956600094795.png
+
+biomes-o-plenty.png - BiomesOPlenty
+https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty
+https://media.forgecdn.net/avatars/477/194/637771671789296797.png
+
+bogosorter.png - bogosorter
+https://www.curseforge.com/minecraft/mc-mods/inventory-bogosorter
+https://media.forgecdn.net/avatars/557/657/637904734114975779.png
+
+bugtorch.png - bugtorch
+https://www.curseforge.com/minecraft/mc-mods/bugtorch
+https://media.forgecdn.net/avatars/2089/670/639266517629559678.png
+
+codechickencore.png - CodeChickenCore
+https://modrinth.com/mod/codechickencore-unofficial
+https://cdn.modrinth.com/data/qMOdaUOs/516e5507d0d371c1d41b169c6d9cefcc468c657c.png
+
+controlling.png - controlling
+https://www.curseforge.com/minecraft/mc-mods/controlling
+https://media.forgecdn.net/avatars/49/603/636079972364045115.png
+
+cookingforblockheads.png - cookingforblockheads
+https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads
+https://media.forgecdn.net/avatars/1979/168/639221218935522384.png
+
+custommainmenu.png - custommainmenu
+https://www.curseforge.com/minecraft/mc-mods/custom-main-menu
+https://media.forgecdn.net/avatars/13/18/635549180463548679.png
+
+darkerer.png - darkerer
+https://www.curseforge.com/minecraft/mc-mods/darkerer
+https://media.forgecdn.net/avatars/1194/346/638769822512988482.png
+
+defaultkeys.png - defaultkeys
+https://www.curseforge.com/minecraft/mc-mods/default-options
+https://media.forgecdn.net/avatars/25/393/635772772655629740.png
+
+defaultserverlist.png - defaultserverlist
+https://www.curseforge.com/minecraft/mc-mods/defaultserverlist
+https://media.forgecdn.net/avatars/491/288/637800166102635594.png
+
+defaultworldgenerator.png - defaultworldgenerator
+https://www.curseforge.com/minecraft/mc-mods/default-world-generator
+https://media.forgecdn.net/avatars/134/283/636490642707288645.png
+
+dimensionaldoors.png - dimdoors
+https://www.curseforge.com/minecraft/mc-mods/dimensionaldoors
+https://media.forgecdn.net/avatars/362/124/637528582964080834.png
+
+ding.png - Ding
+https://www.curseforge.com/minecraft/mc-mods/ding
+https://media.forgecdn.net/avatars/19/170/635690976778588959.png
+
+dmod.png - dmod
+https://www.curseforge.com/minecraft/mc-mods/dmod
+https://media.forgecdn.net/avatars/417/251/637640860111730447.png
+
+endercore.jpg - endercore
+https://www.curseforge.com/minecraft/mc-mods/endercore
+https://media.forgecdn.net/avatars/20/10/635705133000275418.jpeg
+
+excore.png - excore
+https://www.curseforge.com/minecraft/mc-mods/excore
+https://media.forgecdn.net/avatars/21/936/635734986841565934.png
+
+exoticbirds.png - exoticbirds
+https://www.curseforge.com/minecraft/mc-mods/exotic-birds
+https://media.forgecdn.net/avatars/36/138/635934725702261881.png
+
+extreme-sound-muffler.png - extremesoundmuffler
+https://www.curseforge.com/minecraft/mc-mods/extreme-sound-muffler
+https://media.forgecdn.net/avatars/314/978/637414152851892931.png
+
+falsepatternlib.png - falsepatternlib
+https://www.curseforge.com/minecraft/mc-mods/fplib
+https://media.forgecdn.net/avatars/596/665/637972954200933981.png
+
+fluxloading.png - fluxloading
+https://modrinth.com/mod/fluxloading
+https://cdn.modrinth.com/data/4wUdJMun/84cf79f1893dc3e0403da05fe56ce50a885d035f.png
+
+gaiablossom.png - gaiablossom
+https://www.curseforge.com/minecraft/mc-mods/gaiatweaks
+https://media.forgecdn.net/avatars/1584/786/639025670511522304.png
+
+golemtweaks.png - GolemTweaks
+https://www.curseforge.com/minecraft/mc-mods/golem-tweaks
+https://media.forgecdn.net/avatars/686/464/638069585657425175.png
+
+growthcraft-community-edition.png - Growthcraft
+https://www.curseforge.com/minecraft/mc-mods/growthcraft-community-edition
+https://media.forgecdn.net/avatars/351/825/637506631067507743.png
+
+gtnhlib.png - GTNHLib Core, gtnhlib
+https://modrinth.com/mod/gtnhlib
+https://cdn.modrinth.com/data/vTvnv7qp/9236c17eda8207ac1523d5d6ff10ec7debbc8e41.png
+
+gtnhmixins.png - gtnhmixins, mixinbooterlegacy, mixinextras, mixingasm, spongemixins, unimixins, unimixins-compat, unimixins-mixin
+https://www.curseforge.com/minecraft/mc-mods/unimixins
+https://media.forgecdn.net/avatars/777/348/638120252729888127.png
+
+harvestcraft.png - harvestcraft
+https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft
+https://media.forgecdn.net/avatars/8/22/635395662875748995.png
+
+hodgepodge.png - hodgepodge
+https://modrinth.com/mod/hodgepodge
+https://cdn.modrinth.com/data/6QQe8Ldy/53bc4fb46a41da8f4165d4b0725a57468a94adc3.png
+
+hungeroverhaul.png - HungerOverhaul
+https://www.curseforge.com/minecraft/mc-mods/hunger-overhaul
+https://media.forgecdn.net/avatars/10/893/635470330077756031.png
+
+itlt.jpg - itlt
+https://www.curseforge.com/minecraft/mc-mods/its-the-little-things
+https://media.forgecdn.net/avatars/21/354/635726324249723594.jpeg
+
+ivtoolkit.png - ivtoolkit
+https://www.curseforge.com/minecraft/mc-mods/ivtoolkit
+https://media.forgecdn.net/avatars/10/949/635474108213063984.png
+
+llibrary.png - llibrary
+https://www.curseforge.com/minecraft/mc-mods/llibrary
+https://media.forgecdn.net/avatars/36/938/635945231023485157.png
+
+lunatriuscore.png - LunatriusCore
+https://www.curseforge.com/minecraft/mc-mods/lunatriuscore
+https://media.forgecdn.net/avatars/15/195/635618414430115697.png
+
+mouse-tweaks.png - MouseTweaks
+https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks
+https://media.forgecdn.net/avatars/467/691/637749969243449870.png
+
+mowzies-mobs.png - mowziesmobs
+https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs
+https://media.forgecdn.net/avatars/156/392/636639048661099951.png
+
+natura.png - Natura
+https://www.curseforge.com/minecraft/mc-mods/natura
+https://media.forgecdn.net/avatars/4/707/635351427286417486.png
+
+netherlicious.png - netherlicious
+https://www.curseforge.com/minecraft/mc-mods/netherlicious
+https://media.forgecdn.net/avatars/279/99/637276471801325877.png
+
+netherportalfix.png - netherportalfix
+https://www.curseforge.com/minecraft/mc-mods/netherportalfix
+https://media.forgecdn.net/avatars/33/283/635893403164870085.png
+
+notenoughitems-unofficial.png - NotEnoughItems
+https://modrinth.com/mod/notenoughitems-unofficial
+https://cdn.modrinth.com/data/iNPc3Onu/7fe34bf7003b32d7572fea90b52e32e9eb808af9.png
+
+openblocks.png - OpenBlocks, OpenMods, OpenModsCore
+https://www.curseforge.com/minecraft/mc-mods/openblocks
+https://media.forgecdn.net/avatars/15/500/635627202701062350.png
+
+overloaded-armor-bar.png - overloadedarmorbar
+https://www.curseforge.com/minecraft/mc-mods/overloaded-armor-bar
+https://media.forgecdn.net/avatars/190/386/636855470698559314.png
+
+project-zulu.png - ProjectZulu|Core
+https://www.curseforge.com/minecraft/mc-mods/project-zulu
+https://media.forgecdn.net/avatars/5/647/635351431846943089.png
+
+realistic-torches.png - RealisticTorches
+https://modrinth.com/mod/realistic-torches
+https://cdn.modrinth.com/data/iQYnQIfP/17bdd236748713915a9cc0455306f6f357292999.png
+
+roguelike.png - Roguelike
+https://www.curseforge.com/minecraft/mc-mods/roguelike-dungeons
+https://media.forgecdn.net/avatars/8/220/635399586447386068.png
+
+saltymod-expanded.png - saltymod
+https://modrinth.com/mod/saltymod-expanded
+https://cdn.modrinth.com/data/JQpPGsYy/5b10274cdc962630015ca5ce94d91fb2b11106c5.png
+
+salutation.png - salutation
+https://www.curseforge.com/minecraft/mc-mods/salutation
+https://media.forgecdn.net/avatars/1419/735/638919882740050117.png
+
+sonicvisuals.png - sonicvisuals
+https://www.curseforge.com/minecraft/mc-mods/enhancedvisuals
+https://media.forgecdn.net/avatars/79/24/636176569095925637.png
+
+special-mobs.png - SpecialMobs
+https://www.curseforge.com/minecraft/mc-mods/special-mobs
+https://media.forgecdn.net/avatars/609/999/637991408908278129.png
+
+spice-of-life-carrot-edition-unofficial.png - SpiceOfLife
+https://modrinth.com/mod/spice-of-life-carrot-edition-unofficial
+https://cdn.modrinth.com/data/AbPBTO0Y/9fdfdff3a02da6f6ad1af079e5cea0b4427fc120.png
+
+storage-drawers-unofficial.png - StorageDrawers, StorageDrawersBop, StorageDrawersErebus, StorageDrawersForestry, StorageDrawersMisc, StorageDrawersNatura
+https://modrinth.com/mod/storage-drawers-unofficial
+https://cdn.modrinth.com/data/C0xOkNfT/f6040a9b186c53071a6996f64d7f48d9fde3900c.png
+
+the-twilight-forest.png - TwilightForest
+https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest
+https://media.forgecdn.net/avatars/14/212/635589178760357568.png
+
+toomuchloot.jpg - TML
+https://www.curseforge.com/minecraft/mc-mods/toomuchloot
+https://media.forgecdn.net/avatars/7/545/635384740834588482.jpeg
+
+waila-harvestability.png - WailaHarvestability
+https://www.curseforge.com/minecraft/mc-mods/waila-harvestability
+https://media.forgecdn.net/avatars/6/741/635367541803914396.png
+
+waila-plugins.png - wailaplugins
+https://www.curseforge.com/minecraft/mc-mods/waila-plugins
+https://media.forgecdn.net/avatars/12/713/635539701519639153.png
+
+waila.png - Waila
+https://www.curseforge.com/minecraft/mc-mods/waila
+https://media.forgecdn.net/avatars/17/140/635658524720529782.png
+
+wawla.png - wawla
+https://www.curseforge.com/minecraft/mc-mods/wawla
+https://media.forgecdn.net/avatars/11/204/635483047149673159.png
+
+wild-mobs-mod.png - wildmobsmod
+https://www.curseforge.com/minecraft/mc-mods/wild-mobs-mod
+https://media.forgecdn.net/avatars/101/145/636320758013820336.png

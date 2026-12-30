@@ -543,6 +543,41 @@ resource manager, texture uploads and Catalogue's cache. Only rows without an im
 look up a fallback item in the creative tabs and item registry. The first registry
 lookup indexes the first item for each mod so later rows skip the scan.
 
+`catalogueMetadata` fills gaps in Catalogue Vintage 1.0.8 on the client. The
+`catalogue` mixins leave Forge metadata and the mod jars alone. Catalogue's own overrides
+and the installed mod's values take priority. AAC strips formatting codes from links,
+adds a missing scheme and falls back when the result is unusable. It also handles null
+custom properties from coremods. Only the retired Plant Mega Pack homepage is redirected
+to the archive. Salutation's `version` override applies to the unresolved placeholder
+in its 1.0.2 jar. Both versions change in Catalogue only.
+
+The tables in `assets/adventuraarcanacore/catalogue/` use exact Forge mod IDs. Add
+`website`, `issues` and `license` to `angelic.json` or the relevant third-party file.
+See [A through L](catalogue/third-party-a-l.md) and [M through Z](catalogue/third-party-m-z.md)
+for sources. Omit unverified licenses and disabled trackers. AAC makes no network requests.
+
+`logos.json` supplies `logo` for a banner and `imageIcon` for a square list icon.
+Use `domain:path` for a Minecraft resource or `/path` for a file inside that mod's jar.
+Use `@modid/path` to read a parent mod's jar for a synthetic child without its own
+source file. Use only published project artwork. Existing item icons take priority.
+AAC retries missing images and non-square list icons before Catalogue
+validates and caches them. List icons use transparent padding to keep the original proportions.
+The source images retain their original resolution. AAC limits the uploaded textures to
+64 pixels for list icons and 512 pixels for banners.
+
+With Minemoticon installed, AAC registers the hidden `aaclicenses` pack and prefixes
+the displayed license with one emoji. Existing emoji prefixes survive. The optional
+`icon` field selects a shared Angelic footer badge or Minemoticon's LGPLv3 badge when
+the license matches. Other entries use standard icons by license family. The license row
+passes wide badges to Minemoticon's renderer with their original proportions and reserves
+space for the text. LGPLv2.1 keeps a version-neutral badge. See the
+`Catalogue-*-NOTICE.txt` files in `assets/adventuraarcanacore/licenses/` for art credits.
+
+`catalogueLayout` adjusts the mod details header independently. Long names scale down,
+then use an ellipsis. The mod ID moves above the version when the two strings cannot
+share a line. If any action label would overflow, all three buttons show just their
+icons. Hover over a compact button or truncated text for the full label.
+
 ## Carbon Config
 
 `carbonConfig` lets Carbon handle Forge settings on the client. Angelica loads Forge configuration

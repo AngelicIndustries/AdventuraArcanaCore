@@ -1,0 +1,64 @@
+Catalogue license icons
+=======================
+
+The files in textures/catalogue/licenses identify license families. The
+mod's license text gives the specific terms. The icons imply no endorsement.
+SVG originals were rendered as PNG for Minecraft.
+
+gpl.png, lgpl.png and agpl.png
+GNU GPLv3, LGPLv3 and AGPLv3 marks by the Free Software Foundation.
+Catalogue displays the LGPL and AGPL badges without their lower taglines.
+https://www.gnu.org/graphics/license-logos.html
+https://enigma-dev.org/docs/wiki/images/thumb/e/e9/Gplv3-127x51.png/300px-Gplv3-127x51.png
+https://upload.wikimedia.org/wikipedia/commons/3/3b/LGPLv3_Logo.svg
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2mQ3laWswnhBCrKkidG43puenBVbY1i7RMWrSw0FP1Q&s=10
+
+mit.png
+MIT logo (2003-2023), Massachusetts Institute of Technology.
+https://commons.wikimedia.org/wiki/File:MIT_logo_2003-2023.svg
+https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/MIT_logo_2003-2023.svg/1280px-MIT_logo_2003-2023.svg.png
+
+bsd.png, gnu_generic.png and lgpl_legacy.png
+Open Icon Library by ZyMOS. Public domain.
+https://commons.wikimedia.org/wiki/File:License_icon-bsd.svg
+https://commons.wikimedia.org/wiki/File:License_icon-gpl.svg
+https://commons.wikimedia.org/wiki/File:License_icon-lgpl.svg
+
+copyright.png
+Copyright symbol. Public domain.
+https://commons.wikimedia.org/wiki/File:Copyright.svg
+
+cc.png and cc0.png
+Creative Commons license marks by Creative Commons.
+https://creativecommons.org/mission/downloads/
+https://mirrors.creativecommons.org/presskit/icons/cc.svg
+https://mirrors.creativecommons.org/presskit/icons/zero.svg
+https://creativecommons.org/policies/
+
+unlicense.png
+Public domain mark from the Unlicense project.
+https://unlicense.org/pd-icon.png
+https://unlicense.org/
+
+wtfpl.png
+WTFPL logo by wtfpl.net. Distributed under the WTFPL version 2.
+https://www.wtfpl.net/download/
+https://www.wtfpl.net/wp-content/uploads/2012/12/wtfpl.svg
+https://www.wtfpl.net/txt/copying/
+
+apache.png
+Apache feather. Copyright The Apache Software Foundation.
+Apache License 2.0, included in Catalogue-Apache-2.0.txt.
+https://commons.wikimedia.org/wiki/File:Apache_Feather_Logo.svg
+
+mpl.png
+Mozilla logo from Mozilla Protocol Assets. Copyright Mozilla.
+Mozilla Public License 2.0, included in Catalogue-Mozilla-MPL-2.0.txt.
+The original SVG source is available at
+https://github.com/mozilla/protocol-assets/blob/916694f6f6d822289f0f66c3dd4684aee218497e/logos/mozilla/logo.svg
+
+scroll.png
+Twemoji U+1F4DC (Scroll) by Twitter and Twemoji contributors.
+Licensed under Creative Commons Attribution 4.0 International.
+https://github.com/jdecked/twemoji/blob/v16.0.1/assets/72x72/1f4dc.png
+https://creativecommons.org/licenses/by/4.0/

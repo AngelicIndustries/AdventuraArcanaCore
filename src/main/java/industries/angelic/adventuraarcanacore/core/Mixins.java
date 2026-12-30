@@ -820,6 +820,18 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.CATALOGUE)
         .setApplyIf(() -> PatchSwitches.enabled("catalogueIcons"))
         .addClientMixins("catalogue.CatalogueCacheAccessor", "catalogue.MixinCatalogueEntry")),
+    CATALOGUE_METADATA(new MixinBuilder("Fill missing Catalogue Vintage mod details").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CATALOGUE)
+        .setApplyIf(() -> PatchSwitches.enabled("catalogueMetadata"))
+        .addClientMixins(
+            "catalogue.MixinForgeModData",
+            "catalogue.MixinImageType",
+            "catalogue.MixinBuiltinLicenses",
+            "catalogue.MixinCatalogueLicense")),
+    CATALOGUE_LAYOUT(new MixinBuilder("Fit Catalogue Vintage headings in the details pane").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CATALOGUE)
+        .setApplyIf(() -> PatchSwitches.enabled("catalogueLayout"))
+        .addClientMixins("catalogue.MixinCatalogueLayout")),
     SCROLL_CATALOGUE(new MixinBuilder("Animate wheel scrolling in Catalogue").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.CATALOGUE)
         .addRequiredMod(TargetMod.SCROLLING_EXTRAS)

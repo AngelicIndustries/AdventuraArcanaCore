@@ -1,0 +1,454 @@
+{
+  "adjachest": {
+    "license": "MIT",
+    "website": "https://github.com/Myask-sl/adjachest-1.7.10",
+    "issues": "https://github.com/Myask-sl/adjachest-1.7.10/issues"
+  },
+  "adventurebackpack": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/AdventureBackpack2"
+  },
+  "amazingtrophies": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Amazing-Trophies",
+    "issues": "https://github.com/GTNewHorizons/Amazing-Trophies/issues"
+  },
+  "angelica": {
+    "license": "Multiple (primarily LGPLv3)",
+    "website": "https://github.com/GTNewHorizons/Angelica",
+    "issues": "https://github.com/GTNewHorizons/Angelica/issues"
+  },
+  "AnimationAPI": {
+    "license": "AGPL-3.0-only",
+    "website": "https://www.curseforge.com/minecraft/mc-mods/animationapi"
+  },
+  "antiidconflict": {
+    "license": "Custom License",
+    "website": "https://github.com/Elix-x/Anti-Id-Conflict",
+    "issues": "https://github.com/Elix-x/Anti-Id-Conflict/issues"
+  },
+  "antiqueatlas": {
+    "license": "GPL-3.0-or-later, CC-BY-NC-SA-3.0",
+    "website": "https://github.com/GTNewHorizons/AntiqueAtlas"
+  },
+  "antiquities": {
+    "license": "GPL-3.0-only",
+    "website": "https://github.com/PufferTeam-ModArchive/Antiquities",
+    "issues": "https://github.com/PufferTeam-ModArchive/Antiquities/issues"
+  },
+  "AppleCore": {
+    "license": "LGPL-3.0-or-later",
+    "website": "https://github.com/GTNewHorizons/AppleCore",
+    "issues": "https://github.com/GTNewHorizons/AppleCore/issues"
+  },
+  "archaicfix": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/embeddedt/ArchaicFix",
+    "issues": "https://github.com/embeddedt/ArchaicFix/issues"
+  },
+  "AS_Ruins": {
+    "license": "Custom License",
+    "website": "https://github.com/AtomicStryker/atomicstrykers-minecraft-mods",
+    "issues": "https://github.com/AtomicStryker/atomicstrykers-minecraft-mods/issues"
+  },
+  "backhand": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/Backhand",
+    "issues": "https://github.com/GTNewHorizons/Backhand/issues"
+  },
+  "battlegear2": {
+    "license": "GPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Battlegear2-for-Backhand",
+    "issues": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/issues"
+  },
+  "BattleTowers": {
+    "license": "Custom License",
+    "website": "https://github.com/AtomicStryker/atomicstrykers-minecraft-mods",
+    "issues": "https://github.com/AtomicStryker/atomicstrykers-minecraft-mods/issues"
+  },
+  "Baubles": {
+    "license": "CC-BY-NC-SA-3.0",
+    "website": "https://github.com/GTNewHorizons/Baubles-Expanded",
+    "issues": "https://github.com/GTNewHorizons/Baubles-Expanded/issues"
+  },
+  "Baubles|Expanded": {
+    "license": "CC-BY-NC-SA-3.0",
+    "website": "https://github.com/GTNewHorizons/Baubles-Expanded",
+    "issues": "https://github.com/GTNewHorizons/Baubles-Expanded/issues"
+  },
+  "BetterAchievements": {
+    "license": "Don't Be a Jerk",
+    "website": "https://github.com/GTNewHorizons/BetterAchievements"
+  },
+  "bettercrashes": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/BetterCrashes"
+  },
+  "BetterFoliage": {
+    "license": "MIT",
+    "website": "https://github.com/Kynake/BetterFoliage",
+    "issues": "https://github.com/Kynake/BetterFoliage/issues"
+  },
+  "bettersleeping": {
+    "license": "All Rights Reserved",
+    "website": "https://github.com/CallMeFoxie/BetterSleeping2",
+    "issues": "https://github.com/CallMeFoxie/BetterSleeping2/issues"
+  },
+  "bettersleepingcore": {
+    "license": "All Rights Reserved",
+    "website": "https://github.com/CallMeFoxie/BetterSleeping2",
+    "issues": "https://github.com/CallMeFoxie/BetterSleeping2/issues"
+  },
+  "BiblioCraft": {
+    "license": "All Rights Reserved",
+    "website": "https://github.com/Nuchaz/BiblioCraft",
+    "issues": "https://github.com/Nuchaz/BiblioCraft/issues"
+  },
+  "BiblioWoodsBoP": {
+    "license": "All Rights Reserved",
+    "website": "https://www.curseforge.com/minecraft/mc-mods/bibliocraft-bibliowoods-biomes-oplenty-edition"
+  },
+  "BiblioWoodsNatura": {
+    "license": "All Rights Reserved",
+    "website": "https://www.curseforge.com/minecraft/mc-mods/bibliocraft-bibliowoods-natura-edition"
+  },
+  "BiomesOPlenty": {
+    "license": "All Rights Reserved",
+    "website": "https://github.com/Glitchfiend/BiomesOPlenty",
+    "issues": "https://github.com/Glitchfiend/BiomesOPlenty/issues"
+  },
+  "bogosorter": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/InventoryBogoSorter",
+    "issues": "https://github.com/GTNewHorizons/InventoryBogoSorter/issues"
+  },
+  "bugtorch": {
+    "license": "MIT",
+    "website": "https://github.com/jss2a98aj/BugTorch",
+    "issues": "https://github.com/jss2a98aj/BugTorch/issues"
+  },
+  "carbonconfig": {
+    "license": "Apache-2.0",
+    "website": "https://github.com/Carbon-Config-Project/CarbonConfig",
+    "issues": "https://github.com/Carbon-Config-Project/CarbonConfig/issues"
+  },
+  "catalogue": {
+    "license": "MIT",
+    "website": "https://github.com/RuiXuqi/Catalogue-Vintage",
+    "issues": "https://github.com/RuiXuqi/Catalogue-Vintage/issues"
+  },
+  "chromatictooltips": {
+    "license": "GPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/ChromaticTooltips"
+  },
+  "chromatictooltipscompat": {
+    "license": "GPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/ChromaticTooltipsCompat"
+  },
+  "chunkapi": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/LegacyModdingMC/ChunkAPI",
+    "issues": "https://github.com/LegacyModdingMC/ChunkAPI/issues"
+  },
+  "chunkapicore": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/LegacyModdingMC/ChunkAPI",
+    "issues": "https://github.com/LegacyModdingMC/ChunkAPI/issues"
+  },
+  "clearmybackground": {
+    "license": "MIT",
+    "website": "https://github.com/RuiXuqi/ClearMyBackground",
+    "issues": "https://github.com/RuiXuqi/ClearMyBackground/issues"
+  },
+  "CodeChickenCore": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/CodeChickenCore",
+    "issues": "https://github.com/GTNewHorizons/CodeChickenCore/issues"
+  },
+  "controlling": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/Controlling"
+  },
+  "cookingforblockheads": {
+    "license": "LGPL-3.0-or-later",
+    "website": "https://github.com/GTNewHorizons/CookingForBlockheads",
+    "issues": "https://github.com/GTNewHorizons/CookingForBlockheads/issues"
+  },
+  "coretweaks": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/CoreTweaks"
+  },
+  "custommainmenu": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/Custom-Main-Menu"
+  },
+  "darkerer": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Darkerer",
+    "issues": "https://github.com/GTNewHorizons/Darkerer/issues"
+  },
+  "dashboard": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Dashboard",
+    "issues": "https://github.com/GTNewHorizons/Dashboard/issues"
+  },
+  "defaultkeys": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/Default-Configs"
+  },
+  "defaultserverlist": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/DefaultServerList"
+  },
+  "defaultworldgenerator": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/DefaultWorldGenerator"
+  },
+  "Ding": {
+    "license": "GPL-3.0-only",
+    "website": "https://github.com/iChun/Ding",
+    "issues": "https://github.com/iChun/Ding/issues"
+  },
+  "distanthorizons": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/DistantHorizons",
+    "issues": "https://github.com/GTNewHorizons/DistantHorizons/issues"
+  },
+  "dmod": {
+    "license": "Unlicense",
+    "website": "https://github.com/makamys/DMod",
+    "issues": "https://github.com/makamys/DMod/issues"
+  },
+  "dsurround": {
+    "license": "MIT",
+    "website": "https://github.com/mist475/DynamicSurroundings",
+    "issues": "https://github.com/mist475/DynamicSurroundings/issues"
+  },
+  "duradisplay": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/DuraDisplay"
+  },
+  "easycoloredlights": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Supernova",
+    "issues": "https://github.com/GTNewHorizons/Supernova/issues"
+  },
+  "endercore": {
+    "license": "CC0-1.0",
+    "website": "https://github.com/GTNewHorizons/EnderCore"
+  },
+  "endlessids": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTMEGA/EndlessIDs",
+    "issues": "https://github.com/GTMEGA/EndlessIDs/issues"
+  },
+  "endlessids_biome": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTMEGA/EndlessIDs",
+    "issues": "https://github.com/GTMEGA/EndlessIDs/issues"
+  },
+  "endlessids_blockitem": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTMEGA/EndlessIDs",
+    "issues": "https://github.com/GTMEGA/EndlessIDs/issues"
+  },
+  "endlessids_datawatcher": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTMEGA/EndlessIDs",
+    "issues": "https://github.com/GTMEGA/EndlessIDs/issues"
+  },
+  "endlessids_enchantment": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTMEGA/EndlessIDs",
+    "issues": "https://github.com/GTMEGA/EndlessIDs/issues"
+  },
+  "endlessids_potion": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTMEGA/EndlessIDs",
+    "issues": "https://github.com/GTMEGA/EndlessIDs/issues"
+  },
+  "etfuturum": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Et-Futurum-Requiem",
+    "issues": "https://github.com/GTNewHorizons/Et-Futurum-Requiem/issues"
+  },
+  "euphoria_patcher": {
+    "license": "MPL-2.0",
+    "website": "https://github.com/EuphoriaPatches/EuphoriaPatcher",
+    "issues": "https://github.com/EuphoriaPatches/EuphoriaPatcher/issues"
+  },
+  "excore": {
+    "license": "Custom License",
+    "website": "https://github.com/Elix-x/EXCore",
+    "issues": "https://github.com/Elix-x/EXCore/issues"
+  },
+  "exoticbirds": {
+    "license": "All Rights Reserved",
+    "website": "https://www.curseforge.com/minecraft/mc-mods/exotic-birds"
+  },
+  "explosiveenhancement": {
+    "license": "MIT",
+    "website": "https://modrinth.com/mod/explosive-enhancement-1.7.10"
+  },
+  "extremesoundmuffler": {
+    "license": "LGPL-3.0-or-later",
+    "website": "https://github.com/Lyfts/ExtremeSoundMuffler-Legacy",
+    "issues": "https://github.com/Lyfts/ExtremeSoundMuffler-Legacy/issues"
+  },
+  "falsepatternlib": {
+    "license": "LGPL-3.0-or-later",
+    "website": "https://github.com/FalsePattern/FalsePatternLib",
+    "issues": "https://github.com/FalsePattern/FalsePatternLib/issues"
+  },
+  "fether": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Fether",
+    "issues": "https://github.com/GTNewHorizons/Fether/issues"
+  },
+  "findit": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/FindIt"
+  },
+  "fluxloading": {
+    "license": "MIT",
+    "website": "https://github.com/Midnight145/FluxLoading-1.7.10",
+    "issues": "https://github.com/Midnight145/FluxLoading-1.7.10/issues"
+  },
+  "FML": {
+    "license": "LGPL-2.1-or-later",
+    "website": "https://github.com/MinecraftForge/FML"
+  },
+  "Forge": {
+    "license": "Minecraft Forge Public Licence 1.0",
+    "website": "https://github.com/MinecraftForge/MinecraftForge",
+    "issues": "https://github.com/MinecraftForge/MinecraftForge/issues"
+  },
+  "forgelin": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/LegacyModdingMC/Forgelin",
+    "issues": "https://github.com/LegacyModdingMC/Forgelin/issues"
+  },
+  "freecam-gtnh": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Freecam",
+    "issues": "https://github.com/GTNewHorizons/Freecam/issues"
+  },
+  "gaiablossom": {
+    "license": "LGPL-2.1-only",
+    "website": "https://github.com/Henrykado/GaiaTweaks",
+    "issues": "https://github.com/Henrykado/GaiaTweaks/issues"
+  },
+  "GolemTweaks": {
+    "license": "AGPL-3.0-only",
+    "website": "https://github.com/Rozmir-Rohi/golem-tweaks"
+  },
+  "Growthcraft": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Apples": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Bamboo": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Bees": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Cellar": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Fishtrap": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Grapes": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Hops": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Milk": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "Growthcraft|Rice": {
+    "license": "Growthcraft License",
+    "website": "https://github.com/GrowthcraftCE/Growthcraft-1.7",
+    "issues": "https://github.com/GrowthcraftCE/Growthcraft-1.7/issues"
+  },
+  "gtnhextlib": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/GTNHExtLib",
+    "issues": "https://github.com/GTNewHorizons/GTNHExtLib/issues"
+  },
+  "gtnhlib": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/GTNHLib",
+    "issues": "https://github.com/GTNewHorizons/GTNHLib/issues"
+  },
+  "GTNHLib Core": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/GTNHLib",
+    "issues": "https://github.com/GTNewHorizons/GTNHLib/issues"
+  },
+  "gtnhmixins": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/LegacyModdingMC/UniMixins",
+    "issues": "https://github.com/LegacyModdingMC/UniMixins/issues"
+  },
+  "harvestcraft": {
+    "license": "All Rights Reserved",
+    "website": "https://www.curseforge.com/minecraft/mc-mods/pams-harvestcraft",
+    "issues": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/issues"
+  },
+  "hodgepodge": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/Hodgepodge",
+    "issues": "https://github.com/GTNewHorizons/Hodgepodge/issues"
+  },
+  "HungerOverhaul": {
+    "license": "All Rights Reserved",
+    "website": "https://github.com/progwml6/HungerOverhaul",
+    "issues": "https://github.com/progwml6/HungerOverhaul/issues"
+  },
+  "itlt": {
+    "license": "MIT",
+    "website": "https://github.com/zlepper/itlt",
+    "issues": "https://github.com/zlepper/itlt/issues"
+  },
+  "ivtoolkit": {
+    "license": "Apache-2.0",
+    "website": "https://github.com/Ivorforce/IvToolkit",
+    "issues": "https://github.com/Ivorforce/IvToolkit/issues"
+  },
+  "llibrary": {
+    "license": "LGPL-2.1-only",
+    "website": "https://github.com/iLexiconn/LLibrary",
+    "issues": "https://github.com/iLexiconn/LLibrary/issues"
+  },
+  "LunatriusCore": {
+    "license": "MIT",
+    "website": "https://github.com/GTNewHorizons/LunatriusCore"
+  },
+  "lwjgl3ify": {
+    "license": "LGPL-3.0-only",
+    "website": "https://github.com/GTNewHorizons/lwjgl3ify",
+    "issues": "https://github.com/GTNewHorizons/lwjgl3ify/issues"
+  }
+}

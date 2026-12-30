@@ -1,0 +1,340 @@
+{
+  "adventuraarcanacore": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/AdventuraArcanaCore",
+    "issues": "https://github.com/AngelicIndustries/AdventuraArcanaCore/issues"
+  },
+  "aether_legacy": {
+    "license": "GPLv3",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/aether-adventura-arcana",
+    "issues": "https://github.com/AngelicIndustries/aether-adventura-arcana/issues",
+    "logo": "aether.png",
+    "imageIcon": "pack.png"
+  },
+  "anextratouch": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/AnExtraTouch",
+    "issues": "https://github.com/AngelicIndustries/AnExtraTouch/issues",
+    "imageIcon": "anextratouch:logo.png"
+  },
+  "angellib": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/AngelLib",
+    "issues": "https://github.com/AngelicIndustries/AngelLib/issues",
+    "imageIcon": "angellib:logo.png"
+  },
+  "behavioral": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/Behavioral",
+    "issues": "https://github.com/AngelicIndustries/Behavioral/issues"
+  },
+  "betterfoliagepatch": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/BetterFoliagePatch",
+    "issues": "https://github.com/AngelicIndustries/BetterFoliagePatch/issues"
+  },
+  "biomic": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/Biomic",
+    "issues": "https://github.com/AngelicIndustries/Biomic/issues"
+  },
+  "biomic_biome_volume_protocol": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/Biomic",
+    "issues": "https://github.com/AngelicIndustries/Biomic/issues"
+  },
+  "blur": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/BlurLegacy",
+    "issues": "https://github.com/AngelicIndustries/BlurLegacy/issues",
+    "imageIcon": "blur:logo.png"
+  },
+  "cherishedworlds": {
+    "license": "LGPL-3.0-or-later",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/CherishedWorldsLegacy",
+    "issues": "https://github.com/AngelicIndustries/CherishedWorldsLegacy/issues",
+    "imageIcon": "cherishedworlds:logo.png"
+  },
+  "cmotd": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/CustomMOTD",
+    "issues": "https://github.com/AngelicIndustries/CustomMOTD/issues",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/angelic/cmotd.png"
+  },
+  "depensurer": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/DepEnsurer",
+    "issues": "https://github.com/AngelicIndustries/DepEnsurer/issues",
+    "imageIcon": "depensurer:logo.png"
+  },
+  "dimdoors": {
+    "license": "GPLv3",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/DimensionalDoors",
+    "issues": "https://github.com/AngelicIndustries/DimensionalDoors/issues",
+    "logo": "dimdoors:dimdoors_logo.png"
+  },
+  "eyesintheshadows": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/EyesInTheShadows",
+    "issues": "https://github.com/AngelicIndustries/EyesInTheShadows/issues",
+    "imageIcon": "eyesintheshadows:logo.png"
+  },
+  "hohenangst": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/Hohenangst",
+    "issues": "https://github.com/AngelicIndustries/Hohenangst/issues"
+  },
+  "hohenangst_height_protocol": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/Hohenangst",
+    "issues": "https://github.com/AngelicIndustries/Hohenangst/issues"
+  },
+  "java4shellfix": {
+    "license": "LGPL-3.0-or-later",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/Java4ShellFix",
+    "issues": "https://github.com/AngelicIndustries/Java4ShellFix/issues",
+    "imageIcon": "adventuraarcanacore:textures/catalogue/angelic/java4shellfix.png"
+  },
+  "JustAnotherSpawner": {
+    "license": "Apache-2.0",
+    "website": "https://github.com/AngelicIndustries/JustAnotherSpawner",
+    "issues": "https://github.com/AngelicIndustries/JustAnotherSpawner/issues",
+    "imageIcon": "jas:logo.png"
+  },
+  "matmos": {
+    "license": "WTFPL-2.0",
+    "icon": "angelic_wtfpl",
+    "website": "https://github.com/AngelicIndustries/MAtmos",
+    "issues": "https://github.com/AngelicIndustries/MAtmos/issues",
+    "imageIcon": "matmos:icon.png"
+  },
+  "minemoticon": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/minemoticon",
+    "issues": "https://github.com/AngelicIndustries/minemoticon/issues",
+    "imageIcon": "minemoticon:logo.png"
+  },
+  "mobends": {
+    "license": "GPL-3.0-or-later",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/EvenMoBends",
+    "issues": "https://github.com/AngelicIndustries/EvenMoBends/issues",
+    "logo": "mobends:title.png",
+    "imageIcon": "logo.png"
+  },
+  "mobrewind": {
+    "license": "LGPL-3.0-only",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/MobRewind",
+    "issues": "https://github.com/AngelicIndustries/MobRewind/issues",
+    "imageIcon": "mobrewind:logo.png"
+  },
+  "mobrewindiceandfire": {
+    "license": "LGPL-3.0-only",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/MobRewindIceAndFire",
+    "issues": "https://github.com/AngelicIndustries/MobRewindIceAndFire/issues",
+    "imageIcon": "mobrewindiceandfire:logo.png"
+  },
+  "mobrewindmm": {
+    "license": "LGPL-3.0-only",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/MobRewindMM",
+    "issues": "https://github.com/AngelicIndustries/MobRewindMM/issues",
+    "imageIcon": "mobrewindmm:logo.png"
+  },
+  "mobrewindseamonsters": {
+    "license": "LGPL-3.0-only",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/MobRewindSeaMonsters",
+    "issues": "https://github.com/AngelicIndustries/MobRewindSeaMonsters/issues",
+    "imageIcon": "mobrewindseamonsters:logo.png"
+  },
+  "mobrewindsm": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "imageIcon": "mobrewindsm:logo.png"
+  },
+  "mobrewinduw": {
+    "license": "GPL-3.0-only",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/MobRewindUW",
+    "issues": "https://github.com/AngelicIndustries/MobRewindUW/issues",
+    "imageIcon": "mobrewinduw:logo.png"
+  },
+  "mobrewindvanilla": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/MobRewindVanilla",
+    "issues": "https://github.com/AngelicIndustries/MobRewindVanilla/issues",
+    "imageIcon": "mobrewindvanilla:logo.png"
+  },
+  "MoCreatures": {
+    "license": "GPLv3",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/mo-creatures-legacy",
+    "issues": "https://github.com/AngelicIndustries/mo-creatures-legacy/issues",
+    "logo": "mocreatures:logo.png"
+  },
+  "MutantCreatures": {
+    "license": "AGPLv3",
+    "website": "https://github.com/AngelicIndustries/Mutant-Creatures",
+    "issues": "https://github.com/AngelicIndustries/Mutant-Creatures/issues",
+    "imageIcon": "mutantcreatures:logo.png"
+  },
+  "nimble-spiders": {
+    "license": "LGPL-2.1-or-later",
+    "website": "https://github.com/AngelicIndustries/nimble-spiders",
+    "issues": "https://github.com/AngelicIndustries/nimble-spiders/issues",
+    "imageIcon": "nimble-spiders:icon.png"
+  },
+  "olderpingdisplay": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/OlderPingDisplay",
+    "issues": "https://github.com/AngelicIndustries/OlderPingDisplay/issues",
+    "imageIcon": "olderpingdisplay:logo.png"
+  },
+  "panoramaxxing": {
+    "license": "LGPLv3",
+    "icon": "minemoticon"
+  },
+  "pastfootsteps": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/PastFootsteps",
+    "issues": "https://github.com/AngelicIndustries/PastFootsteps/issues",
+    "imageIcon": "pastfootsteps:logo.png"
+  },
+  "PlantMegaPack Fix Core": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/plantmegapackfix",
+    "issues": "https://github.com/AngelicIndustries/plantmegapackfix/issues"
+  },
+  "plantmegapackfix": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/plantmegapackfix",
+    "issues": "https://github.com/AngelicIndustries/plantmegapackfix/issues"
+  },
+  "psychedelicraft": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/Psychedelicraft-Legacy",
+    "issues": "https://github.com/AngelicIndustries/Psychedelicraft-Legacy/issues",
+    "logo": "psychedelicraft:logo.png"
+  },
+  "psychedelicraftcore": {
+    "license": "MIT",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/Psychedelicraft-Legacy",
+    "issues": "https://github.com/AngelicIndustries/Psychedelicraft-Legacy/issues",
+    "logo": "psychedelicraft:logo.png"
+  },
+  "Roguelike": {
+    "license": "GPLv3",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/Roguelike-Dungeons",
+    "issues": "https://github.com/AngelicIndustries/Roguelike-Dungeons/issues"
+  },
+  "salamander": {
+    "license": "MIT AND LGPL-3.0-only",
+    "icon": "angelic_mit",
+    "website": "https://github.com/AngelicIndustries/Salamander",
+    "issues": "https://github.com/AngelicIndustries/Salamander/issues",
+    "imageIcon": "salamander:logo.png"
+  },
+  "scrollingextras": {
+    "license": "LGPLv3",
+    "icon": "minemoticon"
+  },
+  "sonicvisuals": {
+    "license": "GPLv3",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/EnhancedVisualsLegacy",
+    "issues": "https://github.com/AngelicIndustries/EnhancedVisualsLegacy/issues"
+  },
+  "soundphysics": {
+    "license": "GPLv3",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/Sound-Physics",
+    "issues": "https://github.com/AngelicIndustries/Sound-Physics/issues",
+    "imageIcon": "soundphysics:logo.png"
+  },
+  "tabfaces": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/TabFaces",
+    "issues": "https://github.com/AngelicIndustries/TabFaces/issues",
+    "imageIcon": "tabfaces:logo.png"
+  },
+  "uraltezauber": {
+    "license": "GPL-3.0-only",
+    "icon": "angelic_gpl",
+    "website": "https://github.com/AngelicIndustries/uralte-zauber",
+    "issues": "https://github.com/AngelicIndustries/uralte-zauber/issues"
+  },
+  "vintage-resourcify": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/VintageResourcify",
+    "issues": "https://github.com/AngelicIndustries/VintageResourcify/issues",
+    "imageIcon": "vintage-resourcify:logo.png"
+  },
+  "vintagedamageindicators": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/VintageDamageIndicators",
+    "issues": "https://github.com/AngelicIndustries/VintageDamageIndicators/issues",
+    "logo": "vintagedamageindicators:logo.png",
+    "imageIcon": "vintagedamageindicators:icon.png"
+  },
+  "vintagepickupnotifier": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/VintagePickUpNotifier",
+    "issues": "https://github.com/AngelicIndustries/VintagePickUpNotifier/issues",
+    "imageIcon": "vintagepickupnotifier:logo.png"
+  },
+  "vrap": {
+    "license": "WTFPL",
+    "icon": "angelic_wtfpl",
+    "website": "https://github.com/AngelicIndustries/vrap",
+    "issues": "https://github.com/AngelicIndustries/vrap/issues",
+    "imageIcon": "vrap:logo.png"
+  },
+  "wawelauth": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/WawelAuth",
+    "issues": "https://github.com/AngelicIndustries/WawelAuth/issues",
+    "imageIcon": "wawelauth:Logo_Dragon_Outline.png"
+  },
+  "waystones": {
+    "license": "LGPLv3",
+    "icon": "minemoticon",
+    "website": "https://github.com/AngelicIndustries/WaystonesFork",
+    "issues": "https://github.com/AngelicIndustries/WaystonesFork/issues",
+    "logo": "waystones:combined.png",
+    "imageIcon": "waystones:logo_round.png"
+  }
+}

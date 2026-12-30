@@ -23,6 +23,7 @@ import industries.angelic.adventuraarcanacore.compat.angelica.ColoredLightDebug;
 import industries.angelic.adventuraarcanacore.compat.angelica.ShaderPackLogo;
 import industries.angelic.adventuraarcanacore.compat.angelica.ShaderTuning;
 import industries.angelic.adventuraarcanacore.compat.bettersleeping.BetterSleepingDashboard;
+import industries.angelic.adventuraarcanacore.compat.catalogue.LicenseIcons;
 import industries.angelic.adventuraarcanacore.compat.controls.ShortcutInfo;
 import industries.angelic.adventuraarcanacore.compat.cookingforblockheads.ToasterBreadLook;
 import industries.angelic.adventuraarcanacore.compat.jars.BlockPixieJar;
@@ -48,6 +49,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        if (Loader.isModLoaded("catalogue") && PatchSwitches.enabled("catalogueMetadata")) LicenseIcons.register();
         // Its own class, so nothing of Salamander's is loaded when the giraffe is off or Salamander is missing
         if (industries.angelic.adventuraarcanacore.giraffe.Giraffes.enabled())
             industries.angelic.adventuraarcanacore.giraffe.client.GiraffeClient.preInit();

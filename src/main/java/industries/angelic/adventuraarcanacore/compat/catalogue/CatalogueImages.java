@@ -23,6 +23,21 @@ public final class CatalogueImages {
 
     private CatalogueImages() {}
 
+    public interface Source {
+
+        ModContainer adventuraarcanacore$container();
+    }
+
+    public static String fallback(String original, ModContainer mod, String key) {
+        if (StringUtils.isNotBlank(original)) return original;
+        String path = CatalogueMetadata.get(mod.getModId(), key);
+        return StringUtils.isBlank(path) ? original : path;
+    }
+
+    public static BufferedImage load(ModContainer mod, String path, boolean icon) throws IOException {
+        return fit(prepare(mod, path).read(), icon);
+    }
+
     // Catalogue requires a square list texture. Centre the full artwork without cropping or stretching it.
     // Limit only the uploaded texture, since some of the publisher files are almost 3000 pixels wide.
     static BufferedImage fit(BufferedImage image, boolean icon) {

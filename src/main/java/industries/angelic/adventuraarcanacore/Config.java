@@ -483,6 +483,10 @@ public final class Config {
             "Close the Carbon backup selector when returning to the settings list. Client only.");
         patch("scrollCarbon", "Use Scrolling Extras in Carbon Config. Client only.");
         patch("scrollCodeChickenCore", "Use Scrolling Extras in CodeChickenCore panes. Client only.");
+        patch(
+            "catalogueMetadata",
+            "Fill missing logos, websites, issue trackers and licenses in Catalogue Vintage. Show license icons with Minemoticon. Client only.");
+        patch("catalogueLayout", "Fit long mod names, versions and IDs in Catalogue Vintage. Client only.");
         patch("scrollCatalogue", "Use Scrolling Extras in Catalogue. Client only.");
         patch(
             "angelicaSliderDrag",
