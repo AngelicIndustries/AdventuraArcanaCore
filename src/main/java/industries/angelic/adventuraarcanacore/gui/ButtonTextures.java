@@ -32,6 +32,7 @@ public final class ButtonTextures {
     private static final ResourceLocation COOKING = new ResourceLocation(
         "cookingforblockheads",
         "textures/gui/gui.png");
+    private static final ResourceLocation NEI = new ResourceLocation("nei", "textures/gui/widgets/button.png");
     private static final String CATALOGUE_WIDGET = "textures/gui/sprites/widget/";
     private static final ResourceLocation CATALOGUE = new ResourceLocation(
         "catalogue",
@@ -66,7 +67,7 @@ public final class ButtonTextures {
         TextureManager manager = Minecraft.getMinecraft()
             .getTextureManager();
         for (ResourceLocation key : new ResourceLocation[] { WIDGETS, WAYSTONES, PANORAMA, RESOURCIFY, SERVER_UTILITIES,
-            COOKING, CATALOGUE, CATALOGUE_HOVER, CATALOGUE_DISABLED }) {
+            COOKING, NEI, CATALOGUE, CATALOGUE_HOVER, CATALOGUE_DISABLED }) {
             ITextureObject texture = manager.getTexture(key);
             if (texture instanceof SimpleTexture) manager.loadTexture(key, texture);
         }
@@ -76,11 +77,13 @@ public final class ButtonTextures {
         boolean widgets = WIDGETS.equals(location);
         boolean waystones = WAYSTONES.equals(location);
         boolean serverUtilities = SERVER_UTILITIES.equals(location);
+        boolean nei = NEI.equals(location);
         boolean cooking = COOKING.equals(location);
         boolean catalogue = CATALOGUE.equals(location) || CATALOGUE_HOVER.equals(location)
             || CATALOGUE_DISABLED.equals(location);
         if (!widgets && !waystones
             && !serverUtilities
+            && !nei
             && !cooking
             && !catalogue
             && !PANORAMA.equals(location)
@@ -89,6 +92,8 @@ public final class ButtonTextures {
         if (!style.enabled || sheet == null) return sheet;
         if (catalogue) {
             if (!style.catalogue || sheet.getWidth() != 200 || sheet.getHeight() != 20) return sheet;
+        } else if (nei) {
+            if (!style.nei || sheet.getWidth() != 24 || sheet.getHeight() != 96) return sheet;
         } else if (cooking) {
             if (!style.cookingForBlockheads || sheet.getWidth() != 256 || sheet.getHeight() != 256) return sheet;
         } else if (serverUtilities) {
@@ -104,7 +109,7 @@ public final class ButtonTextures {
             if (tile == null) throw new IOException("Not an image");
             try {
                 if (cooking) return cookingButtons(sheet, tile, style);
-                if (serverUtilities || catalogue) return modButtons(location, sheet, tile, style);
+                if (serverUtilities || catalogue || nei) return modButtons(location, sheet, tile, style);
                 return widgets ? render(sheet, tile, style) : icons(sheet, tile, style, waystones);
             } finally {
                 if (tile instanceof AutoCloseable closeable) closeable.close();
@@ -131,7 +136,16 @@ public final class ButtonTextures {
     static BufferedImage modButtons(ResourceLocation location, BufferedImage sheet, BufferedImage tile,
         ButtonStyle style) {
         BufferedImage out = copy(sheet);
-        if (SERVER_UTILITIES.equals(location)) {
+        if (NEI.equals(location)) {
+            // NEI draws icons separately over four double-resolution 12x12 faces.
+            int[] hashes = { 0xA5504F81, 0x74514681, 0x65CA44C1, 0xAC897601 };
+            int[] states = { 1, 2, 1, 0 };
+            for (int row = 0; row < hashes.length; row++) {
+                int y = row * 24;
+                if (Arrays.hashCode(sheet.getRGB(0, y, 24, 24, null, 0, 24)) == hashes[row])
+                    draw(out, tile, style, 0, y, 12, 12, 2, states[row], row == 2 ? 0x241407 : 0);
+            }
+        } else if (SERVER_UTILITIES.equals(location)) {
             button(out, tile, style, 0, 1, 0x99EB69B4);
             button(out, tile, style, 20, 2, 0x111BC696);
             button(out, tile, style, 40, 0, 0xA6FCC0EB);

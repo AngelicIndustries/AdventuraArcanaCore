@@ -87,6 +87,12 @@ public class ButtonTexturesTest {
             0xFF123456,
             ButtonTextures.cookingButtons(sheet, tile, ButtonStyle.DEFAULT)
                 .getRGB(201, 47));
+        BufferedImage nei = sheet.getSubimage(0, 0, 24, 96);
+        ResourceLocation keyNei = new ResourceLocation("nei:textures/gui/widgets/button.png");
+        assertEquals(
+            0xFFCCCCCC,
+            ButtonTextures.modButtons(keyNei, nei, tile, ButtonStyle.DEFAULT)
+                .getRGB(10, 4));
         BufferedImage catalogue = sheet.getSubimage(0, 0, 200, 20);
         for (String suffix : new String[] { "", "_highlighted", "_disabled" }) {
             ResourceLocation key = new ResourceLocation(
@@ -103,6 +109,10 @@ public class ButtonTexturesTest {
         Configuration config = new Configuration();
         assertTrue(ButtonStyle.read(config).catalogue);
         assertTrue(ButtonStyle.read(config).serverUtilities);
+        assertTrue(ButtonStyle.read(config).nei);
+        config.get("buttons", "nei", true)
+            .set(false);
+        assertFalse(ButtonStyle.read(config).nei);
         assertTrue(ButtonStyle.read(config).cookingForBlockheads);
         config.get("buttons", "serverUtilities", true)
             .set(false);

@@ -97,4 +97,39 @@ public class ItemPanelLayoutTest {
             assertEquals(220, less.y + less.h);
         }
     }
+
+    @Test
+    public void subsetMenusLeaveRoomForTheScreenEdgeOnEitherSide() {
+        assertEquals(211, ItemPanelLayout.subsetWidth(234, 135, 212));
+        assertEquals(211, ItemPanelLayout.subsetWidth(234, 212, 135));
+        assertEquals(76, ItemPanelLayout.subsetWidth(76, 135, 212));
+    }
+
+    @Test
+    public void bookmarkControlsStayInsideTheFooter() {
+        Widget toggle = widget(24, 218, 20, 20);
+        for (int width : new int[] { 25, 43, 61, 79, 97, 115, 151 }) {
+            for (boolean chest : new boolean[] { false, true }) {
+                Widget panel = widget(2, 40, width, 198);
+                Widget prev = widget(0, 222, 16, 16);
+                Widget next = widget(0, 222, 16, 16);
+                Widget label = widget(0, 227, 0, 0);
+                Widget pull = chest ? widget(0, 222, 16, 16) : null;
+                int textWidth = width < 46 ? 6 : 18;
+                int footer = ItemPanelLayout.bookmarkFooter(panel, toggle, prev, next, label, pull, textWidth, 18);
+                assertEquals(prev.y, next.y);
+                assertTrue(prev.x + prev.w <= next.x);
+                assertTrue(
+                    prev.y + prev.h <= label.y
+                        || (prev.x + prev.w <= label.x - textWidth / 2 && next.x >= label.x + textWidth / 2));
+                if (chest) assertTrue(next.x + next.w <= pull.x || label.y + 9 <= pull.y);
+                for (Widget button : new Widget[] { prev, next, pull }) {
+                    if (button == null) continue;
+                    assertTrue(button.x >= panel.x && button.x + button.w <= panel.x + width);
+                    assertTrue(button.y >= 238 - footer && button.y + button.h <= 238);
+                    assertTrue(button.y + button.h <= toggle.y || button.x >= toggle.x + toggle.w);
+                }
+            }
+        }
+    }
 }

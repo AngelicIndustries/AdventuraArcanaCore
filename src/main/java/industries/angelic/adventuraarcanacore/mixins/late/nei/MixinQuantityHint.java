@@ -15,6 +15,7 @@ import codechicken.nei.FormattedTextField;
 import codechicken.nei.ItemQuantityField;
 import codechicken.nei.NEIClientUtils;
 import codechicken.nei.TextField;
+import industries.angelic.adventuraarcanacore.compat.nei.ItemPanelLayout;
 
 @Mixin(value = TextField.class, remap = false)
 public abstract class MixinQuantityHint {
@@ -31,6 +32,6 @@ public abstract class MixinQuantityHint {
         if (font.getStringWidth(hint) > width) hint = I18n.format("adventuraarcanacore.nei.stack");
         if (font.getStringWidth(hint) > width) hint = width >= font.getStringWidth("1x") ? "1x" : "";
         quantity.setPlaceholder(hint);
-        quantity.setDisabledTextColour(0xFF909090);
+        quantity.setDisabledTextColour(ItemPanelLayout.HINT_COLOR);
     }
 }

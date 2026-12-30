@@ -297,6 +297,14 @@ public final class Config {
             "inventoryPotionSidebar",
             "Move ServerUtilities buttons above the player inventory when they cover potion effects. Client only.");
         patch(
+            "neiBookmarkPanel",
+            "Keep NEI bookmark arrows, list counts and the pull button inside the panel. Client only.");
+        patch(
+            "neiRecipeCounter",
+            "Keep three-digit page numbers readable while searching recipes and uses in NEI. Client only.");
+        patch("neiSubsetMenu", "Fit NEI subset menus on screen and show full names on hover. Client only.");
+        patch("neiSearchHint", "Match the empty NEI search hint to the quantity hint. Client only.");
+        patch(
             "neiItemPanel",
             "Keep NEI page counts clear of the grouping button and fit the quantity hint in narrow inventories. Client only.");
         patch(

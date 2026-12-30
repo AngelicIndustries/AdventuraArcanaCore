@@ -102,6 +102,11 @@ is the unmodified work of the Angelica contributors, licensed under LGPL-3.0.
 * `inventoryPotionSidebar` places ServerUtilities shortcuts above the player
   inventory if they would cover an effect card. Hit testing uses the same positions.
   ServerUtilities restores the usual layout when the effects are gone.
+* `neiBookmarkPanel` fits the page count and list controls inside the bookmark panel. The pull button
+  stays with the list controls on inventories that support it.
+* `neiRecipeCounter` reserves space for three-digit page numbers during recipe and usage searches.
+* `neiSubsetMenu` limits each submenu to the wider side of its parent. Long labels keep the full tooltip.
+* `neiSearchHint` brightens empty search fields in NEI without changing typed text or search highlighting.
 * `neiItemPanel` centers the page count between NEI's controls or gives it a separate row.
   Narrow quantity fields stack the plus and minus buttons and shorten the hint when needed.
   Side search gets its own row if sharing with quantity would cut off its hint.
@@ -462,6 +467,7 @@ reloads the loaded sheets. Resource pack reloads also pick up changes to the sou
 * `catalogue` and `serverUtilities` apply the same style to each mod's stock buttons.
   ServerUtilities keeps the rest of its widget sheet, icons and colored status overlays.
   Resource packs can replace individual faces. Both switches default to true.
+* `nei` applies the selected texture to NEI navigation and recipe buttons, keeping NEI icons and custom faces.
 * `cookingForBlockheads` styles the four stock cookbook sorting buttons and brightens the
   letter and graph axes. Custom sprites keep their own artwork. Defaults to true.
 * `stoneWaystoneEntries` defaults to true. For destination rows, `minecraft.MixinWaystoneEntryTexture`

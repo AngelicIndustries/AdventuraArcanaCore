@@ -39,6 +39,26 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.SERVER_UTILITIES)
         .setApplyIf(() -> PatchSwitches.enabled("inventoryPotionSidebar"))
         .addClientMixins("serverutilities.AccessorSidebarButton", "serverutilities.MixinPotionSidebar")),
+    NEI_CONTROL_LABELS(new MixinBuilder("Center NEI quantity and pull labels").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiItemPanel") || PatchSwitches.enabled("neiBookmarkPanel"))
+        .addClientMixins("nei.MixinControlLabels")),
+    NEI_BOOKMARK_PANEL(new MixinBuilder("Fit NEI bookmark controls").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiBookmarkPanel"))
+        .addClientMixins("nei.MixinBookmarkPanel")),
+    NEI_RECIPE_COUNTER(new MixinBuilder("Fit NEI recipe page numbers").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiRecipeCounter"))
+        .addClientMixins("nei.MixinRecipeSearchBar")),
+    NEI_SUBSET_MENU(new MixinBuilder("Keep NEI subset menus on screen").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiSubsetMenu"))
+        .addClientMixins("nei.MixinSubsetMenu", "nei.MixinSubsetText")),
+    NEI_SEARCH_HINT(new MixinBuilder("Brighten NEI search hints").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.NEI)
+        .setApplyIf(() -> PatchSwitches.enabled("neiSearchHint"))
+        .addClientMixins("nei.MixinSearchHint")),
     NEI_ITEM_PANEL(new MixinBuilder("Fit page counts and quantities in narrow NEI panels").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.NEI)
         .setApplyIf(() -> PatchSwitches.enabled("neiItemPanel"))

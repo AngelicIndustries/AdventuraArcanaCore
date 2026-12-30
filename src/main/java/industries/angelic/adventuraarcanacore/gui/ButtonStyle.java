@@ -25,16 +25,18 @@ public final class ButtonStyle {
     final boolean catalogue;
     final boolean serverUtilities;
     final boolean cookingForBlockheads;
+    final boolean nei;
     final String texture;
     final int hoverColor;
     final int hoverOpacity;
 
     ButtonStyle(boolean enabled, String texture, String color, int opacity) {
-        this(enabled, texture, color, opacity, true, true, true, true);
+        this(enabled, texture, color, opacity, true, true, true, true, true);
     }
 
     private ButtonStyle(boolean enabled, String texture, String color, int opacity, boolean stoneWaystoneEntries,
-        boolean catalogue, boolean serverUtilities, boolean cookingForBlockheads) {
+        boolean catalogue, boolean serverUtilities, boolean cookingForBlockheads, boolean nei) {
+        this.nei = nei;
         this.cookingForBlockheads = cookingForBlockheads;
         this.catalogue = catalogue;
         this.serverUtilities = serverUtilities;
@@ -87,6 +89,12 @@ public final class ButtonStyle {
                 CATEGORY,
                 true,
                 "Apply the button texture to Cooking for Blockheads sorting controls and brighten dark icons.",
-                KEY + ".cookingForBlockheads"));
+                KEY + ".cookingForBlockheads"),
+            config.getBoolean(
+                "nei",
+                CATEGORY,
+                true,
+                "Apply the button texture to NEI navigation and recipe actions.",
+                KEY + ".nei"));
     }
 }
