@@ -56,6 +56,7 @@ adventuraarcanacore.config.patches.gameplay=Gameplay and commands
 adventuraarcanacore.config.patches.compatibility=Compatibility and performance
 adventuraarcanacore.config.patches.other=Other patches
 adventuraarcanacore.config.patches=Patches
+adventuraarcanacore.config.spectatorCompletion=Suggest Et Futurum spectator mode in commands
 adventuraarcanacore.config.barakoAttackSound=Restore Barako's second attack sound
 adventuraarcanacore.config.resumePausedSounds=Resume only paused sounds
 adventuraarcanacore.config.creativeSword=Enable the Creative Sword

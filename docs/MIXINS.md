@@ -526,6 +526,15 @@ Scrolling Extras handles Hodgepodge lists, Angelica's Reese options and NEI
 Catalogue, Carbon and the shader tuning screen follow the physical pointer each frame
 while their scrollbar is held. Grabbing a thumb stops wheel motion immediately.
 
+## Spectator command completion
+
+`spectatorCompletion` adds `spectator` to the first argument of `/gamemode` and its
+subclass `/defaultgamemode` when Et Futurum registers spectator mode as game type 3.
+Salutation requests completions from the server, so `minecraft.MixinSpectatorCompletion`
+runs on integrated and dedicated servers without requiring Salutation. Vanilla checks
+permissions before asking the command for matches. Player names and the `sp` alias
+keep their existing behavior.
+
 ## Catalogue Vintage
 
 `catalogueIcons` loads list images as their rows become visible. A spinner occupies

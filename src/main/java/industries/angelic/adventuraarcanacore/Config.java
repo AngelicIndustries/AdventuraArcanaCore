@@ -267,6 +267,9 @@ public final class Config {
             Categories.PATCHES,
             "Patches to other mods, each applied only with its mod. Changes need a restart.");
         configuration.setCategoryRequiresMcRestart(Categories.PATCHES, true);
+        patch(
+            "spectatorCompletion",
+            "Suggest spectator for /gamemode and /defaultgamemode when Et Futurum enables it. Server side.");
         patch("barakoAttackSound", "Restore Barako's missing attack sound in Mowzie's Mobs. Client only.");
         patch(
             "resumePausedSounds",

@@ -155,6 +155,9 @@ public enum Mixins implements IMixins {
             .setApplyIf(() -> PatchSwitches.enabled("recipeListScroll"))
             .addClientMixins("cookingforblockheads.MixinRecipeListScroll")),
 
+    SPECTATOR_COMPLETION(new MixinBuilder("Suggest Et Futurum spectator mode").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("spectatorCompletion"))
+        .addCommonMixins("minecraft.MixinSpectatorCompletion")),
     BARAKO_ATTACK_SOUND(new MixinBuilder("Restore Barako's second attack sound").setPhase(Phase.EARLY)
         .setApplyIf(() -> PatchSwitches.enabled("barakoAttackSound"))
         .addClientMixins("minecraft.MixinBarakoAttackSound")),
