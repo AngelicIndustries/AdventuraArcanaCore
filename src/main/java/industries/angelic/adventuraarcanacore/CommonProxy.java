@@ -27,9 +27,12 @@ import industries.angelic.adventuraarcanacore.food.BambooShoots;
 import industries.angelic.adventuraarcanacore.food.FoodBlocks;
 import industries.angelic.adventuraarcanacore.food.FoodLinks;
 import industries.angelic.adventuraarcanacore.food.PamFood;
+import industries.angelic.adventuraarcanacore.food.PamMeats;
+import industries.angelic.adventuraarcanacore.food.TomatoCrop;
 import industries.angelic.adventuraarcanacore.gui.GuiHandler;
 import industries.angelic.adventuraarcanacore.item.ItemCreativeSword;
 import industries.angelic.adventuraarcanacore.sounds.WolfHowls;
+import industries.angelic.adventuraarcanacore.unify.PreferredStacks;
 import industries.angelic.adventuraarcanacore.util.BrokenRecipes;
 import industries.angelic.adventuraarcanacore.util.RemovedSpawns;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
@@ -61,6 +64,7 @@ public class CommonProxy {
         if (event.getSide()
             .isServer() && Loader.isModLoaded("mobrewindmm")
             && PatchSwitches.enabled("mobRewindSeaNaga")) SeaNaga.installServerNames();
+        if (Loader.isModLoaded("harvestcraft") && PatchSwitches.enabled("pamMeats")) PamMeats.register();
         PixieJars.init();
         // Before spawn managers such as JustAnotherSpawner copy the biome spawn lists in postInit
         industries.angelic.adventuraarcanacore.giraffe.Giraffes.init();
@@ -70,6 +74,9 @@ public class CommonProxy {
     }
 
     public void postInit(FMLPostInitializationEvent event) {
+        PreferredStacks.register();
+        if (PatchSwitches.enabled("preferredHarvests") && Loader.isModLoaded("plantmegapack") && PamFood.installed())
+            TomatoCrop.register();
         Toasts.configure();
         PixieJars.registerRecipes();
         if (Config.enableCompartments) Compartments.registerRecipes();

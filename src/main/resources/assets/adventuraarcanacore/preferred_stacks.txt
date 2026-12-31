@@ -1,0 +1,94 @@
+# Family, preferred stack, other stacks. Metadata is exact. Keep every registry ID.
+food MoCreatures:crabcooked@0 mobrewindseamonsters:thalassophobia_cooked_crab@0 harvestcraft:crabcookedItem@0
+food MoCreatures:crabraw@0 mobrewindseamonsters:thalassophobia_raw_crab@0 harvestcraft:crabrawItem@0
+food MoCreatures:turkeycooked@0 harvestcraft:turkeycookedItem@0
+food MoCreatures:turkeyraw@0 harvestcraft:turkeyrawItem@0
+food MoCreatures:turtleraw@0 harvestcraft:turtlerawItem@0
+food etfuturum:rabbit_cooked@0 harvestcraft:rabbitcookedItem@0
+food etfuturum:rabbit_raw@0 harvestcraft:rabbitrawItem@0
+food harvestcraft:chickensandwichItem@0 plantmegapack:foodSandwichChicken@0
+food harvestcraft:fishsandwichItem@0 plantmegapack:foodSandwichFish@0
+food harvestcraft:peanutbutterItem@0 plantmegapack:foodPeanutButter@0
+food harvestcraft:strawberrysmoothieItem@0 plantmegapack:foodStrawberrySmoothie@0
+food harvestcraft:tomatosoupItem@0 plantmegapack:foodTomatoSoup@0
+food mobrewind:raw_catfish@0 harvestcraft:catfishrawItem@0
+food plantmegapack:foodBeetSoup@0 harvestcraft:beetsoupItem@0
+food plantmegapack:foodBlueberryMuffin@0 harvestcraft:blueberrymuffinItem@0
+food plantmegapack:foodCornBread@0 harvestcraft:cornbreadItem@0
+food saltymod:apple_pie@0 harvestcraft:applepieItem@0
+food saltymod:cactus_soup@0 harvestcraft:cactussoupItem@0
+food saltymod:fruit_salad@0 harvestcraft:fruitsaladItem@0
+food saltymod:shepherds_pie@0 harvestcraft:shepardspieItem@0
+food saltymod:strider@0 netherlicious:StriderFlankRaw@0
+food saltymod:strider@1 netherlicious:StriderFlankCooked@0
+food wildmobsmod:cooked_venison@0 TwilightForest:item.venisonCooked@0 harvestcraft:venisoncookedItem@0
+food wildmobsmod:venison@0 TwilightForest:item.venisonRaw@0 harvestcraft:venisonrawItem@0
+harvests Natura:barleyFood@0 harvestcraft:barleyItem@0
+harvests harvestcraft:beetItem@0 plantmegapack:foodBeet@0 etfuturum:beetroot@0
+harvests harvestcraft:blackberryItem@0 Natura:berry@2 plantmegapack:berriesBlack@0
+harvests harvestcraft:blueberryItem@0 Natura:berry@1 plantmegapack:berriesBlue@0
+harvests harvestcraft:cactusfruitItem@0 Natura:saguaro.fruit@0
+harvests harvestcraft:coffeebeanItem@0 psychedelicraft:coffeeBeans@0
+harvests harvestcraft:cornItem@0 plantmegapack:foodCorn@0
+harvests harvestcraft:cucumberItem@0 plantmegapack:foodCucumber@0
+harvests harvestcraft:eggplantItem@0 plantmegapack:foodEggplant@0
+harvests harvestcraft:gooseberryItem@0 plantmegapack:berriesGoose@0
+harvests harvestcraft:leekItem@0 plantmegapack:foodLeek@0
+harvests harvestcraft:lettuceItem@0 plantmegapack:foodLettuce@0
+harvests harvestcraft:peanutItem@0 plantmegapack:foodPeanuts@0
+harvests harvestcraft:raspberryItem@0 Natura:berry@0
+harvests harvestcraft:riceItem@0 plantmegapack:foodRice@0 Growthcraft|Rice:grc.rice@0
+harvests harvestcraft:spinachItem@0 plantmegapack:foodSpinach@0
+harvests harvestcraft:strawberryItem@0 plantmegapack:berriesStraw@0
+harvests harvestcraft:tomatoItem@0 plantmegapack:foodTomato@0
+harvests harvestcraft:tomatoseedItem@0 plantmegapack:seedTomato@0
+harvests harvestcraft:waterchestnutItem@0 plantmegapack:foodWaterChestnut@0
+harvests mobrewind:banana@0 harvestcraft:bananaItem@0
+harvests plantmegapack:foodBroccoli@0 harvestcraft:broccoliItem@0
+harvests plantmegapack:foodCelery@0 harvestcraft:celeryItem@0
+harvests psychedelicraft:hop_cones@0 Growthcraft|Hops:grc.hops@0
+harvests saltymod:onion@0 plantmegapack:foodOnion@0
+materials BiomesOPlenty:gemOre@12 mobrewindiceandfire:sapphire_ore@0
+materials BiomesOPlenty:gemOre@13 mobrewindiceandfire:sapphire_block@0
+materials BiomesOPlenty:gems@6 mobrewindiceandfire:sapphire_gem@0
+materials etfuturum:copper_block@0 mobrewindiceandfire:copper_block@0
+materials etfuturum:copper_ingot@0 mobrewindiceandfire:copper_ingot@0
+materials etfuturum:copper_ore@0 mobrewindiceandfire:copper_ore@0
+materials etfuturum:modded_raw_ore@2 mobrewindiceandfire:raw_silver@0
+materials etfuturum:modded_raw_ore_block@2 mobrewindiceandfire:raw_silver_block@0
+materials etfuturum:nugget_iron@0 netherlicious:Nugget@0
+materials saltymod:salt@0 harvestcraft:saltItem@0 Growthcraft:grccore.salt@0
+materials saltymod:salt_block@0 Growthcraft:grccore.salt_block@0 harvestcraft:spamcompressedsaltBlockalt@0
+materials saltymod:salt_ore@0 harvestcraft:salt@0
+plants BiomesOPlenty:flowers2@1 etfuturum:lily_of_the_valley@0 plantmegapack:forestLilyoftheValley@0
+plants BiomesOPlenty:flowers2@3 plantmegapack:shrubLavender@0
+plants BiomesOPlenty:flowers@8 plantmegapack:flowerViolet@0
+plants BiomesOPlenty:moss@0 plantmegapack:groundcoverMoss@0
+plants biomic:clover@0 BiomesOPlenty:flowers@0 plantmegapack:groundcoverClover@0
+plants biomic:kelp@1 BiomesOPlenty:coral1@11
+plants biomic:port_coral@0 BiomesOPlenty:coral1@12
+plants biomic:port_coral@1 BiomesOPlenty:coral1@13
+plants biomic:port_coral@2 BiomesOPlenty:coral1@14
+plants biomic:ru_decor_cattail@0 BiomesOPlenty:plants@7
+plants biomic:ru_decor_duckweed@0 BiomesOPlenty:foliage@0
+plants biomic:spanish_moss@0 plantmegapack:vineSpanishMoss@0
+plants etfuturum:rose@0 BiomesOPlenty:flowers2@8
+plants minecraft:yellow_flower@0 plantmegapack:flowerDandelion@0
+plants plantmegapack:flowerLupine@6 biomic:ru_flowers@3
+plants plantmegapack:flowerPurpleConeflower@0 biomic:ru_decor_purple_coneflower@0
+plants plantmegapack:groundcoverIvy@0 BiomesOPlenty:ivy@0
+# Allium and wild rice are generation-only. Harvested alliums are spent flowers and PMP rice is farmable.
+materials etfuturum:prismarine_block@0 VillageNames:prismarine@0
+materials etfuturum:prismarine_block@1 VillageNames:prismarine@1
+materials etfuturum:prismarine_block@2 VillageNames:prismarine@2
+materials etfuturum:sea_lantern@0 VillageNames:sea_lantern@0
+materials etfuturum:sponge@1 VillageNames:sponge@1
+materials minecraft:sponge@0 VillageNames:sponge@0
+materials etfuturum:prismarine_shard@0 VillageNames:prismarine_shard@0
+materials etfuturum:prismarine_crystals@0 VillageNames:prismarine_crystals@0
+materials saltymod:dry_mud_brick@0 BiomesOPlenty:mudBricks@0 etfuturum:packed_mud@1
+materials saltymod:dry_mud_brick_stairs@0 BiomesOPlenty:mudBricksStairs@0 etfuturum:mud_brick_stairs@0
+materials saltymod:dry_mud_brick_slab@0 BiomesOPlenty:stoneSingleSlab@0 etfuturum:mud_brick_slab@0
+materials saltymod:dry_mud_brick_wall@0 etfuturum:mud_brick_wall@0
+materials saltymod:double_dry_mud_brick_slab@0 BiomesOPlenty:stoneDoubleSlab@0 etfuturum:double_mud_brick_slab@0
+plants biomic:clover@0 biomic:ru_decor_clover@0

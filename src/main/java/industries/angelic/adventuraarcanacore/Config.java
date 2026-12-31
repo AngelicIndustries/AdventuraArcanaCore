@@ -352,6 +352,30 @@ public final class Config {
             "neiPotionIds",
             "Keep effect IDs above 255 in the NEI potion editor. Disable on client and server if NEI changes its packet format to skip both the patch and the startup check.");
         patch(
+            "projectZuluMutton",
+            "Skip Project Zulu's extra raw sheep drop when Et Futurum supplies mutton. Existing mutton stays usable.");
+        patch(
+            "preferredFood",
+            "Use one source per meat and dish in drops, recipes, trades, traps and loot. Use the same setting on both sides.");
+        patch(
+            "preferredHarvests",
+            "Share produce across farms. Keep both onions and the original planting options. Use the same setting on both sides.");
+        patch(
+            "preferredPlants",
+            "Use the preferred wild vegetation in Biomic, recipes, hanging baskets and NEI. Use the same setting on both sides.");
+        patch(
+            "preferredMaterials",
+            "Use matching materials for mining, loot, trades, crafting and building. Use the same setting on both sides.");
+        patch(
+            "pamMeats",
+            "Use Et Futurum mutton and SaltyMod calamari in HarvestCraft dishes, ovens, animal traps and fishing.");
+        patch(
+            "woodFamilies",
+            "Use the pack's preferred planks and wood products in recipes and NEI. Keeps existing block IDs. Use the same setting on both sides.");
+        patch(
+            "woodFinishes",
+            "Use Growthcraft bamboo and Biomic's palette on Natura eucalyptus. Rename Natura Darkwood to Shadowwood. Client only.");
+        patch(
             "toasterBread",
             "Cooking for Blockheads' toaster makes Pam's toast and corn bread, salted and abyssal toast. Hides the duplicate toast and removes other recipes that produce toast. Needs Cooking for Blockheads and HarvestCraft; use the same setting on client and server.");
         patch(

@@ -19,6 +19,8 @@ import industries.angelic.adventuraarcanacore.compat.config.CarbonTools;
 import industries.angelic.adventuraarcanacore.compat.cookingforblockheads.Toasts;
 import industries.angelic.adventuraarcanacore.compat.etfuturum.ModernAssets;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
+import industries.angelic.adventuraarcanacore.unify.PreferredStacks;
+import industries.angelic.adventuraarcanacore.wood.WoodFamilies;
 
 @Mod(
     modid = AdventuraArcanaCore.MODID,
@@ -84,6 +86,8 @@ public class AdventuraArcanaCore {
     @Mod.EventHandler
     public void loadComplete(FMLLoadCompleteEvent event) {
         Toasts.removeOtherRecipes();
+        PreferredStacks.finish();
+        if (PatchSwitches.enabled("woodFamilies")) WoodFamilies.install();
     }
 
     @Mod.EventHandler

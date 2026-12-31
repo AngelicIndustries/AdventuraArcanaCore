@@ -39,6 +39,7 @@ import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.gui.ButtonTextures;
 import industries.angelic.adventuraarcanacore.gui.MenuHud;
 import industries.angelic.adventuraarcanacore.sounds.CaveMoodFilter;
+import industries.angelic.adventuraarcanacore.wood.WoodFinishes;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
 import industries.angelic.adventuraarcanacore.worktable.client.GuiWorktable;
 import twilightforest.block.TFBlocks;
@@ -69,6 +70,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        WoodFinishes.install();
         registerColorPickers();
         if (Loader.isModLoaded("catalogue") && PatchSwitches.enabled("catalogueMetadata")) LicenseIcons.register();
         // Its own class, so nothing of Salamander's is loaded when the giraffe is off or Salamander is missing

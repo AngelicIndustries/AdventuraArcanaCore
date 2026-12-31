@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -28,23 +27,31 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import industries.angelic.adventuraarcanacore.AdventuraArcanaCore;
+import industries.angelic.adventuraarcanacore.compat.biomic.GeneratedBlocks;
 
 /**
  * Netherlicious backports much of the Nether Update that Et Futurum already has: basalt, blackstone, crimson and warped
  * wood, chains, lanterns and more. Et Futurum's are the pack's. A Netherlicious item with an Et Futurum namesake (the
  * same English name) leaves the creative tabs and NEI, loses its recipes and drops as its namesake, and Netherlicious'
- * other recipes take the namesake instead. Its biomes and ruined portals still place its own blocks.
+ * other recipes take the namesake instead. In Biomic, new structures also use the matching building blocks.
  */
 public final class NetherliciousDuplicates {
 
-    /** Netherlicious names that differ from Et Futurum's for the same thing. */
-    private static final Map<String, String> ALIASES = Collections.singletonMap("Crimison Sign", "Crimson Sign");
-    /** Every music disc is called "Music Disc", so discs pair by registry name. */
-    private static final Map<String, String> DISCS = Collections
-        .singletonMap("netherlicious:Pigstep", "etfuturum:pigstep_record");
+    private static final Map<String, String> ALIASES = new HashMap<>();
+    private static final Map<String, String> BY_ID = new HashMap<>();
+
+    static {
+        ALIASES.put("Crimison Sign", "Crimson Sign");
+        ALIASES.put("Smooth Quartz Block", "Smooth Quartz");
+        // Door items build their display names separately from the placed blocks. All discs share one name.
+        BY_ID.put("netherlicious:door_crimson", "etfuturum:crimson_door");
+        BY_ID.put("netherlicious:door_warped", "etfuturum:warped_door");
+        BY_ID.put("netherlicious:Pigstep", "etfuturum:pigstep_record");
+    }
 
     private static final Map<Long, ItemStack> NAMESAKES = new HashMap<>();
     private static final List<ItemStack> DUPLICATES = new ArrayList<>();
@@ -67,17 +74,19 @@ public final class NetherliciousDuplicates {
         }
         Map<String, String> paired = new TreeMap<>();
         java.util.Set<String> used = new java.util.HashSet<>();
+        boolean biomic = Loader.isModLoaded("biomic");
         for (ItemStack stack : stacks("netherlicious")) {
             String name = name(english, stack);
-            String disc = DISCS.get(Item.itemRegistry.getNameForObject(stack.getItem()));
-            ItemStack namesake = disc != null ? find(disc)
+            String target = BY_ID.get(Item.itemRegistry.getNameForObject(stack.getItem()));
+            ItemStack namesake = target != null ? find(target)
                 : name == null || stack.getItem() instanceof net.minecraft.item.ItemRecord ? null
                     : futurum.get(ALIASES.getOrDefault(name, name));
             if (namesake == null) continue;
             NAMESAKES.put(key(stack.getItem(), stack.getItemDamage()), namesake);
             DUPLICATES.add(stack);
-            paired.put(id(stack), id(namesake) + " (" + name + ")");
-            if (disc == null) used.add(ALIASES.getOrDefault(name, name));
+            if (biomic) replaceGenerated(stack, namesake);
+            paired.put(id(stack), id(namesake) + (name == null ? "" : " (" + name + ")"));
+            if (target == null) used.add(ALIASES.getOrDefault(name, name));
         }
         ambiguous.keySet()
             .retainAll(used);
@@ -94,6 +103,26 @@ public final class NetherliciousDuplicates {
             paired);
         if (!ambiguous.isEmpty())
             AdventuraArcanaCore.LOG.info("Et Futurum names on several items, the first one taken: {}", ambiguous);
+    }
+
+    /** Only plain masonry. For example, portal chains have their own tile entity and act as ladders. */
+    private static void replaceGenerated(ItemStack stack, ItemStack namesake) {
+        if (!(stack.getItem() instanceof ItemBlock) || !(namesake.getItem() instanceof ItemBlock)) return;
+        // Preserve facing and half for stairs, the upper bit for slabs and the axis for basalt.
+        int mask = switch (Item.itemRegistry.getNameForObject(stack.getItem())) {
+            case "netherlicious:BlackstoneStairs", "netherlicious:BlackstoneBrickStairs", "netherlicious:PolishedBlackstoneStairs", "netherlicious:RedWartbrickStairs", "netherlicious:QuartzSmoothStairs" -> 7;
+            case "netherlicious:BlackstoneSingleSlab", "netherlicious:BrickSingleSlab", "netherlicious:QuartzSingleSlab" -> 8;
+            case "netherlicious:Basalt" -> 12;
+            case "netherlicious:Blackstone", "netherlicious:BasaltBricks", "netherlicious:Netherbricks", "netherlicious:QuartzBricks", "netherlicious:Wall", "netherlicious:NetherbrickWall", "netherlicious:CryingObsidian" -> 0;
+            default -> -1;
+        };
+        if (mask < 0) return;
+        Block from = Block.getBlockFromItem(stack.getItem());
+        Block to = Block.getBlockFromItem(namesake.getItem());
+        for (int state = 0; state <= mask; state++) {
+            if ((state & mask) != state) continue;
+            GeneratedBlocks.register(from, stack.getItemDamage() | state, to, namesake.getItemDamage() | state);
+        }
     }
 
     /** The duplicates, for NEI to hide. */

@@ -1041,3 +1041,41 @@ These moved here from Biomic, which keeps only what a player with Biomic and tha
 
 Keep future integration helpers in `compat/`, event handlers in `handlers/client/` or
 `handlers/server/`, and add `network/`, `util/`, `varinstances/` and `commands/` as needed.
+
+## HarvestCraft meats
+
+The Food switch `pamMeats` gates the three late HarvestCraft mixins. MixinPamTrap uses Et Futurum
+mutton. MixinPamFishing redirects the normal calamari catch to SaltyMod after item registration.
+MixinPamOven adds both cooking pairs. PamMeats registers the raw and cooked fish tags separately,
+excluding salted calamari. The pack disables Pam's sheep and squid handlers and Wild Mobs' squid handler
+independently. The separate Food switch `projectZuluMutton` skips Project Zulu's raw mutton drop
+when both Et Futurum items exist. This keeps old Project Zulu stacks usable.
+See [wood choices](WOOD.md) for the recipe and client resource switches.
+
+## Preferred items and plants
+
+Use the same switches on the client and server. They appear under Food, Terrain and Blocks.
+The [stack table](../src/main/resources/assets/adventuraarcanacore/preferred_stacks.txt) lists
+a family, the preferred item and each item it replaces. Metadata is significant. A missing target
+leaves its alternatives alone. Registry IDs and placed blocks stay intact. The drop and loot
+handlers skip items with NBT. Existing trades are normalized when read.
+
+- `preferredFood` covers meats and prepared food. One cooked venison and one pinch of salt
+  make the Wild Mobs dish. Two of each make two of the Twilight Forest dish.
+- `preferredHarvests` shares produce across farms. One barley makes Natura seed. Two barley
+  make two HarvestCraft seeds. Both onions work in the same recipes, even mixed in a crate.
+  Plant Pam's rice on Growthcraft paddies as usual. Sneak when planting rice or peanuts
+  elsewhere to choose Plant Mega Pack. Pam's tomato seeds grow the PMP plant. The market
+  offers a gooseberry bush in place of the tree.
+- `preferredPlants` selects wild vegetation during population. Wild alliums drop ordinary
+  flowers and a Wild Onion. The ordinary flowers never regain bulbs when replanted.
+  Wild rice uses BoP in new terrain. The PMP farm crop stays plantable. Hanging lavender
+  takes its flowers from the active BoP texture during atlas stitching.
+- `preferredMaterials` covers ore, storage and building variants, including Myrmex loot.
+  The pack turns off the second copper and salt generators separately. Snowy sapphire
+  deposits use the BoP ore.
+
+`PreferredStacks` shares ore tags in post-init. `PreferredRecipes` updates the crafting table,
+furnace and HarvestCraft workstations after loading. For new entries, check both seed and food
+recipes for collisions. Generation replacements require Biomic API 3. Check the placed block
+metadata separately from item damage, especially for stems, flowers, slabs and stairs.

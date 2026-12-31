@@ -12,6 +12,7 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import cpw.mods.fml.common.Loader;
 import industries.angelic.adventuraarcanacore.food.FoodBlocks;
 import industries.angelic.adventuraarcanacore.food.PamFood;
+import industries.angelic.adventuraarcanacore.food.TomatoCrop;
 import industries.angelic.biomic.api.EcologyOverlays;
 import industries.angelic.biomic.api.ForeignGenerators;
 import industries.angelic.biomic.api.PlantLayer;
@@ -50,6 +51,8 @@ final class FoodPlants {
     static void postInit() {
         if (!PamFood.installed()) return;
         PlantLayer.crops(crop -> {
+            if ("tomato".equals(crop) && TomatoCrop.plant() != null)
+                return patch(TomatoCrop.plant(), TomatoCrop::wildStage, false, false);
             Block block = PamFood.crop(crop);
             if (block == null) return null;
             // Wild plants are not all at one stage: most ripe, some still growing (HarvestCraft crop metadata 3 to 7).

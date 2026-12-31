@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import industries.angelic.adventuraarcanacore.food.FoodLinks;
 
-/** PMP's blackberry, blueberry and strawberry bushes give HarvestCraft's berries when HarvestCraft is installed. */
+/** PMP's blackberry, blueberry, gooseberry and strawberry bushes give HarvestCraft's berries. */
 @Pseudo
 @Mixin(targets = "plantmegapack.block.PMPBlockPlant", remap = false)
 public abstract class MixinPmpBerryLinks {

@@ -12,6 +12,7 @@ import net.minecraftforge.event.world.BlockEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import industries.angelic.adventuraarcanacore.AdventuraArcanaCore;
+import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 
 /**
  * Wild plants of other mods that yield HarvestCraft food (proposal v3, "link"): BOP's wild rice drops rice, sunflowers
@@ -94,6 +95,8 @@ public final class FoodLinks {
                 : meta;
         String crop = byMeta.containsKey(meta) ? byMeta.get(meta) : byMeta.get(ANY);
         if (crop == null) return;
+        // SaltyMod already drops a plantable Wild Onion. Either onion crafts into Pam's seeds.
+        if ("onion".equals(crop) && PatchSwitches.enabled("preferredHarvests")) return;
         Item produce = PamFood.produce(crop), seed = PamFood.seed(crop);
         event.drops.add(new ItemStack(produce, 1 + event.world.rand.nextInt(2)));
         if (seed != null && event.world.rand.nextBoolean()) event.drops.add(new ItemStack(seed));

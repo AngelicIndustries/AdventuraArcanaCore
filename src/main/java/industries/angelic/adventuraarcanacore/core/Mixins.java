@@ -4,6 +4,8 @@ import com.gtnewhorizon.gtnhmixins.builders.IBaseTransformer.Phase;
 import com.gtnewhorizon.gtnhmixins.builders.IMixins;
 import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
+import industries.angelic.adventuraarcanacore.unify.PreferredStacks;
+
 /** Patch registrations. See docs/MIXINS.md for early, late, sided and conditional examples. */
 public enum Mixins implements IMixins {
 
@@ -724,6 +726,42 @@ public enum Mixins implements IMixins {
         .addRequiredMod(TargetMod.REALISTIC_TORCHES)
         .setApplyIf(() -> PatchSwitches.enabled("torchClock"))
         .addCommonMixins("realistictorches.MixinTorchClock", "realistictorches.MixinTorchTileIdle")),
+    PREFERRED_LOOT(new MixinBuilder("Use the preferred items in chests and trades").setPhase(Phase.EARLY)
+        .setApplyIf(PreferredStacks::enabled)
+        .addCommonMixins("minecraft.MixinPreferredChestLoot", "minecraft.MixinCanonicalTrades")),
+    PREFERRED_MYRMEX(new MixinBuilder("Use the preferred materials in myrmex loot").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.MOB_REWIND_ICE_FIRE)
+        .setApplyIf(() -> PatchSwitches.enabled("preferredMaterials"))
+        .addCommonMixins("mobrewindiceandfire.MixinMyrmexLoot")),
+    SEED_CROPS(new MixinBuilder("Allow the pack to choose the tomato plant").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("preferredHarvests"))
+        .addCommonMixins("minecraft.AccessorCropSeeds")),
+    PREFERRED_TOMATO(new MixinBuilder("Grow Plant Mega Pack tomatoes from HarvestCraft seeds").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.HARVESTCRAFT)
+        .addRequiredMod(TargetMod.PLANTMEGAPACK)
+        .setApplyIf(() -> PatchSwitches.enabled("preferredHarvests"))
+        .addCommonMixins(
+            "harvestcraft.AccessorPamSeedFood",
+            "plantmegapack.MixinPmpTomato",
+            "harvestcraft.MixinGooseberryMarket")),
+    PREFERRED_RICE(new MixinBuilder("Keep rice and peanut planting sites").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.HARVESTCRAFT)
+        .setApplyIf(() -> PatchSwitches.enabled("preferredHarvests"))
+        .addCommonMixins("harvestcraft.MixinPamRicePaddy")),
+    HANGING_LAVENDER(new MixinBuilder("Use Biomes O' Plenty lavender in hanging baskets").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PLANTMEGAPACK)
+        .addRequiredMod(TargetMod.BIOMES_O_PLENTY)
+        .setApplyIf(() -> PatchSwitches.enabled("preferredPlants"))
+        .addClientMixins("plantmegapack.MixinPmpHangingLavender")),
+    PROJECT_ZULU_MUTTON(new MixinBuilder("Leave sheep drops to Et Futurum").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.PROJECT_ZULU)
+        .addRequiredMod(TargetMod.ET_FUTURUM)
+        .setApplyIf(() -> PatchSwitches.enabled("projectZuluMutton"))
+        .addCommonMixins("projectzulu.MixinSheepMutton")),
+    HARVESTCRAFT_MEATS(new MixinBuilder("Use the pack's meats in HarvestCraft").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.HARVESTCRAFT)
+        .setApplyIf(() -> PatchSwitches.enabled("pamMeats"))
+        .addCommonMixins("harvestcraft.MixinPamOven", "harvestcraft.MixinPamTrap", "harvestcraft.MixinPamFishing")),
     HARVESTCRAFT_CANDLES(new MixinBuilder("Burn HarvestCraft's candles on AAC's torch clock").setPhase(Phase.LATE)
         .addRequiredMod(TargetMod.REALISTIC_TORCHES)
         .addRequiredMod(TargetMod.HARVESTCRAFT)

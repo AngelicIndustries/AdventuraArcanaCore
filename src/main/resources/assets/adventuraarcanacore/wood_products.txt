@@ -1,0 +1,221 @@
+# Exact registry IDs and metadata. Each row lists the preferred product, then the old products.
+# Keep every log recipe (plank). Retain a single matching product recipe (part).
+# Remove an output without providing a new recipe (retire). Leave all registrations intact.
+
+# Redwood
+plank BiomesOPlenty:planks@8 biomic:redwood_planks@0 Natura:planks@3
+part BiblioWoodsBoP:BiblioWoodBookcase@11 BiblioWoodsNatura:BiblioWoodBookcase@8
+part BiblioWoodsBoP:BiblioWoodClock@11 BiblioWoodsNatura:BiblioWoodClock@8
+part BiblioWoodsBoP:BiblioWoodFancySign@11 BiblioWoodsNatura:BiblioWoodFancySign@8
+part BiblioWoodsBoP:BiblioWoodFancyWorkbench@11 BiblioWoodsNatura:BiblioWoodFancyWorkbench@8
+part BiblioWoodsBoP:BiblioWoodMapFrame@11 BiblioWoodsNatura:BiblioWoodMapFrame@8
+part BiblioWoodsBoP:BiblioWoodPaintingT0@11 BiblioWoodsNatura:BiblioWoodPaintingT0@8
+part BiblioWoodsBoP:BiblioWoodPaintingT1@11 BiblioWoodsNatura:BiblioWoodPaintingT1@8
+part BiblioWoodsBoP:BiblioWoodPaintingT2@11 BiblioWoodsNatura:BiblioWoodPaintingT2@8
+part BiblioWoodsBoP:BiblioWoodPaintingT3@11 BiblioWoodsNatura:BiblioWoodPaintingT3@8
+part BiblioWoodsBoP:BiblioWoodPaintingT4@11 BiblioWoodsNatura:BiblioWoodPaintingT4@8
+part BiblioWoodsBoP:BiblioWoodSeat@11 BiblioWoodsNatura:BiblioWoodSeat@8
+part BiblioWoodsBoP:BiblioWoodcase@11 BiblioWoodsNatura:BiblioWoodcase0@8
+part BiblioWoodsBoP:BiblioWooddesk@11 BiblioWoodsNatura:BiblioWooddesk@8
+part BiblioWoodsBoP:BiblioWoodlabel@11 BiblioWoodsNatura:BiblioWoodlabel@8
+part BiblioWoodsBoP:BiblioWoodpotshelf@11 BiblioWoodsNatura:BiblioWoodpotshelf@8
+part BiblioWoodsBoP:BiblioWoodrack@11 BiblioWoodsNatura:BiblioWoodrack@8
+part BiblioWoodsBoP:BiblioWoodshelf@11 BiblioWoodsNatura:BiblioWoodshelf@8
+part BiblioWoodsBoP:BiblioWoodtable@11 BiblioWoodsNatura:BiblioWoodtable@8
+part Growthcraft|Bees:grc.BeeBox.BiomesOPlenty@8 Growthcraft|Bees:grc.BeeBox.Natura@3
+part etfuturum:bop_redwood_boat@0 biomic:redwood_boat@0
+part etfuturum:bop_redwood_button@0 biomic:redwood_button@0 Natura:button.redwood@0
+part etfuturum:bop_redwood_chest_boat@0 biomic:redwood_chest_boat@0
+part dimdoors:transdimensional_trapdoor.etfuturum.bop_redwood_trapdoor@0 dimdoors:transdimensional_trapdoor.biomic.redwood_trapdoor@0 dimdoors:transdimensional_trapdoor.Natura.trapdoor.redwood@0
+part etfuturum:bop_redwood_door@0 biomic:redwood_door@0 Natura:redwoodDoorItem@0
+part etfuturum:bop_wood_fence@8 biomic:redwood_fence@0 Natura:Natura.fence@3
+part etfuturum:bop_redwood_fence_gate@0 biomic:redwood_fence_gate@0 Natura:fenceGate.redwood@0
+part StorageDrawersBop:fullDrawers1@8 StorageDrawersNatura:fullDrawers1@3
+part StorageDrawersBop:fullDrawers2@8 StorageDrawersNatura:fullDrawers2@3
+part StorageDrawersBop:fullDrawers4@8 StorageDrawersNatura:fullDrawers4@3
+part StorageDrawersBop:halfDrawers2@8 StorageDrawersNatura:halfDrawers2@3
+part StorageDrawersBop:halfDrawers4@8 StorageDrawersNatura:halfDrawers4@3
+part etfuturum:bop_redwood_pressure_plate@0 biomic:redwood_pressure_plate@0 Natura:pressureplate.redwood@0
+part BiblioWoodsBoP:seatBack1@11 BiblioWoodsNatura:seatBack1@8
+part BiblioWoodsBoP:seatBack2@11 BiblioWoodsNatura:seatBack2@8
+part BiblioWoodsBoP:seatBack3@11 BiblioWoodsNatura:seatBack3@8
+part BiblioWoodsBoP:seatBack4@11 BiblioWoodsNatura:seatBack4@8
+part BiblioWoodsBoP:seatBack5@11 BiblioWoodsNatura:seatBack5@8
+part etfuturum:bop_redwood_sign@0 biomic:redwood_sign@0
+part BiomesOPlenty:woodenSingleSlab2@0 biomic:redwood_slab@0 Natura:plankSlab1@3
+part BiomesOPlenty:redwoodStairs@0 biomic:redwood_stairs@0 Natura:stair.redwood@0
+part etfuturum:bop_redwood_trapdoor@0 biomic:redwood_trapdoor@0 Natura:trapdoor.redwood@0
+part StorageDrawersBop:trim@8 StorageDrawersNatura:trim@3
+part dimdoors:warp_door.etfuturum.bop_redwood_door.item@0 dimdoors:warp_door.biomic.redwood_door.item@0 dimdoors:warp_door.Natura.door.redwood.item@0
+
+# Willow
+plank BiomesOPlenty:planks@9 biomic:willow_planks@0 Natura:planks@10
+part BiblioWoodsBoP:BiblioWoodBookcase@12 BiblioWoodsNatura:BiblioWoodBookcase@12
+part BiblioWoodsBoP:BiblioWoodClock@12 BiblioWoodsNatura:BiblioWoodClock@12
+part BiblioWoodsBoP:BiblioWoodFancySign@12 BiblioWoodsNatura:BiblioWoodFancySign@12
+part BiblioWoodsBoP:BiblioWoodFancyWorkbench@12 BiblioWoodsNatura:BiblioWoodFancyWorkbench@12
+part BiblioWoodsBoP:BiblioWoodMapFrame@12 BiblioWoodsNatura:BiblioWoodMapFrame@12
+part BiblioWoodsBoP:BiblioWoodPaintingT0@12 BiblioWoodsNatura:BiblioWoodPaintingT0@12
+part BiblioWoodsBoP:BiblioWoodPaintingT1@12 BiblioWoodsNatura:BiblioWoodPaintingT1@12
+part BiblioWoodsBoP:BiblioWoodPaintingT2@12 BiblioWoodsNatura:BiblioWoodPaintingT2@12
+part BiblioWoodsBoP:BiblioWoodPaintingT3@12 BiblioWoodsNatura:BiblioWoodPaintingT3@12
+part BiblioWoodsBoP:BiblioWoodPaintingT4@12 BiblioWoodsNatura:BiblioWoodPaintingT4@12
+part BiblioWoodsBoP:BiblioWoodSeat@12 BiblioWoodsNatura:BiblioWoodSeat@12
+part BiblioWoodsBoP:BiblioWoodcase@12 BiblioWoodsNatura:BiblioWoodcase0@12
+part BiblioWoodsBoP:BiblioWooddesk@12 BiblioWoodsNatura:BiblioWooddesk@12
+part BiblioWoodsBoP:BiblioWoodlabel@12 BiblioWoodsNatura:BiblioWoodlabel@12
+part BiblioWoodsBoP:BiblioWoodpotshelf@12 BiblioWoodsNatura:BiblioWoodpotshelf@12
+part BiblioWoodsBoP:BiblioWoodrack@12 BiblioWoodsNatura:BiblioWoodrack@12
+part BiblioWoodsBoP:BiblioWoodshelf@12 BiblioWoodsNatura:BiblioWoodshelf@12
+part BiblioWoodsBoP:BiblioWoodtable@12 BiblioWoodsNatura:BiblioWoodtable@12
+part Growthcraft|Bees:grc.BeeBox.BiomesOPlenty@9 Growthcraft|Bees:grc.BeeBox.Natura@10
+part etfuturum:bop_willow_boat@0 biomic:willow_boat@0
+part etfuturum:bop_willow_button@0 biomic:willow_button@0 Natura:button.willow@0
+part etfuturum:bop_willow_chest_boat@0 biomic:willow_chest_boat@0
+part dimdoors:transdimensional_trapdoor.etfuturum.bop_willow_trapdoor@0 dimdoors:transdimensional_trapdoor.biomic.willow_trapdoor@0 dimdoors:transdimensional_trapdoor.Natura.trapdoor.willow@0
+part etfuturum:bop_willow_door@0 biomic:willow_door@0
+part etfuturum:bop_wood_fence@9 biomic:willow_fence@0 Natura:Natura.fence@10
+part etfuturum:bop_willow_fence_gate@0 biomic:willow_fence_gate@0 Natura:fenceGate.willow@0
+part StorageDrawersBop:fullDrawers1@9 StorageDrawersNatura:fullDrawers1@10
+part StorageDrawersBop:fullDrawers2@9 StorageDrawersNatura:fullDrawers2@10
+part StorageDrawersBop:fullDrawers4@9 StorageDrawersNatura:fullDrawers4@10
+part StorageDrawersBop:halfDrawers2@9 StorageDrawersNatura:halfDrawers2@10
+part StorageDrawersBop:halfDrawers4@9 StorageDrawersNatura:halfDrawers4@10
+part etfuturum:bop_willow_pressure_plate@0 biomic:willow_pressure_plate@0 Natura:pressureplate.willow@0
+part BiblioWoodsBoP:seatBack1@12 BiblioWoodsNatura:seatBack1@12
+part BiblioWoodsBoP:seatBack2@12 BiblioWoodsNatura:seatBack2@12
+part BiblioWoodsBoP:seatBack3@12 BiblioWoodsNatura:seatBack3@12
+part BiblioWoodsBoP:seatBack4@12 BiblioWoodsNatura:seatBack4@12
+part BiblioWoodsBoP:seatBack5@12 BiblioWoodsNatura:seatBack5@12
+part etfuturum:bop_willow_sign@0 biomic:willow_sign@0
+part BiomesOPlenty:woodenSingleSlab2@1 biomic:willow_slab@0 Natura:plankSlab2@2
+part BiomesOPlenty:willowStairs@0 biomic:willow_stairs@0 Natura:stair.willow@0
+part etfuturum:bop_willow_trapdoor@0 biomic:willow_trapdoor@0 Natura:trapdoor.willow@0
+part StorageDrawersBop:trim@9 StorageDrawersNatura:trim@10
+part dimdoors:warp_door.etfuturum.bop_willow_door.item@0 dimdoors:warp_door.biomic.willow_door.item@0
+
+# Pine
+plank BiomesOPlenty:planks@11 biomic:pine_planks@0
+part etfuturum:bop_pine_boat@0 biomic:pine_boat@0
+part etfuturum:bop_pine_button@0 biomic:pine_button@0
+part etfuturum:bop_pine_chest_boat@0 biomic:pine_chest_boat@0
+part dimdoors:transdimensional_trapdoor.etfuturum.bop_pine_trapdoor@0 dimdoors:transdimensional_trapdoor.biomic.pine_trapdoor@0
+part etfuturum:bop_pine_door@0 biomic:pine_door@0
+part etfuturum:bop_wood_fence@11 biomic:pine_fence@0
+part etfuturum:bop_pine_fence_gate@0 biomic:pine_fence_gate@0
+part etfuturum:bop_pine_pressure_plate@0 biomic:pine_pressure_plate@0
+part etfuturum:bop_pine_sign@0 biomic:pine_sign@0
+part BiomesOPlenty:woodenSingleSlab2@2 biomic:pine_slab@0
+part BiomesOPlenty:pineStairs@0 biomic:pine_stairs@0
+part etfuturum:bop_pine_trapdoor@0 biomic:pine_trapdoor@0
+part dimdoors:warp_door.etfuturum.bop_pine_door.item@0 dimdoors:warp_door.biomic.pine_door.item@0
+
+# Palm
+plank BiomesOPlenty:planks@7 biomic:palm_planks@0
+part etfuturum:bop_palm_boat@0 biomic:palm_boat@0
+part etfuturum:bop_palm_button@0 biomic:palm_button@0
+part etfuturum:bop_palm_chest_boat@0 biomic:palm_chest_boat@0
+part dimdoors:transdimensional_trapdoor.etfuturum.bop_palm_trapdoor@0 dimdoors:transdimensional_trapdoor.biomic.palm_trapdoor@0
+part etfuturum:bop_palm_door@0 biomic:palm_door@0
+part etfuturum:bop_wood_fence@7 biomic:palm_fence@0
+part etfuturum:bop_palm_fence_gate@0 biomic:palm_fence_gate@0
+part etfuturum:bop_palm_pressure_plate@0 biomic:palm_pressure_plate@0
+part etfuturum:bop_palm_sign@0 biomic:palm_sign@0
+part BiomesOPlenty:woodenSingleSlab1@7 biomic:palm_slab@0
+part BiomesOPlenty:palmStairs@0 biomic:palm_stairs@0
+part etfuturum:bop_palm_trapdoor@0 biomic:palm_trapdoor@0
+part dimdoors:warp_door.etfuturum.bop_palm_door.item@0 dimdoors:warp_door.biomic.palm_door.item@0
+
+# Mangrove
+plank etfuturum:wood_planks@2 BiomesOPlenty:planks@6 TwilightForest:tile.TFPlank@2
+part etfuturum:mangrove_oak_boat@0 etfuturum:bop_mangrove_boat@0
+part etfuturum:mangrove_button@0 etfuturum:bop_mangrove_button@0
+part etfuturum:mangrove_chest_boat@0 etfuturum:bop_mangrove_chest_boat@0
+part dimdoors:transdimensional_trapdoor.etfuturum.mangrove_trapdoor@0 dimdoors:transdimensional_trapdoor.etfuturum.bop_mangrove_trapdoor@0 dimdoors:transdimensional_trapdoor.TwilightForest.tile.TFTrapDoorMangrove@0
+part etfuturum:mangrove_door@0 etfuturum:bop_mangrove_door@0 TwilightForest:item.doorMangrove@0
+part etfuturum:wood_fence@2 etfuturum:bop_wood_fence@6
+part etfuturum:mangrove_fence_gate@0 etfuturum:bop_mangrove_fence_gate@0
+part etfuturum:mangrove_pressure_plate@0 etfuturum:bop_mangrove_pressure_plate@0
+part etfuturum:mangrove_sign@0 etfuturum:bop_mangrove_sign@0
+part etfuturum:wood_slab@2 BiomesOPlenty:woodenSingleSlab1@6 TwilightForest:tile.TFWoodSlab@2
+part etfuturum:mangrove_stairs@0 BiomesOPlenty:mangroveStairs@0 TwilightForest:tile.TFWoodStairsMangrove@0
+part etfuturum:mangrove_trapdoor@0 etfuturum:bop_mangrove_trapdoor@0 TwilightForest:tile.TFTrapDoorMangrove@0
+part dimdoors:warp_door.etfuturum.mangrove_door.item@0 dimdoors:warp_door.etfuturum.bop_mangrove_door.item@0 dimdoors:warp_door.TwilightForest.tile.TFDoorMangrove.item@0
+
+# Cherry
+plank etfuturum:wood_planks@3 BiomesOPlenty:planks@1
+part etfuturum:cherry_boat@0 etfuturum:bop_cherry_boat@0
+part etfuturum:cherry_button@0 etfuturum:bop_cherry_button@0
+part etfuturum:cherry_chest_boat@0 etfuturum:bop_cherry_chest_boat@0
+part dimdoors:transdimensional_trapdoor.etfuturum.cherry_trapdoor@0 dimdoors:transdimensional_trapdoor.etfuturum.bop_cherry_trapdoor@0
+part etfuturum:cherry_door@0 etfuturum:bop_cherry_door@0
+part etfuturum:wood_fence@3 etfuturum:bop_wood_fence@1
+part etfuturum:cherry_fence_gate@0 etfuturum:bop_cherry_fence_gate@0
+part etfuturum:cherry_pressure_plate@0 etfuturum:bop_cherry_pressure_plate@0
+part etfuturum:cherry_sign@0 etfuturum:bop_cherry_sign@0
+part etfuturum:wood_slab@3 BiomesOPlenty:woodenSingleSlab1@1
+part etfuturum:cherry_stairs@0 BiomesOPlenty:cherryStairs@0
+part etfuturum:cherry_trapdoor@0 etfuturum:bop_cherry_trapdoor@0
+part dimdoors:warp_door.etfuturum.cherry_door.item@0 dimdoors:warp_door.etfuturum.bop_cherry_door.item@0
+
+# Maple
+plank biomic:maple_planks@0 Natura:planks@6
+part biomic:maple_button@0 Natura:button.maple@0
+part dimdoors:transdimensional_trapdoor.biomic.maple_trapdoor@0 dimdoors:transdimensional_trapdoor.Natura.trapdoor.maple@0
+part biomic:maple_fence@0 Natura:Natura.fence@6
+part biomic:maple_fence_gate@0 Natura:fenceGate.maple@0
+part biomic:maple_pressure_plate@0 Natura:pressureplate.maple@0
+part biomic:maple_slab@0 Natura:plankSlab1@6
+part biomic:maple_stairs@0 Natura:stair.maple@0
+part biomic:maple_trapdoor@0 Natura:trapdoor.maple@0
+
+# Eucalyptus
+plank Natura:planks@0 biomic:eucalyptus_planks@0
+part Natura:button.eucalyptus@0 biomic:eucalyptus_button@0
+part dimdoors:transdimensional_trapdoor.Natura.trapdoor.eucalyptus@0 dimdoors:transdimensional_trapdoor.biomic.eucalyptus_trapdoor@0
+part Natura:redwoodDoorItem@1 biomic:eucalyptus_door@0
+part Natura:Natura.fence@0 biomic:eucalyptus_fence@0
+part Natura:fenceGate.eucalyptus@0 biomic:eucalyptus_fence_gate@0
+part Natura:pressureplate.eucalyptus@0 biomic:eucalyptus_pressure_plate@0
+part Natura:plankSlab1@0 biomic:eucalyptus_slab@0
+part Natura:stair.eucalyptus@0 biomic:eucalyptus_stairs@0
+part Natura:trapdoor.eucalyptus@0 biomic:eucalyptus_trapdoor@0
+part dimdoors:warp_door.Natura.door.eucalyptus.item@0 dimdoors:warp_door.biomic.eucalyptus_door.item@0
+
+# Bamboo. Keep Growthcraft recipes and the Biomic bamboo log.
+retire Growthcraft|Bamboo:grc.bambooBlock@0 BiomesOPlenty:planks@10
+plank Growthcraft|Bamboo:grc.bambooBlock@0 etfuturum:wood_planks@4
+retire Growthcraft|Bamboo:grc.bamboo@0 BiomesOPlenty:bamboo@0 etfuturum:bamboo@0
+retire Growthcraft|Bees:grc.BeeBox.Bamboo@0 Growthcraft|Bees:grc.BeeBox.BiomesOPlenty@10
+retire Growthcraft|Bamboo:grc.bambooSingleSlab@0 etfuturum:wood_slab@4
+retire - etfuturum:double_wood_slab@4
+retire Growthcraft|Bamboo:grc.bambooFence@0 etfuturum:wood_fence@4
+retire Growthcraft|Bamboo:grc.bambooFence@0 etfuturum:bop_wood_fence@10
+retire - etfuturum:bamboo_mosaic_slab@5
+retire - etfuturum:double_bamboo_mosaic_slab@5
+retire - etfuturum:bamboo_block@32767 etfuturum:bamboo_block@0
+retire - etfuturum:bamboo_block@1
+retire Growthcraft|Bamboo:grc.bambooStairs@0 etfuturum:bamboo_stairs@0
+retire - etfuturum:bamboo_mosaic@0
+retire - etfuturum:bamboo_mosaic_slab@0
+retire - etfuturum:bamboo_mosaic_stairs@0
+retire - etfuturum:bamboo_button@0
+retire - etfuturum:bop_bamboo_button@0
+retire - etfuturum:bamboo_pressure_plate@0
+retire - etfuturum:bop_bamboo_pressure_plate@0
+retire Growthcraft|Bamboo:grc.bambooFenceGate@0 etfuturum:bamboo_fence_gate@0
+retire Growthcraft|Bamboo:grc.bambooFenceGate@0 etfuturum:bop_bamboo_fence_gate@0
+retire Growthcraft|Bamboo:grc.bambooDoorItem@0 etfuturum:bamboo_door@0
+retire Growthcraft|Bamboo:grc.bambooDoorItem@0 etfuturum:bop_bamboo_door@0
+retire - etfuturum:bamboo_trapdoor@0
+retire - etfuturum:bop_bamboo_trapdoor@0
+retire - etfuturum:bamboo_sign@0
+retire - etfuturum:bop_bamboo_sign@0
+retire Growthcraft|Bamboo:grc.bambooRaft@0 etfuturum:bamboo_raft@0
+retire - etfuturum:bamboo_chest_raft@0
+retire Growthcraft|Bamboo:grc.bambooRaft@0 etfuturum:bop_bamboo_boat@0
+retire - etfuturum:bop_bamboo_chest_boat@0
+retire - dimdoors:warp_door.etfuturum.bamboo_door.item@0
+retire - dimdoors:warp_door.etfuturum.bop_bamboo_door.item@0
+retire - dimdoors:transdimensional_trapdoor.etfuturum.bamboo_trapdoor@0
+retire - dimdoors:transdimensional_trapdoor.etfuturum.bop_bamboo_trapdoor@0

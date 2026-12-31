@@ -24,7 +24,9 @@ public final class BiomicIntegration {
     /** At postInit, once every mod's blocks exist. */
     public static void postInit() {
         if (Loader.isModLoaded("gaiablossom") && PatchSwitches.enabled("gaiaBiomicCaves")) GaiaCaves.register();
-        if (Config.pmpIvyForVines) PmpIvy.register();
+        boolean preferredPlants = PatchSwitches.enabled("preferredPlants");
+        if (preferredPlants) PreferredPlants.register();
+        if (Config.pmpIvyForVines || preferredPlants) PmpIvy.register(Config.pmpIvyForVines, preferredPlants);
         if (Config.wildFoodInBiomic) FoodPlants.postInit();
         if (Config.beeNestsInBiomic) FoodPlants.nests();
         Bamboo.postInit();

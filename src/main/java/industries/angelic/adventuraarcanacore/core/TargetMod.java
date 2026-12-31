@@ -111,6 +111,7 @@ public enum TargetMod implements ITargetMod {
     WAWLA(new TargetModBuilder().setModId("wawla")),
     WILD_MOBS(new TargetModBuilder().setModId("wildmobsmod")
         .setTargetClass("com.wildmobsmod.main.WildMobsMod")),
+    MOB_REWIND_ICE_FIRE(new TargetModBuilder().setModId("mobrewindiceandfire")),
     MOWZIES_MOBS(new TargetModBuilder().setModId("mowziesmobs")
         .setTargetClass("com.bobmowzie.mowziesmobs.MowziesMobs")),
     STRUCTURE_MEMORY(new TargetModBuilder().setModId("structurememory")

@@ -1,0 +1,92 @@
+Source block,Metadata,Display name,plankWood,Existing bookcase,Existing drawer,Biomic plank sprite,Group,Decision,Preferred plank
+BiomesOPlenty:planks,0,Sacred Oak Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@0,StorageDrawersBop:fullDrawers1@0,,Existing,Include,BiomesOPlenty:planks@0
+BiomesOPlenty:planks,1,Cherry Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@1,StorageDrawersBop:fullDrawers1@1,,Existing,Skip,etfuturum:wood_planks@3
+BiomesOPlenty:planks,2,Dark Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@2,StorageDrawersBop:fullDrawers1@2,,Existing,Include,BiomesOPlenty:planks@2
+BiomesOPlenty:planks,3,Fir Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@3,StorageDrawersBop:fullDrawers1@3,,Existing,Include,BiomesOPlenty:planks@3
+BiomesOPlenty:planks,4,Ethereal Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@5,StorageDrawersBop:fullDrawers1@4,,Existing,Include,BiomesOPlenty:planks@4
+BiomesOPlenty:planks,5,Magic Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@7,StorageDrawersBop:fullDrawers1@5,,Existing,Include,BiomesOPlenty:planks@5
+BiomesOPlenty:planks,6,Mangrove Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@8,StorageDrawersBop:fullDrawers1@6,,Existing,Skip,etfuturum:wood_planks@2
+BiomesOPlenty:planks,7,Palm Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@9,StorageDrawersBop:fullDrawers1@7,,Existing,Include,BiomesOPlenty:planks@7
+BiomesOPlenty:planks,8,Redwood Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@11,StorageDrawersBop:fullDrawers1@8,,Existing,Include,BiomesOPlenty:planks@8
+BiomesOPlenty:planks,9,Willow Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@12,StorageDrawersBop:fullDrawers1@9,,Existing,Include,BiomesOPlenty:planks@9
+BiomesOPlenty:planks,10,Bamboo Thatching,yes,,,,Special,Skip,Growthcraft|Bamboo:grc.bambooBlock@0
+BiomesOPlenty:planks,11,Pine Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@10,StorageDrawersBop:fullDrawers1@11,,Existing,Include,BiomesOPlenty:planks@11
+BiomesOPlenty:planks,12,Hellbark Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@4,StorageDrawersBop:fullDrawers1@12,,Existing,Include,BiomesOPlenty:planks@12
+BiomesOPlenty:planks,13,Jacaranda Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@6,StorageDrawersBop:fullDrawers1@13,,Existing,Include,BiomesOPlenty:planks@13
+BiomesOPlenty:planks,14,Mahogany Wood Planks,yes,BiblioWoodsBoP:BiblioWoodBookcase@13,StorageDrawersBop:fullDrawers1@14,,Existing,Include,BiomesOPlenty:planks@14
+Growthcraft|Bamboo:grc.bambooBlock,0,Bamboo,yes,,,,Special,Include,Growthcraft|Bamboo:grc.bambooBlock@0
+MoCreatures:MoCWoodPlank,0,Wyvern Lair Wood Plank,yes,,,,Review,Include,MoCreatures:MoCWoodPlank@0
+MoCreatures:MoCWoodPlank,1,Ogre Lair Wood Plank,yes,,,,Review,Skip,
+Natura:planks,0,Eucalyptus Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@2,StorageDrawersNatura:fullDrawers1@0,,Existing,Include,Natura:planks@0
+Natura:planks,1,Sakura Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@10,StorageDrawersNatura:fullDrawers1@1,,Existing,Include,Natura:planks@1
+Natura:planks,2,Ghostwood Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@4,StorageDrawersNatura:fullDrawers1@2,,Existing,Include,Natura:planks@2
+Natura:planks,3,Redwood Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@8,StorageDrawersNatura:fullDrawers1@3,,Existing,Skip,BiomesOPlenty:planks@8
+Natura:planks,4,Bloodwood Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@0,StorageDrawersNatura:fullDrawers1@4,,Existing,Include,Natura:planks@4
+Natura:planks,5,Hopseed Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@5,StorageDrawersNatura:fullDrawers1@5,,Existing,Include,Natura:planks@5
+Natura:planks,6,Maple Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@6,StorageDrawersNatura:fullDrawers1@6,,Existing,Skip,biomic:maple_planks@0
+Natura:planks,7,Silverbell Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@9,StorageDrawersNatura:fullDrawers1@7,,Existing,Include,Natura:planks@7
+Natura:planks,8,Amaranth Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@7,StorageDrawersNatura:fullDrawers1@8,,Existing,Include,Natura:planks@8
+Natura:planks,9,Tigerwood Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@11,StorageDrawersNatura:fullDrawers1@9,,Existing,Include,Natura:planks@9
+Natura:planks,10,Willow Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@12,StorageDrawersNatura:fullDrawers1@10,,Existing,Skip,BiomesOPlenty:planks@9
+Natura:planks,11,Darkwood Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@1,StorageDrawersNatura:fullDrawers1@11,,Existing,Include,Natura:planks@11
+Natura:planks,12,Fusewood Planks,yes,BiblioWoodsNatura:BiblioWoodBookcase@3,StorageDrawersNatura:fullDrawers1@12,,Existing,Include,Natura:planks@12
+TwilightForest:tile.TFPlank,0,Twilight Oak Planks,yes,,,,Review,Include,TwilightForest:tile.TFPlank@0
+TwilightForest:tile.TFPlank,1,Canopy Tree Planks,yes,,,,Review,Include,TwilightForest:tile.TFPlank@1
+TwilightForest:tile.TFPlank,2,Mangrove Planks,yes,,,,Review,Include,etfuturum:wood_planks@2
+TwilightForest:tile.TFPlank,3,Darkwood Planks,yes,,,,Review,Include,TwilightForest:tile.TFPlank@3
+TwilightForest:tile.TFPlank,4,Timewood Planks,yes,,,,Review,Include,TwilightForest:tile.TFPlank@4
+TwilightForest:tile.TFPlank,5,Transwood Planks,yes,,,,Review,Include,TwilightForest:tile.TFPlank@5
+TwilightForest:tile.TFPlank,6,Minewood Planks,yes,,,,Review,Include,TwilightForest:tile.TFPlank@6
+TwilightForest:tile.TFPlank,7,Sortingwood Planks,yes,,,,Review,Include,TwilightForest:tile.TFPlank@7
+TwilightForest:tile.TFTowerStone,0,Towerwood Planks,yes,,,,Special,Include,TwilightForest:tile.TFTowerStone@0
+TwilightForest:tile.TFTowerStone,1,Encased Towerwood,yes,,,,Special,Include,TwilightForest:tile.TFTowerStone@1
+TwilightForest:tile.TFTowerStone,2,Cracked Towerwood,yes,,,,Special,Skip,
+TwilightForest:tile.TFTowerStone,3,Mossy Towerwood,yes,,,,Special,Skip,
+TwilightForest:tile.TFTowerStone,4,Infested Towerwood,yes,,,,Special,Skip,
+aether_legacy:divine_oak_planks,0,Divine Oak Planks,no,,,,Review,Include,aether_legacy:divine_oak_planks@0
+aether_legacy:golden_oak_planks,0,Golden Oak Wood Planks,no,,,,Review,Include,aether_legacy:golden_oak_planks@0
+aether_legacy:greatroot_planks,0,Greatroot Wood Planks,no,,,,Review,Include,aether_legacy:greatroot_planks@0
+aether_legacy:skyroot_planks,0,Skyroot Wood Planks,no,,,,Review,Include,aether_legacy:skyroot_planks@0
+aether_legacy:void_planks,0,Void Wood Planks,no,,,,Review,Include,aether_legacy:void_planks@0
+aether_legacy:wisproot_planks,0,Wisproot Wood Planks,no,,,,Review,Include,aether_legacy:wisproot_planks@0
+biomic:alpha_planks,0,Alpha Planks,yes,,,biomic:ru/alpha_oak_planks,Biomic,Include,biomic:alpha_planks@0
+biomic:baobab_planks,0,Baobab Planks,yes,,,biomic:ru/baobab_planks,Biomic,Include,biomic:baobab_planks@0
+biomic:blackwood_planks,0,Blackwood Planks,yes,,,biomic:ru/blackwood_planks,Biomic,Include,biomic:blackwood_planks@0
+biomic:blue_bioshroom_planks,0,Blue Bioshroom Planks,yes,,,biomic:ru/blue_bioshroom_planks,Biomic,Include,biomic:blue_bioshroom_planks@0
+biomic:brimwood_planks,0,Brimwood Planks,yes,,,biomic:ru/brimwood_planks,Biomic,Include,biomic:brimwood_planks@0
+biomic:cobalt_planks,0,Cobalt Planks,yes,,,biomic:ru/cobalt_planks,Biomic,Include,biomic:cobalt_planks@0
+biomic:cypress_planks,0,Cypress Planks,yes,,,biomic:ru/cypress_planks,Biomic,Include,biomic:cypress_planks@0
+biomic:dead_planks,0,Dead Planks,yes,,,biomic:ru/dead_planks,Biomic,Include,biomic:dead_planks@0
+biomic:eucalyptus_planks,0,Eucalyptus Planks,yes,,,biomic:ru/eucalyptus_planks,Biomic,Skip,Natura:planks@0
+biomic:green_bioshroom_planks,0,Green Bioshroom Planks,yes,,,biomic:ru/green_bioshroom_planks,Biomic,Include,biomic:green_bioshroom_planks@0
+biomic:joshua_planks,0,Joshua Planks,yes,,,biomic:ru/joshua_planks,Biomic,Include,biomic:joshua_planks@0
+biomic:kapok_planks,0,Kapok Planks,yes,,,biomic:ru/kapok_planks,Biomic,Include,biomic:kapok_planks@0
+biomic:larch_planks,0,Larch Planks,yes,,,biomic:ru/larch_planks,Biomic,Include,biomic:larch_planks@0
+biomic:magnolia_planks,0,Magnolia Planks,yes,,,biomic:ru/magnolia_planks,Biomic,Include,biomic:magnolia_planks@0
+biomic:maple_planks,0,Maple Planks,yes,,,biomic:ru/maple_planks,Biomic,Include,biomic:maple_planks@0
+biomic:palm_planks,0,Palm Planks,yes,,,biomic:ru/palm_planks,Biomic,Skip,BiomesOPlenty:planks@7
+biomic:pine_planks,0,Pine Planks,yes,,,biomic:ru/pine_planks,Biomic,Skip,BiomesOPlenty:planks@11
+biomic:pink_bioshroom_planks,0,Pink Bioshroom Planks,yes,,,biomic:ru/pink_bioshroom_planks,Biomic,Include,biomic:pink_bioshroom_planks@0
+biomic:redwood_planks,0,Redwood Planks,yes,,,biomic:ru/redwood_planks,Biomic,Skip,BiomesOPlenty:planks@8
+biomic:socotra_planks,0,Socotra Planks,yes,,,biomic:ru/socotra_planks,Biomic,Include,biomic:socotra_planks@0
+biomic:willow_planks,0,Willow Planks,yes,,,biomic:ru/willow_planks,Biomic,Skip,BiomesOPlenty:planks@9
+biomic:wisteria_planks,0,Wisteria Planks,yes,,,biomic:ru/wisteria_planks,Biomic,Include,biomic:wisteria_planks@0
+biomic:yellow_bioshroom_planks,0,Yellow Bioshroom Planks,yes,,,biomic:ru/yellow_bioshroom_planks,Biomic,Include,biomic:yellow_bioshroom_planks@0
+etfuturum:wood_planks,0,Crimson Planks,yes,,,,Review,Include,etfuturum:wood_planks@0
+etfuturum:wood_planks,1,Warped Planks,yes,,,,Review,Include,etfuturum:wood_planks@1
+etfuturum:wood_planks,2,Mangrove Planks,yes,,,,Review,Include,etfuturum:wood_planks@2
+etfuturum:wood_planks,3,Cherry Planks,yes,,,,Review,Include,etfuturum:wood_planks@3
+etfuturum:wood_planks,4,Bamboo Planks,yes,,,,Review,Skip,Growthcraft|Bamboo:grc.bambooBlock@0
+fether:nether_planks,0,Nether Wood Planks,yes,,,,Review,Include,fether:nether_planks@0
+fether:nether_planks,1,Legacy Nether Wood Planks,yes,,,,Review,Include,fether:nether_planks@1
+fether:nether_planks,2,Witchfire Cypress Planks,yes,,,,Review,Include,fether:nether_planks@2
+minecraft:planks,0,Oak Planks,yes,BiblioCraft:Bibliotheca@0,StorageDrawers:fullDrawers1@0,,Existing,Include,minecraft:planks@0
+minecraft:planks,1,Spruce Planks,yes,BiblioCraft:Bibliotheca@1,StorageDrawers:fullDrawers1@1,,Existing,Include,minecraft:planks@1
+minecraft:planks,2,Birch Planks,yes,BiblioCraft:Bibliotheca@2,StorageDrawers:fullDrawers1@2,,Existing,Include,minecraft:planks@2
+minecraft:planks,3,Jungle Planks,yes,BiblioCraft:Bibliotheca@3,StorageDrawers:fullDrawers1@3,,Existing,Include,minecraft:planks@3
+minecraft:planks,4,Acacia Planks,yes,BiblioCraft:Bibliotheca@4,StorageDrawers:fullDrawers1@4,,Existing,Include,minecraft:planks@4
+minecraft:planks,5,Dark Oak Planks,yes,BiblioCraft:Bibliotheca@5,StorageDrawers:fullDrawers1@5,,Existing,Include,minecraft:planks@5
+mobrewindiceandfire:dreadwood_planks,0,Dreadwood Planks,no,,,,Special,Skip,
+netherlicious:Planks,0,Crimson Planks,yes,,,,Review,Skip,etfuturum:wood_planks@0
+netherlicious:Planks,1,Warped Planks,yes,,,,Review,Skip,etfuturum:wood_planks@1
+netherlicious:Planks,2,Foxfire Planks,yes,,,,Review,Include,netherlicious:Planks@2

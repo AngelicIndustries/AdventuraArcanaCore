@@ -15,15 +15,19 @@ final class PmpIvy {
 
     private PmpIvy() {}
 
-    static void register() {
+    static void register(boolean vanillaVines, boolean preferredPlants) {
         if (!Loader.isModLoaded("plantmegapack")) return;
         Block japanese = find("plantmegapack:vineJapaneseIvy"), swedish = find("plantmegapack:vineSwedishIvy");
         if (japanese == null) return;
-        BlockSubstitutes.register(Blocks.vine, BlockSubstitutes.Scope.ALWAYS, (chunk, localX, localZ) -> {
+        BlockSubstitutes.Substitute ivy = (chunk, localX, localZ) -> {
             BiomeGenBase biome = chunk.getBiomeGenForWorldCoords(localX, localZ, chunk.worldObj.getWorldChunkManager());
             boolean humid = biome != null && biome.temperature >= 0.9F && biome.rainfall >= 0.8F;
             return humid && swedish != null ? swedish : japanese;
-        });
+        };
+        if (vanillaVines) BlockSubstitutes.register(Blocks.vine, BlockSubstitutes.Scope.ALWAYS, ivy);
+        // BoP ivy grows on faces. PMP groundcoverIvy is a separate, horizontal plant.
+        Block bop = find("BiomesOPlenty:ivy");
+        if (preferredPlants && bop != null) BlockSubstitutes.register(bop, BlockSubstitutes.Scope.GENERATION, ivy);
     }
 
     private static Block find(String id) {
