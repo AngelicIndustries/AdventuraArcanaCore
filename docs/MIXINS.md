@@ -179,8 +179,9 @@ The server announces support when the editor opens. Until then, the client skips
 changing a different effect. The editor ignores unreadable entries and keeps their tags on the bottle.
 
 At startup, `NeiPotionCheck` checks the packet reads and writes in NEI's `ContainerPotionCreator`.
-A change stops startup so the workaround can be reviewed. If NEI has fixed the editor, set `B:neiPotionIds=false`
-under `patches` in `config/adventuraarcanacore.cfg` on both sides and restart. This skips the check and both mixins.
+AAC patches the byte-sized IDs in GTNH 2.9.32 and 2.9.35. It skips both mixins for the native integer
+format in 2.9.42. An unknown format stops startup for review. Set `B:neiPotionIds=false` under `patches`
+in `config/adventuraarcanacore.cfg` on both sides and restart to skip the check and both mixins.
 
 ## Wood variants
 
