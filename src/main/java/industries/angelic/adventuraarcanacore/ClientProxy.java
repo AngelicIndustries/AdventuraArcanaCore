@@ -2,6 +2,7 @@ package industries.angelic.adventuraarcanacore;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -40,6 +41,7 @@ import industries.angelic.adventuraarcanacore.gui.ButtonTextures;
 import industries.angelic.adventuraarcanacore.gui.MenuHud;
 import industries.angelic.adventuraarcanacore.sounds.CaveMoodFilter;
 import industries.angelic.adventuraarcanacore.wood.WoodFinishes;
+import industries.angelic.adventuraarcanacore.wood.bench.WoodBenches;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
 import industries.angelic.adventuraarcanacore.worktable.client.GuiWorktable;
 import twilightforest.block.TFBlocks;
@@ -130,6 +132,11 @@ public class ClientProxy extends CommonProxy {
     @Override
     public Object createCompartmentGui(EntityPlayer player, TileCompartment tile) {
         return new GuiCompartment(player, tile);
+    }
+
+    @Override
+    public Object createWoodBenchGui(EntityPlayer player, World world, int x, int y, int z) {
+        return WoodBenches.gui(player, world, x, y, z);
     }
 
     @Override

@@ -10,6 +10,7 @@ import cpw.mods.fml.common.event.FMLConstructionEvent;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLInterModComms;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
+import cpw.mods.fml.common.event.FMLModIdMappingEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
@@ -21,6 +22,10 @@ import industries.angelic.adventuraarcanacore.compat.etfuturum.ModernAssets;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.unify.PreferredStacks;
 import industries.angelic.adventuraarcanacore.wood.WoodFamilies;
+import industries.angelic.adventuraarcanacore.wood.bench.WoodBenches;
+import industries.angelic.adventuraarcanacore.wood.biblio.BiblioFurniture;
+import industries.angelic.adventuraarcanacore.wood.drawers.WoodDrawers;
+import industries.angelic.adventuraarcanacore.wood.slab.WoodSlabs;
 
 @Mod(
     modid = AdventuraArcanaCore.MODID,
@@ -88,6 +93,15 @@ public class AdventuraArcanaCore {
         Toasts.removeOtherRecipes();
         PreferredStacks.finish();
         if (PatchSwitches.enabled("woodFamilies")) WoodFamilies.install();
+        WoodBenches.install();
+        if (PatchSwitches.enabled("woodSlabs")) WoodSlabs.install();
+        if (Loader.isModLoaded("BiblioCraft") && PatchSwitches.enabled("woodFurniture")) BiblioFurniture.install();
+        if (Loader.isModLoaded("StorageDrawers") && PatchSwitches.enabled("woodDrawers")) WoodDrawers.register();
+    }
+
+    @Mod.EventHandler
+    public void remapDrawerMaterials(FMLModIdMappingEvent event) {
+        if (Loader.isModLoaded("StorageDrawers") && PatchSwitches.enabled("woodDrawers")) WoodDrawers.remap();
     }
 
     @Mod.EventHandler

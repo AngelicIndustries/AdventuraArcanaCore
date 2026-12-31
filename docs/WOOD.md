@@ -56,23 +56,37 @@ and writes the `renderTexture` string. For example, a framed bookcase is `Biblio
 `renderTexture="biomic:ru/pine_planks"`, the renderer looks for `biomic:textures/blocks/ru/pine_planks.png`.
 Use the framed form specific to each product. Framed chests have their own block.
 
-## Further product coverage
+## Crafting with the preferred planks
 
-1. Key each wood by the exact plank registry name and metadata. Record its source textures, ingredients, existing
-   products and exclusions. Use explicit mappings for each mod. Natura bloodwood is plank 4, bookcase 0 and
-   drawer 4. Redwood exists in three mods. Translated names and the Ore Dictionary cannot distinguish these reliably.
-2. Read Biomic's `BiomicWoods.Wood` entries after its blocks exist. Use their common-side texture paths so dedicated
-   servers can construct the same stacks. Respect the existing kits. All 23 have slabs and stairs, 22 have doors,
-   signs and related pieces, and 16 have boats. Alpha has only the basic pieces.
-3. Resolve a product to its existing stack first. Et Futurum already supplies many Biomes O' Plenty pieces,
-   including doors and fences. Storage Drawers enables its Natura and Biomes O' Plenty packs automatically.
-   Use the drawer pack API for additions after checking texture requirements. BiblioCraft's NBT applies only to
-   its own furniture.
-4. Keep optional integrations independently switchable. For direct crafting, match the exact plank and slab,
-   preserve mixed-wood fallback recipes, and check recipe order against generic oak outputs. For Paneler crafting,
-   keep the existing ingredients and expose named finishes through NEI. Avoid listing hundreds of near-identical
-   variants in the default item list.
+The [wood catalog](../src/main/resources/assets/adventuraarcanacore/wood_catalog.txt) assigns 71 finishes.
+Keep these indices stable. A crafting table uses page `index / 16` and metadata `index % 16`. Append new
+woods at the end. Resolve the item stacks after registration so a missing mod leaves a gap. A tilde marks
+a native recipe transferred to its new plank by `woodFamilies`. Cherry and mangrove keep BoP furniture and
+maple keeps Natura furniture when those recipes are active.
 
-Before enabling new recipes, test a same-name wood from two sources, ingredient substitution, NEI lookup,
-item and placed rendering, break and replace, world reload and dedicated server synchronization. Check that a
-resource pack replacing the source planks also changes the furniture.
+Use the same switches in AAC's Blocks group on the server and clients.
+
+| Switch | Effect |
+| --- | --- |
+| `woodCraftingTables` | Four identical planks craft a matching table. Oak or mixed ordinary planks still make a vanilla table. Existing Natura, Netherlicious and Skyroot tables take priority. |
+| `woodSlabs` | Three Wyvern Lair, Towerwood or Encased Towerwood planks yield six matching slabs. Stack two matching halves for a double slab. |
+| `woodFurniture` | Matching planks and slabs craft BiblioCraft furniture in the selected finish. Framed furniture uses the same texture tag as the Furniture Paneler. The Paneler still works. |
+| `woodDrawers` | Restore missing recipes for native drawer packs. Other planks and slabs craft framed full or half drawers and trim. Reapply material IDs on Forge registry remapping. |
+
+Turning off the table or slab recipes keeps block IDs registered for existing saves. Framed products use
+the original mods' blocks and store their material in the crafted stack. BiblioCraft's fancy workbenches
+accept the crafting tables tagged `craftingTableWood`. Their bookcase and slabs determine the finish. A custom name takes priority
+over the wood tooltip. New tables use Natura's Hopseed template for its iron tools and sample installed wood on resource reload.
+The client switch `naturaWorkbenchTools` also restores vanilla iron shades on Natura's Bloodwood,
+Ghostwood, Shadowwood and Fusewood tables. User resource packs take priority.
+
+## Dimensional Doors
+
+The pack pins the door list in `config/DimDoors.cfg`. A client with older defaults can lack the
+Netherlicious crimson and warped dungeon doors that fresh servers register. Keep both pairs of IDs.
+The two Netherlicious recipes have the same inputs as the Et Futurum versions after ingredient
+replacement, so `woodFamilies` keeps only the Et Futurum recipes. Check the list again when adding
+a new door type to the pack.
+
+The [other wood products audit](WOOD-AUDIT.md) covers Antiquities, missing building pieces and metadata
+handling. Its inventory counts describe the pack before the additions above.

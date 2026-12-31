@@ -373,6 +373,19 @@ public final class Config {
             "woodFamilies",
             "Use the pack's preferred planks and wood products in recipes and NEI. Keeps existing block IDs. Use the same setting on both sides.");
         patch(
+            "woodCraftingTables",
+            "Match crafting tables to the four planks used. Mixed planks still make an oak table. Use the same setting on both sides.");
+        patch(
+            "woodSlabs",
+            "Craft Wyvern Lair, Towerwood and Encased Towerwood slabs. Furniture recipes use them too. Use the same setting on both sides.");
+        patch(
+            "woodFurniture",
+            "Craft matching BiblioCraft furniture with a single wood type. Use the same setting on both sides.");
+        patch("woodDrawers", "Craft Storage Drawers in additional wood finishes. Use the same setting on both sides.");
+        patch(
+            "naturaWorkbenchTools",
+            "Use vanilla iron tool colors on Natura's four Nether crafting tables. Client only.");
+        patch(
             "woodFinishes",
             "Use Growthcraft bamboo and Biomic's palette on Natura eucalyptus. Rename Natura Darkwood to Shadowwood. Client only.");
         patch(

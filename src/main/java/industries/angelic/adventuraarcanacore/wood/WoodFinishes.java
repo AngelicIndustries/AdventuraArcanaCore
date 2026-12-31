@@ -45,6 +45,7 @@ public final class WoodFinishes implements IResourcePack {
                 pack.files.put(
                     new ResourceLocation("villagenames:lang/en_US.lang"),
                     "tile.sponge.name=Sponge\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            if (PatchSwitches.enabled("naturaWorkbenchTools") && Loader.isModLoaded("Natura")) pack.ironTools();
             if (PatchSwitches.enabled("woodFinishes") && Loader.isModLoaded("Natura")) {
                 for (String domain : new String[] { "natura", "bibliocraft", "grcbees", "storagedrawersnatura" }) {
                     byte[] lang = source("adventuraarcanacore:shadowwood/" + domain + ".lang");
@@ -79,6 +80,23 @@ public final class WoodFinishes implements IResourcePack {
     private static byte[] source(String name) throws IOException {
         try (InputStream in = WoodFinishes.class.getResourceAsStream("/assets/" + name.replace(':', '/'))) {
             return in == null ? null : read(in);
+        }
+    }
+
+    private void ironTools() throws IOException {
+        // Match only Natura's metal shades. Darkwood and Fusewood also have blue grain.
+        Map<Integer, Integer> metal = new HashMap<>();
+        metal.put(0xFF5656ED, 0xFFB5B5B5);
+        metal.put(0xFF5757ED, 0xFFB5B5B5);
+        metal.put(0xFF6868F2, 0xFFD8D8D8);
+        metal.put(0xFF6868F3, 0xFFD8D8D8);
+        metal.put(0xFF7D7DFB, 0xFFFFFFFF);
+        metal.put(0xFF2A2ACE, 0xFFD8D8D8);
+        metal.put(0xFF2E2E9C, 0xFFB5B5B5);
+        for (String wood : new String[] { "bloodwood", "darkwood", "fusewood", "ghostwood" }) {
+            String path = "natura:textures/blocks/" + wood + "_workbench_";
+            paint(path + "face.png", metal);
+            paint(path + "side.png", metal);
         }
     }
 

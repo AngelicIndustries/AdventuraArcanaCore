@@ -219,3 +219,7 @@ retire - dimdoors:warp_door.etfuturum.bamboo_door.item@0
 retire - dimdoors:warp_door.etfuturum.bop_bamboo_door.item@0
 retire - dimdoors:transdimensional_trapdoor.etfuturum.bamboo_trapdoor@0
 retire - dimdoors:transdimensional_trapdoor.etfuturum.bop_bamboo_trapdoor@0
+
+# Keep existing dungeon doors loadable when both Netherlicious and Et Futurum register the same species.
+part dimdoors:nether_dungeon_door.etfuturum.crimson_door.item@0 dimdoors:nether_dungeon_door.netherlicious.doorcrimson.item@0
+part dimdoors:nether_dungeon_door.etfuturum.warped_door.item@0 dimdoors:nether_dungeon_door.netherlicious.doorwarped.item@0

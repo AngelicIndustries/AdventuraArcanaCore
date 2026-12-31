@@ -1,6 +1,7 @@
 package industries.angelic.adventuraarcanacore;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
 import cpw.mods.fml.common.Loader;
@@ -35,6 +36,8 @@ import industries.angelic.adventuraarcanacore.sounds.WolfHowls;
 import industries.angelic.adventuraarcanacore.unify.PreferredStacks;
 import industries.angelic.adventuraarcanacore.util.BrokenRecipes;
 import industries.angelic.adventuraarcanacore.util.RemovedSpawns;
+import industries.angelic.adventuraarcanacore.wood.bench.WoodBenches;
+import industries.angelic.adventuraarcanacore.wood.slab.WoodSlabs;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
 import industries.angelic.adventuraarcanacore.worktable.Worktables;
 
@@ -42,6 +45,8 @@ public class CommonProxy {
 
     public void preInit(FMLPreInitializationEvent event) {
         Config.loadConfig(event.getSuggestedConfigurationFile());
+        WoodBenches.register();
+        WoodSlabs.register();
         Toasts.register();
         industries.angelic.adventuraarcanacore.giraffe.Giraffes.preInit();
         if (PatchSwitches.enabled("creativeSword"))
@@ -95,6 +100,10 @@ public class CommonProxy {
     public void serverStarting(FMLServerStartingEvent event) {}
 
     public Object createCompartmentGui(EntityPlayer player, TileCompartment tile) {
+        return null;
+    }
+
+    public Object createWoodBenchGui(EntityPlayer player, World world, int x, int y, int z) {
         return null;
     }
 
