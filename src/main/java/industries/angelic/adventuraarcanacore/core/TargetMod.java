@@ -69,6 +69,7 @@ public enum TargetMod implements ITargetMod {
     JUST_ANOTHER_SPAWNER(new TargetModBuilder().setModId("JustAnotherSpawner")),
     GAIA_TWEAKS(new TargetModBuilder().setModId("gaiablossom")
         .setCoreModClass("henrykado.gaiablossom.asm.GaiaCore")),
+    GROWTHCRAFT(new TargetModBuilder().setModId("Growthcraft")),
     GOLEM_TWEAKS(new TargetModBuilder().setModId("GolemTweaks")),
     /** Hodgepodge builds with the chunk generation guard (preventEntityChunkLoading). */
     HODGEPODGE(new TargetModBuilder().setModId("hodgepodge")

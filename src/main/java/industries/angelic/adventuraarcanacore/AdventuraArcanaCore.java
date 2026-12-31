@@ -22,6 +22,9 @@ import industries.angelic.adventuraarcanacore.compat.etfuturum.ModernAssets;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.unify.PreferredStacks;
 import industries.angelic.adventuraarcanacore.wood.WoodFamilies;
+import industries.angelic.adventuraarcanacore.wood.WoodJoinery;
+import industries.angelic.adventuraarcanacore.wood.WoodTab;
+import industries.angelic.adventuraarcanacore.wood.antiquities.AntiquitiesWood;
 import industries.angelic.adventuraarcanacore.wood.bench.WoodBenches;
 import industries.angelic.adventuraarcanacore.wood.biblio.BiblioFurniture;
 import industries.angelic.adventuraarcanacore.wood.drawers.WoodDrawers;
@@ -32,7 +35,7 @@ import industries.angelic.adventuraarcanacore.wood.slab.WoodSlabs;
     name = "Adventura Arcana Core",
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:unimixins@[0.3.1,);after:biomic;after:etfuturum;after:netherlicious;after:cookingforblockheads;after:harvestcraft;after:plantmegapack;after:saltymod;after:dashboard@[1.0.2,);after:behavioral;after:salamander;after:depensurer",
+    dependencies = "required-after:unimixins@[0.3.1,);after:biomic;after:etfuturum;after:netherlicious;after:cookingforblockheads;after:harvestcraft;after:plantmegapack;after:saltymod;after:dashboard@[1.0.2,);after:behavioral;after:salamander;after:depensurer;after:antiquities",
     guiFactory = "industries.angelic.adventuraarcanacore.gui.GuiFactory",
     customProperties = { @Mod.CustomProperty(k = "license", v = "LGPLv3"),
         @Mod.CustomProperty(
@@ -65,6 +68,8 @@ public class AdventuraArcanaCore {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         proxy.preInit(event);
+        WoodJoinery.register();
+        if (Loader.isModLoaded("antiquities")) AntiquitiesWood.register();
     }
 
     @Mod.EventHandler
@@ -95,8 +100,11 @@ public class AdventuraArcanaCore {
         if (PatchSwitches.enabled("woodFamilies")) WoodFamilies.install();
         WoodBenches.install();
         if (PatchSwitches.enabled("woodSlabs")) WoodSlabs.install();
+        WoodJoinery.install();
+        if (Loader.isModLoaded("antiquities") && PatchSwitches.enabled("antiquitiesWood")) AntiquitiesWood.install();
         if (Loader.isModLoaded("BiblioCraft") && PatchSwitches.enabled("woodFurniture")) BiblioFurniture.install();
         if (Loader.isModLoaded("StorageDrawers") && PatchSwitches.enabled("woodDrawers")) WoodDrawers.register();
+        WoodTab.collectNative();
     }
 
     @Mod.EventHandler

@@ -36,6 +36,7 @@ import industries.angelic.adventuraarcanacore.sounds.WolfHowls;
 import industries.angelic.adventuraarcanacore.unify.PreferredStacks;
 import industries.angelic.adventuraarcanacore.util.BrokenRecipes;
 import industries.angelic.adventuraarcanacore.util.RemovedSpawns;
+import industries.angelic.adventuraarcanacore.wood.WoodTab;
 import industries.angelic.adventuraarcanacore.wood.bench.WoodBenches;
 import industries.angelic.adventuraarcanacore.wood.slab.WoodSlabs;
 import industries.angelic.adventuraarcanacore.worktable.TileWorktable;
@@ -45,6 +46,7 @@ public class CommonProxy {
 
     public void preInit(FMLPreInitializationEvent event) {
         Config.loadConfig(event.getSuggestedConfigurationFile());
+        WoodTab.init();
         WoodBenches.register();
         WoodSlabs.register();
         Toasts.register();

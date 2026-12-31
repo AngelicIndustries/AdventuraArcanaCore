@@ -23,6 +23,7 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 import industries.angelic.adventuraarcanacore.wood.WoodCatalog;
+import industries.angelic.adventuraarcanacore.wood.WoodTab;
 
 /** Use existing drawer blocks, including the native framing table format for additional woods. */
 public final class WoodDrawers {
@@ -113,7 +114,9 @@ public final class WoodDrawers {
                     String id = drawerId.substring(0, drawerId.indexOf(':') + 1) + form.id;
                     int meta = nativeDrawer.getItemDamage();
                     Item item = (Item) Item.itemRegistry.getObject(id);
-                    if (item == null || !existing.add(id + "@" + meta)) continue;
+                    if (item == null) continue;
+                    WoodTab.add(wood, new ItemStack(item, 1, meta));
+                    if (!existing.add(id + "@" + meta)) continue;
                     additions.add(form.recipe(new ItemStack(item, count, meta), ingredient));
                 } else {
                     Item frame = GameRegistry.findItem(MOD, form.frame);
@@ -121,6 +124,7 @@ public final class WoodDrawers {
                     drawers.frames.put(frame, form);
                     drawers.materials.put(wood.plankId(), wood);
                     IRecipe recipe = form.recipe(new ItemStack(frame, count, 0), ingredient);
+                    WoodTab.add(wood, recipe.getRecipeOutput());
                     REMAPS.add(
                         () -> recipe.getRecipeOutput()
                             .setTagCompound(finish(plank.writeToNBT(new NBTTagCompound()), form)));

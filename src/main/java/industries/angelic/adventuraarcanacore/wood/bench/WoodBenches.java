@@ -15,6 +15,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.stats.AchievementList;
 import net.minecraft.stats.StatBase;
 import net.minecraft.stats.StatList;
@@ -23,6 +24,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.event.FMLInterModComms;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -30,6 +32,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.wood.WoodCatalog;
+import industries.angelic.adventuraarcanacore.wood.WoodTab;
 
 public final class WoodBenches {
 
@@ -46,7 +49,15 @@ public final class WoodBenches {
             BenchBlock block = pages.get(page);
             if (block == null) {
                 block = new BenchBlock();
-                GameRegistry.registerBlock(block, BenchItem.class, "wood_crafting_table_" + page);
+                WoodTab.assign(block);
+                String id = "wood_crafting_table_" + page;
+                GameRegistry.registerBlock(block, BenchItem.class, id);
+                if (PatchSwitches.enabled("visualWoodBenches")) {
+                    NBTTagCompound tag = new NBTTagCompound();
+                    tag.setString("block", id);
+                    tag.setString("menu", BenchContainer.class.getName());
+                    FMLInterModComms.sendMessage("visualworkbenchlegacy", "woodenWorkbench", tag);
+                }
                 pages.put(page, block);
             }
             block.woods[wood.index() & 15] = wood;
@@ -79,6 +90,7 @@ public final class WoodBenches {
                 exact.add(existing);
             }
             // Aether and Netherlicious do not tag their tables. Keep them usable in recipes like AAC's worktable.
+            WoodTab.add(wood, table);
             OreDictionary.registerOre("craftingTableWood", table);
             OreDictionary.registerOre("crafterWood", table);
         }
@@ -151,14 +163,30 @@ public final class WoodBenches {
     public static ContainerWorkbench container(EntityPlayer player, World world, int x, int y, int z) {
         Block table = world.getBlock(x, y, z);
         if (!(table instanceof BenchBlock)) return null;
-        return new ContainerWorkbench(player.inventory, world, x, y, z) {
+        return new BenchContainer(player, world, x, y, z, table);
+    }
 
-            @Override
-            public boolean canInteractWith(EntityPlayer user) {
-                return user.worldObj == world && world.getBlock(x, y, z) == table
-                    && user.getDistanceSq(x + 0.5D, y + 0.5D, z + 0.5D) <= 64.0D;
-            }
-        };
+    // Visual Workbench Legacy binds persistent inputs only to this menu.
+    private static final class BenchContainer extends ContainerWorkbench {
+
+        private final World world;
+        private final Block table;
+        private final int x, y, z;
+
+        BenchContainer(EntityPlayer player, World world, int x, int y, int z, Block table) {
+            super(player.inventory, world, x, y, z);
+            this.world = world;
+            this.table = table;
+            this.x = x;
+            this.y = y;
+            this.z = z;
+        }
+
+        @Override
+        public boolean canInteractWith(EntityPlayer user) {
+            return user.worldObj == world && world.getBlock(x, y, z) == table
+                && user.getDistanceSq(x + 0.5D, y + 0.5D, z + 0.5D) <= 64.0D;
+        }
     }
 
     @SideOnly(Side.CLIENT)

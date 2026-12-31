@@ -16,6 +16,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.item.crafting.ShapelessRecipes;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
@@ -107,5 +108,55 @@ public class BiblioFurnitureTest {
         grid.setInventorySlotContents(4, BiblioFurniture.framed(book, TEXTURE));
         assertTrue(recipe.matches(grid, null));
         assertEquals(3, recipe.getCraftingResult(grid).stackSize);
+    }
+
+    @Test
+    public void shapelessUpgradeUsesTheFinishOfTheLabel() {
+        ItemStack label = new ItemStack(Items.book);
+        Set<Item> products = new HashSet<>(Arrays.asList(Items.book, Items.sign));
+        IRecipe template = new ShapelessRecipes(
+            new ItemStack(Items.sign),
+            Arrays.asList(label, new ItemStack(Items.paper)));
+        IRecipe recipe = BiblioFurniture.finish(template, new ItemStack(Blocks.planks), null, TEXTURE, products);
+        InventoryCrafting grid = WorktableRecipes
+            .matrix(new ItemStack[] { new ItemStack(Items.paper), null, null, null, label, null, null, null, null });
+        assertTrue(template.matches(grid, null));
+        assertFalse(recipe.matches(grid, null));
+        grid.setInventorySlotContents(4, BiblioFurniture.framed(label, "other:planks"));
+        assertFalse(recipe.matches(grid, null));
+        grid.setInventorySlotContents(4, BiblioFurniture.framed(label, TEXTURE));
+        assertTrue(recipe.matches(grid, null));
+        assertEquals(
+            TEXTURE,
+            recipe.getCraftingResult(grid)
+                .getTagCompound()
+                .getString("renderTexture"));
+    }
+
+    @Test
+    public void paintedFrameNeedsNoExtraPlanks() {
+        ItemStack painting = new ItemStack(Items.painting);
+        ItemStack stick = new ItemStack(Items.stick);
+        IRecipe template = new ShapedOreRecipe(
+            new ItemStack(Items.item_frame),
+            "SSS",
+            "SPS",
+            "SSS",
+            'S',
+            stick,
+            'P',
+            painting);
+        IRecipe recipe = BiblioFurniture.finish(
+            template,
+            new ItemStack(Blocks.planks),
+            null,
+            TEXTURE,
+            new HashSet<>(Arrays.asList(Items.painting, Items.item_frame)));
+        InventoryCrafting grid = WorktableRecipes.matrix(
+            new ItemStack[] { stick, stick, stick, stick, BiblioFurniture.framed(painting, TEXTURE), stick, stick,
+                stick, stick });
+        assertTrue(recipe.matches(grid, null));
+        grid.setInventorySlotContents(4, new ItemStack(Items.painting, 1, 6));
+        assertFalse(recipe.matches(grid, null));
     }
 }

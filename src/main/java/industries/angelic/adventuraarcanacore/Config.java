@@ -382,6 +382,19 @@ public final class Config {
             "woodFurniture",
             "Craft matching BiblioCraft furniture with a single wood type. Use the same setting on both sides.");
         patch("woodDrawers", "Craft Storage Drawers in additional wood finishes. Use the same setting on both sides.");
+        patch("growthcraftNaturaFences", "Keep the Natura fence species when removing rope or breaking a roped fence.");
+        patch("woodCreativeTab", "Group matching planks, workbenches, fittings and furniture in one creative tab.");
+        patch(
+            "visualWoodBenches",
+            "Let Visual Workbench Legacy keep ingredients on AAC crafting tables. Empty the grids before disabling.");
+        patch("woodDoors", "Craft doors from woods without their own door.");
+        patch("twilightFences", "Craft fences and gates from Twilight Forest planks and Towerwood.");
+        patch("plantWoodBrackets", "Craft Plant Mega Pack wall brackets from additional wood slabs.");
+        patch("naturaWoodNames", "Include the wood species in the names of Natura sticks and bookshelves.");
+        patch("bopMahoganySlab", "Show the Biomes O' Plenty mahogany slab in Creative and NEI. Client only.");
+        patch(
+            "antiquitiesWood",
+            "Craft Antiquities furniture from additional woods. Use the same setting on both sides.");
         patch(
             "naturaWorkbenchTools",
             "Use vanilla iron tool colors on Natura's four Nether crafting tables. Client only.");

@@ -182,6 +182,16 @@ At startup, `NeiPotionCheck` checks the packet reads and writes in NEI's `Contai
 A change stops startup so the workaround can be reviewed. If NEI has fixed the editor, set `B:neiPotionIds=false`
 under `patches` in `config/adventuraarcanacore.cfg` on both sides and restart. This skips the check and both mixins.
 
+## Wood variants
+
+* `naturaWoodNames` supplies wood-specific display names for the two Natura items with shared
+  translation keys. Only unnamed sticks and bookshelves with known metadata are affected.
+
+* `growthcraftNaturaFences` preserves Natura fence metadata in Growthcraft 2.7.3's
+  `BlockFenceRope.onBlockActivated` and `getDrops`. The original rope drop stays untouched.
+* `bopMahoganySlab` raises the second wood group's item count in BoP 2.1.0.2308's
+  `BlockBOPSlab.getSubBlocks` from five to six on the client.
+
 ## Growthcraft Forestry dependency
 
 `fml.MixinFMLModContainer` runs after Forge binds mod metadata and before dependency validation.

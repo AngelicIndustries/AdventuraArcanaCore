@@ -26,6 +26,7 @@ import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import industries.angelic.adventuraarcanacore.AdventuraArcanaCore;
 import industries.angelic.adventuraarcanacore.core.PatchSwitches;
 import industries.angelic.adventuraarcanacore.util.SpritePixels;
+import industries.angelic.adventuraarcanacore.wood.antiquities.FurnitureTextures;
 
 /** Supply the actual PNGs as well as atlas sprites. BiblioCraft reads plank files directly. */
 public final class WoodFinishes implements IResourcePack {
@@ -33,6 +34,8 @@ public final class WoodFinishes implements IResourcePack {
     private static final String NATURA = "natura:textures/blocks/eucalyptus_planks.png";
     private static final String BIOMIC = "biomic:textures/blocks/ru/eucalyptus_planks.png";
     private final Map<ResourceLocation, byte[]> files = new HashMap<>();
+
+    private final FurnitureTextures furniture = new FurnitureTextures();
 
     public static void install() {
         WoodFinishes pack = new WoodFinishes();
@@ -63,7 +66,6 @@ public final class WoodFinishes implements IResourcePack {
         } catch (IOException ex) {
             AdventuraArcanaCore.LOG.warn("Could not load wood finishes", ex);
         }
-        if (pack.files.isEmpty()) return;
         List<IResourcePack> defaults = ObfuscationReflectionHelper
             .getPrivateValue(Minecraft.class, Minecraft.getMinecraft(), "defaultResourcePacks", "field_110449_ao");
         defaults.add(pack);
@@ -159,7 +161,8 @@ public final class WoodFinishes implements IResourcePack {
     }
 
     @Override
-    public InputStream getInputStream(ResourceLocation location) throws FileNotFoundException {
+    public InputStream getInputStream(ResourceLocation location) throws IOException {
+        if (furniture.contains(location)) return furniture.open(location);
         byte[] bytes = files.get(location);
         if (bytes == null) throw new FileNotFoundException(location.toString());
         return new ByteArrayInputStream(bytes);
@@ -167,13 +170,16 @@ public final class WoodFinishes implements IResourcePack {
 
     @Override
     public boolean resourceExists(ResourceLocation location) {
-        return files.containsKey(location);
+        return files.containsKey(location) || furniture.contains(location);
     }
 
     @Override
     public Set<String> getResourceDomains() {
         Set<String> domains = new HashSet<>();
         for (ResourceLocation location : files.keySet()) domains.add(location.getResourceDomain());
+        domains.add("adventuraarcanacore");
+        if (Loader.isModLoaded("antiquities")) domains.add("antiquities");
+        if (Loader.isModLoaded("plantmegapack")) domains.add("plantmegapack");
         return domains;
     }
 

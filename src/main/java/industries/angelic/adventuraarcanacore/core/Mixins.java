@@ -200,6 +200,17 @@ public enum Mixins implements IMixins {
         new MixinBuilder("Label the creative Destroy Item slot Clear Inventory with shift held").setPhase(Phase.EARLY)
             .setApplyIf(() -> PatchSwitches.enabled("creativeClearInventory"))
             .addClientMixins("minecraft.MixinCreativeClearInventory")),
+    GROWTHCRAFT_NATURA_FENCES(new MixinBuilder("Preserve Natura fence species under rope").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.GROWTHCRAFT)
+        .setApplyIf(() -> PatchSwitches.enabled("growthcraftNaturaFences"))
+        .addCommonMixins("growthcraft.MixinFenceRope")),
+    NATURA_WOOD_NAMES(new MixinBuilder("Name Natura sticks and bookshelves by wood").setPhase(Phase.EARLY)
+        .setApplyIf(() -> PatchSwitches.enabled("naturaWoodNames"))
+        .addCommonMixins("minecraft.MixinNaturaWoodNames")),
+    BOP_MAHOGANY_SLAB(new MixinBuilder("List Biomes O' Plenty mahogany slabs").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.BIOMES_O_PLENTY)
+        .setApplyIf(() -> PatchSwitches.enabled("bopMahoganySlab"))
+        .addClientMixins("biomesoplenty.MixinMahoganySlab")),
     GROWTHCRAFT_OPTIONAL_FORESTRY(
         new MixinBuilder("Make Growthcraft Forestry integration optional").setPhase(Phase.EARLY)
             .setApplyIf(() -> PatchSwitches.enabled("growthcraftWithoutForestry"))

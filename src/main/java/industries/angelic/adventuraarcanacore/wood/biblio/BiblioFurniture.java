@@ -15,6 +15,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.item.crafting.ShapelessRecipes;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
@@ -26,6 +27,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 import industries.angelic.adventuraarcanacore.AdventuraArcanaCore;
 import industries.angelic.adventuraarcanacore.wood.WoodCatalog;
+import industries.angelic.adventuraarcanacore.wood.WoodTab;
 
 /** Use the same finish as the Furniture Paneler. No extra block IDs, model sheets or saved display names. */
 public final class BiblioFurniture {
@@ -39,7 +41,8 @@ public final class BiblioFurniture {
 
     @SuppressWarnings("unchecked")
     public static void install() {
-        if (GameRegistry.findItem("BiblioCraft", "BiblioPaneler") == null) return;
+        Item paneler = GameRegistry.findItem("BiblioCraft", "BiblioPaneler");
+        if (paneler == null) return;
         BiblioFurniture biblio = new BiblioFurniture();
         List<IRecipe> recipes = CraftingManager.getInstance()
             .getRecipeList();
@@ -58,12 +61,20 @@ public final class BiblioFurniture {
         List<IRecipe> additions = new ArrayList<>();
         for (WoodCatalog.Entry wood : WoodCatalog.entries()) {
             ItemStack plank = wood.plank();
-            if (plank == null || wood.bookcase() != null) continue;
+            if (plank == null) continue;
+            ItemStack bookcase = wood.bookcase();
+            if (bookcase != null && plank.getItem() == Item.getItemFromBlock(Blocks.planks)) continue;
             biblio.finishes.put(wood.texture(), wood);
             ItemStack slab = WoodCatalog.slab(wood);
             for (IRecipe template : templates) {
+                // BiblioWoods supplies all the pieces except the paneler.
+                if (bookcase != null && template.getRecipeOutput()
+                    .getItem() != paneler) continue;
                 IRecipe recipe = finish(template, plank, slab, wood.texture(), biblio.furniture);
-                if (recipe != null) additions.add(recipe);
+                if (recipe != null) {
+                    additions.add(recipe);
+                    WoodTab.add(wood, recipe.getRecipeOutput());
+                }
             }
         }
         recipes.addAll(0, additions);
@@ -105,7 +116,7 @@ public final class BiblioFurniture {
         return recipe;
     }
 
-    private static boolean isFurniture(String name) {
+    public static boolean isFurniture(String name) {
         return switch (name) {
             case "Bibliotheca", "BiblioPotionShelf", "BiblioShelf", "BiblioRack", "BiblioCase", "BiblioLabel", "BiblioDesk", "BiblioTable", "BiblioMapFrames", "BiblioSeats", "BiblioClock", "BiblioPaneler", "BiblioFancySign", "BiblioWorkbench", "BiblioFlatPainting", "BiblioSimplePainting", "BiblioMiddlePainting", "BiblioFancyPainting", "BiblioBorderlessPainting", "item.seatBack", "item.seatBack2", "item.seatBack3", "item.seatBack4", "item.seatBack5" -> true;
             default -> false;
@@ -114,6 +125,7 @@ public final class BiblioFurniture {
 
     private static Object[] ingredients(IRecipe recipe) {
         if (recipe instanceof ShapedRecipes shaped) return shaped.recipeItems;
+        if (recipe instanceof ShapelessRecipes shapeless) return shapeless.recipeItems.toArray();
         if (recipe instanceof ShapedOreRecipe ore) return ore.getInput();
         return null;
     }
@@ -141,7 +153,18 @@ public final class BiblioFurniture {
                 requiresFinish = true;
             }
         }
-        if (!wood) return null;
+        if (!wood && !requiresFinish) return null;
+        if (template instanceof ShapelessRecipes) {
+            List<ItemStack> pieces = new ArrayList<>();
+            for (Object input : inputs) pieces.add((ItemStack) input);
+            return new ShapelessRecipes(framed(output, texture), pieces) {
+
+                @Override
+                public boolean matches(InventoryCrafting grid, World world) {
+                    return super.matches(grid, world) && sameFinish(grid, inputs, texture);
+                }
+            };
+        }
         // BiblioCraft's ore recipes for furniture use a 3x3 grid. Vanilla recipes carry their own dimensions.
         int width = template instanceof ShapedRecipes shaped ? shaped.recipeWidth : 3;
         if (width != 3 || (inputs.length != 9 && inputs.length != 6)) return null;
@@ -187,19 +210,22 @@ public final class BiblioFurniture {
 
         @Override
         public boolean matches(InventoryCrafting grid, World world) {
-            if (!super.matches(grid, world)) return false;
-            for (Object input : getInput()) {
-                if (!(input instanceof ItemStack required) || !required.hasTagCompound()) continue;
-                for (int i = 0; i < grid.getSizeInventory(); i++) {
-                    ItemStack actual = grid.getStackInSlot(i);
-                    if (actual != null && actual.isItemEqual(required)
-                        && (!actual.hasTagCompound() || !texture.equals(
-                            actual.getTagCompound()
-                                .getString(TEXTURE))))
-                        return false;
-                }
-            }
-            return true;
+            return super.matches(grid, world) && sameFinish(grid, getInput(), texture);
         }
+    }
+
+    private static boolean sameFinish(InventoryCrafting grid, Object[] inputs, String texture) {
+        for (Object input : inputs) {
+            if (!(input instanceof ItemStack required) || !required.hasTagCompound()) continue;
+            for (int i = 0; i < grid.getSizeInventory(); i++) {
+                ItemStack actual = grid.getStackInSlot(i);
+                if (actual != null && actual.isItemEqual(required)
+                    && (!actual.hasTagCompound() || !texture.equals(
+                        actual.getTagCompound()
+                            .getString(TEXTURE))))
+                    return false;
+            }
+        }
+        return true;
     }
 }

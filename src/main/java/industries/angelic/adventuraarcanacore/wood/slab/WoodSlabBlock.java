@@ -17,6 +17,7 @@ import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import industries.angelic.adventuraarcanacore.wood.WoodCatalog;
+import industries.angelic.adventuraarcanacore.wood.WoodTab;
 
 final class WoodSlabBlock extends BlockSlab {
 
@@ -30,7 +31,10 @@ final class WoodSlabBlock extends BlockSlab {
         setResistance(5.0F);
         setStepSound(soundTypeWood);
         setHarvestLevel("axe", 0);
-        if (!full) setCreativeTab(CreativeTabs.tabBlock);
+        if (!full) {
+            setCreativeTab(CreativeTabs.tabBlock);
+            WoodTab.assign(this);
+        }
     }
 
     @Override
