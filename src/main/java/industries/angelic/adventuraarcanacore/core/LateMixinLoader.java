@@ -1,5 +1,6 @@
 package industries.angelic.adventuraarcanacore.core;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -18,7 +19,11 @@ public class LateMixinLoader implements ILateMixinLoader {
     @Override
     public List<String> getMixins(Set<String> loadedMods) {
         List<String> mixins = IMixins.getLateMixins(Mixins.class, loadedMods);
-        if (mixins.contains("nei.MixinPotionCreator")) NeiPotionCheck.verify();
+        if (mixins.contains("nei.MixinPotionCreator") && !NeiPotionCheck.needsPatch()) {
+            mixins = new ArrayList<>(mixins);
+            mixins.remove("nei.MixinPotionCreator");
+            mixins.remove("nei.MixinPotionList");
+        }
         return mixins;
     }
 }
